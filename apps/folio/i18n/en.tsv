@@ -320,3 +320,22 @@ Form
 Annot	
 Catalog	Catalog
 Scan	
+Enregistré : {}	Saved: {}
+{} page(s) différente(s) sur {}	{} page(s) different out of {}
+Page exportée : {}	Page exported: {}
+Champs du formulaire · {}	Form fields · {}
+Agit sur {} : sélectionne des vignettes avec Ctrl+clic ou Maj+clic.	Applies to {}: select thumbnails with Ctrl+click or Shift+click.
+{} fichier(s) créés dans {}	{} file(s) created in {}
+{} page(s) blanche(s) supprimée(s)	{} blank page(s) deleted
+{} : document réorganisé	{}: document reorganized
+{} image(s) réunies en PDF	{} image(s) combined into a PDF
+{} mots reconnus : le PDF est maintenant consultable	{} words recognized: the PDF is now searchable
+{} zone(s) à caviarder	{} area(s) to redact
+{} - protégé.pdf	{} - protected.pdf
+Copie protégée : {}	Protected copy: {}
+{} image(s) exportée(s) dans {}	{} image(s) exported to {}
+Exporté : {}	Exported: {}
+{} image(s) extraite(s) dans {}	{} image(s) extracted to {}
+Comparé à : {}	Compared with: {}
+{} % modifié	{} % changed
+Titre du signet (page {})	Bookmark title (page {})

@@ -628,3 +628,28 @@ Zoome jusqu'aux échantillons puis dessine la forme d'onde à la main pour effac
 Égaliseur graphique 10 bandes	10-Band-Grafik-Equalizer
 Égaliseur paramétrique 4 bandes	Parametrischer 4-Band-Equalizer
 Épaissit le son comme plusieurs voix.	Verdickt den Klang wie mehrere Stimmen.
+Appliqué {}	Angewendet {}
+Entrée {} s · Sortie {} s	Ein {} s · Aus {} s
+Exporté : {}	Exportiert: {}
+Fichier reçu illisible : {}	Empfangene Datei unlesbar: {}
+Rétablir {}	{} wiederherstellen
+Silences rognés : {} s conservées	Stille gekürzt: {} s behalten
+Tempo estimé : {} BPM	Geschätztes Tempo: {} BPM
+Un clic, appliqué {}	Ein Klick, angewendet {}
+appliqué {}	angewendet {}
+codec non pris en charge ({})	Codec nicht unterstützt ({})
+durée {}	Dauer {}
+format micro non pris en charge ({})	Mikrofonformat nicht unterstützt ({})
+{} ({} s) au curseur	{} ({} s) am Cursor
+{} Hz · {} canal(aux) · {} · {} échantillons	{} Hz · {} Kanal/Kanäle · {} · {} Samples
+{} appliqué {}	{} angewendet {}
+{} appliqué à la zone spectrale	{} auf den Spektralbereich angewendet
+{} clics réparés	{} Klicks repariert
+{} coupe(s) · Alt+clic supprime un segment	{} Schnitt(e) · Alt+Klick löscht ein Segment
+{} crêtes reconstruites	{} Spitzen rekonstruiert
+{} fichier(s) créés dans {}	{} Datei(en) erstellt in {}
+{} inséré	{} eingefügt
+{} morceaux exportés dans {}	{} Teile exportiert nach {}
+{} s de blancs retirés	{} s Stille entfernt
+{} silence(s) supprimé(s) · {} s gagnées	{} Stille(n) entfernt · {} s gespart
+{} sons repérés	{} Klänge gefunden

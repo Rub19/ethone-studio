@@ -647,3 +647,30 @@ Trace un bloc de texte	Textrahmen zeichnen
 Trace un trait · Maj contraint à 45°	Linie zeichnen · Umschalt beschränkt auf 45°
 PAGES	SEITEN
 Page	Seite
++ Nouvelle section à la page {}	+ Neuer Abschnitt ab Seite {}
+Assemblé dans {} : {} image(s), {} manquante(s)	In {} zusammengefügt: {} Bild(er), {} fehlend
+Bloc {} sur {} contenant « {} » (page {})	Rahmen {} von {} mit „{}“ (Seite {})
+Caractère {}	Zeichen {}
+Corps très petit ({} pt) : {}	Sehr kleine Schrift ({} pt): {}
+Déborde de la page sans fond perdu : {}	Ragt ohne Anschnitt über die Seite: {}
+Hors de la page : {}	Außerhalb der Seite: {}
+InDesign : {} page(s), {} bloc(s) repris (styles et chaînages non repris)	InDesign: {} Seite(n), {} Rahmen übernommen (Formate und Verkettungen nicht übernommen)
+QR code ajouté à droite du texte ({}×{} modules)	QR-Code rechts vom Text hinzugefügt ({}×{} Module)
+Résolution faible ({} ppp) : {}	Geringe Auflösung ({} ppi): {}
+Sur « {} » · jamais imprimée ni exportée	Auf „{}“ · wird nie gedruckt oder exportiert
+Sélectionne au moins {} bloc(s)	Wähle mindestens {} Rahmen
+Table des matières : {} entrée(s)	Inhaltsverzeichnis: {} Eintrag/Einträge
+Texte en excès : {}	Übersatztext: {}
+ex. 1-3, 5 (sur {})	z. B. 1-3, 5 (von {})
+{} : {} bloc(s) corrigé(s)	{}: {} Rahmen korrigiert
+{} copie(s) créée(s)	{} Kopie(n) erstellt
+{} couleur(s) ajoutée(s) au nuancier	{} Farbe(n) zu den Farbfeldern hinzugefügt
+{} erreur(s) de contrôle en amont	{} Preflight-Fehler
+{} exemplaire(s) sur la page	{} Exemplar(e) auf der Seite
+{} exporté : {}	{} exportiert: {}
+{} fiche(s) générée(s), {} page(s){}	{} Blatt/Blätter erzeugt, {} Seite(n){}
+{} image(s) placée(s) · {} manquante(s)	{} Bild(er) platziert · {} fehlend
+{} lien(s) rétabli(s)	{} Verknüpfung(en) wiederhergestellt
+{} sur la sélection	{} auf die Auswahl
+{} × {} px par page	{} × {} px pro Seite
+· {} blocs sélectionnés	 · {} Rahmen ausgewählt

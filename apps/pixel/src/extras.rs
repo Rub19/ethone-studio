@@ -1,4 +1,5 @@
 use crate::filters::{Kind, map};
+use studio_ui::i18n::tf;
 use studio_ui::i18n::tl;
 use crate::{Pixel, Sheet};
 use eframe::egui::{self, Align2, Color32, CornerRadius, Frame, Margin, Rect, RichText, Stroke, TextureOptions, Ui, pos2};
@@ -35,7 +36,7 @@ impl Cube {
             }
         }
         if n < 2 || data.len() != n * n * n {
-            return Err(format!("{} valeurs pour une taille {n}", data.len()));
+            return Err(tf("{} valeurs pour une taille {}", &[&(data.len()), &format!("{n}")]));
         }
         Ok(Cube { n, data, min, max })
     }
@@ -125,8 +126,8 @@ impl Pixel {
         } else {
             let Some(dir) = rfd::FileDialog::new().set_title("Dossier des étapes").pick_folder() else { return };
             for (i, fr) in self.history_frames(4096).into_iter().enumerate() {
-                if let Err(e) = fr.save(dir.join(format!("{stem} - étape {:03}.png", i + 1))) {
-                    self.error = Some(format!("Étapes : {e}"));
+                if let Err(e) = fr.save(dir.join(tf("{} - étape {}.png", &[&format!("{stem}"), &format!("{:03}", i + 1)]))) {
+                    self.error = Some(tf("Étapes : {}", &[&format!("{e}")]));
                     return;
                 }
             }
@@ -140,7 +141,7 @@ impl Pixel {
             return;
         }
         self.doc.set_selection(None, None);
-        self.doc.next_label = Some(format!("Agrandir ×{f} (super-résolution)"));
+        self.doc.next_label = Some(tf("Agrandir ×{} (super-résolution)", &[&format!("{f}")]));
         self.doc.transform(|img| {
             let big = imageops::resize(img, w, h, imageops::FilterType::Lanczos3);
             Kind::SmartSharpen.apply(&big, &[70.0, 0.7 * f as f32, 25.0, 0.0, 10.0])

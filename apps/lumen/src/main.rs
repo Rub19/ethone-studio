@@ -13,6 +13,7 @@ mod tutos;
 mod widgets;
 
 use develop::Settings;
+use studio_ui::i18n::tf;
 use studio_ui::i18n::tl;
 use eframe::egui::{self, Align, Color32, CornerRadius, Frame, Key, Layout, Margin, Rect, RichText, Stroke, TextureHandle, TextureOptions, Ui, Vec2, vec2};
 use image::RgbImage;
@@ -1151,7 +1152,7 @@ impl Lumen {
     fn add_snapshot(&mut self, i: usize, name: Option<String>) {
         let s = self.settings(i);
         let e = self.entry(i);
-        let name = name.filter(|n| !n.trim().is_empty()).unwrap_or_else(|| format!("Instantané {}", e.snapshots.len() + 1));
+        let name = name.filter(|n| !n.trim().is_empty()).unwrap_or_else(|| tf("Instantané {}", &[&(e.snapshots.len() + 1)]));
         e.snapshots.push((name, s));
         self.dirty_catalog = true;
     }
@@ -1280,7 +1281,7 @@ impl Lumen {
                 self.entry(*index).rating = rating;
             }
             self.dirty_catalog |= !targets.is_empty();
-            studio_ui::handoff::toast(ctx, format!("{rating} étoile(s) attribuée(s) à {} photo(s)", targets.len()), !targets.is_empty());
+            studio_ui::handoff::toast(ctx, tf("{} étoile(s) attribuée(s) à {} photo(s)", &[&format!("{rating}"), &(targets.len())]), !targets.is_empty());
             return;
         }
         if let Some(flag) = id.strip_prefix("batch-flag:").and_then(|value| value.parse::<i8>().ok()).filter(|value| (-1..=1).contains(value)) {
@@ -1304,7 +1305,7 @@ impl Lumen {
             for target in &targets {
                 self.set_settings(*target, settings.clone());
             }
-            studio_ui::handoff::toast(ctx, format!("Réglages synchronisés vers {} photo(s)", targets.len()), !targets.is_empty());
+            studio_ui::handoff::toast(ctx, tf("Réglages synchronisés vers {} photo(s)", &[&(targets.len())]), !targets.is_empty());
             return;
         }
         if let Some(mode) = id.strip_prefix("blurry:") {
@@ -1326,7 +1327,7 @@ impl Lumen {
             } else if !blurry.is_empty() {
                 self.picked = blurry.clone();
             }
-            studio_ui::handoff::toast(ctx, if blurry.is_empty() { "Aucune photo nettement floue".into() } else if mode == "reject" { format!("{} photo(s) floue(s) rejetée(s) (X)", blurry.len()) } else { format!("{} photo(s) floue(s) sélectionnée(s)", blurry.len()) }, !blurry.is_empty());
+            studio_ui::handoff::toast(ctx, if blurry.is_empty() { "Aucune photo nettement floue".into() } else if mode == "reject" { tf("{} photo(s) floue(s) rejetée(s) (X)", &[&(blurry.len())]) } else { tf("{} photo(s) floue(s) sélectionnée(s)", &[&(blurry.len())]) }, !blurry.is_empty());
             return;
         }
         if matches!(id, "batch-auto" | "batch-straighten" | "batch-reset") {
@@ -1358,7 +1359,7 @@ impl Lumen {
                 "batch-straighten" => "Horizon redressé",
                 _ => "Réglages remis à zéro",
             };
-            studio_ui::handoff::toast(ctx, format!("{what} sur {done} photo(s)"), done > 0);
+            studio_ui::handoff::toast(ctx, tf("{} sur {} photo(s)", &[&format!("{what}"), &format!("{done}")]), done > 0);
             return;
         }
         if let Some(t) = id.strip_prefix("send:") {
@@ -1750,7 +1751,7 @@ impl Lumen {
             ui.horizontal_centered(|ui| {
                 let small = |t: String| RichText::new(tl(&t)).size(12.0).color(MUTED);
                 match &self.catalog.folder {
-                    Some(f) => ui.label(small(format!("{} · {} photo(s) · {} affichée(s){}", f.file_name().map_or_else(|| f.display().to_string(), |n| n.to_string_lossy().into_owned()), self.files.len(), self.visible().len(), if self.picked.len() > 1 { format!(" · {} sélectionnée(s)", self.picked.len()) } else { String::new() }))).on_hover_text(f.display().to_string()),
+                    Some(f) => ui.label(small(tf("{} · {} photo(s) · {} affichée(s){}", &[&(f.file_name().map_or_else(|| f.display().to_string(), |n| n.to_string_lossy().into_owned())), &(self.files.len()), &(self.visible().len()), &(if self.picked.len() > 1 { format!(" · {} sélectionnée(s)", self.picked.len()) } else { String::new() })]))).on_hover_text(f.display().to_string()),
                     None => ui.label(small("Aucun dossier ouvert".into())),
                 };
                 if let Some((t, at)) = self.notice.clone() {
@@ -1769,9 +1770,9 @@ impl Lumen {
                         ui.ctx().request_repaint_after(std::time::Duration::from_millis(200));
                     } else if errs > 0 {
                         let first = e.errors.lock().ok().and_then(|l| l.first().cloned()).unwrap_or_default();
-                        ui.label(RichText::new(format!("Export terminé, {errs} erreur(s)")).size(12.0).color(RED)).on_hover_text(first);
+                        ui.label(RichText::new(tf("Export terminé, {} erreur(s)", &[&format!("{errs}")])).size(12.0).color(RED)).on_hover_text(first);
                     } else {
-                        ui.label(RichText::new(format!("{} photo(s) exportée(s)", e.total)).size(12.0).color(GREEN));
+                        ui.label(RichText::new(tf("{} photo(s) exportée(s)", &[&e.total])).size(12.0).color(GREEN));
                     }
                 }
                 if let Some(e) = self.error.clone() {

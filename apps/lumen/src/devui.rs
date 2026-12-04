@@ -1,4 +1,5 @@
 use crate::develop::{self, Local, Mask, Part, PartKind, PartMode, Settings};
+use studio_ui::i18n::tf;
 use studio_ui::i18n::tl;
 use crate::tools::{Tool, part_name};
 use crate::widgets::{caption, color_wheel, curve_editor, draw_histogram, heading, hue_slider, nav_row, pct, rgb, short, slider, slider_full, slider_track};
@@ -249,7 +250,7 @@ impl Lumen {
                     heading(ui, tl("INSTANTANÉS"));
                     ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
                         if ui.small_button("+").on_hover_text(tl("Nouvel instantané (Ctrl+N)")).clicked() {
-                            self.snapshot_name = Some(format!("Instantané {}", self.get(i).snapshots.len() + 1));
+                            self.snapshot_name = Some(tf("Instantané {}", &[&(self.get(i).snapshots.len() + 1)]));
                         }
                     });
                 });
@@ -885,7 +886,7 @@ impl Lumen {
                 }
                 PartKind::Brush => {
                     ui.horizontal(|ui| {
-                        caption(ui, &format!("{} touche(s) de pinceau", p.dabs.len()));
+                        caption(ui, &tf("{} touche(s) de pinceau", &[&(p.dabs.len())]));
                         if ui.small_button(tl("Peindre")).clicked() {
                             *tool_req = Some(Tool::Brush);
                         }

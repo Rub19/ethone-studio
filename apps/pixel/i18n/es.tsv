@@ -699,3 +699,32 @@ Suppression	Eliminación
 Sélection rapide et baguette	Selección rápida y varita
 Sélections	Selecciones
 Transformation du calque	Transformación de la capa
+ (épreuvage {})	 (prueba {})
+Agrandir ×{} (super-résolution)	Ampliar ×{} (superresolución)
+Aucun filigrane trouvé par l'OCR, et l'IA n'est pas disponible ({})	El OCR no encontró marcas de agua y la IA no está disponible ({})
+Calque de réglage {}	Capa de ajuste {}
+Clique les 4 coins dans l'ordre : haut gauche, haut droit, bas droit, bas gauche · {}/4	Haz clic en las 4 esquinas en orden: arriba izquierda, arriba derecha, abajo derecha, abajo izquierda · {}/4
+Clique pour compter · total : {}	Haz clic para contar · total: {}
+Clique pour poser des points, double-clic ou clic sur le 1er point pour fermer la courbe en sélection · {} point(s)	Haz clic para poner puntos, doble clic o clic en el 1.er punto para cerrar la curva como selección · {} punto(s)
+Clique pour poser une note · {} note(s)	Haz clic para poner una nota · {} nota(s)
+Fichier reçu illisible : {}	Archivo recibido ilegible: {}
+Impossible d'ouvrir le PSD : {}	No se pudo abrir el PSD: {}
+Impossible d'ouvrir le projet : {}	No se pudo abrir el proyecto: {}
+Moyenne {} · {} pixels échantillonnés	Promedio {} · {} píxeles muestreados
+Règle : {} px · {}°	Regla: {} px · {}°
+Réglage {}	Ajuste {}
+Sensibilité du filigrane : {}	Sensibilidad de la marca de agua: {}
+Sélection {}	Selección {}
+Sélection {} × {}	Selección {} × {}
+TIFF CMJN exporté ({})	TIFF CMYK exportado ({})
+{} (sur la sélection ou la zone de travail)	{} (en la selección o el área de trabajo)
+{} - étape {}.png	{} - paso {}.png
+{} calque(s) exporté(s) en PNG	{} capa(s) exportada(s) en PNG
+{} filigrane(s) trouvé(s) ({}), nettoyage…	{} marca(s) de agua encontrada(s) ({}), limpiando…
+{} ligne(s) de texte trouvée(s)	{} línea(s) de texto encontrada(s)
+{} ligne(s) modifiée(s) : « Appliquer » pour les écrire dans l'image	{} línea(s) modificada(s): «Aplicar» para escribirlas en la imagen
+{} ligne(s) · clic sur un cadre pour la modifier	{} línea(s) · clic en un recuadro para editarla
+{} ligne(s) · coche celles à traiter	{} línea(s) · marca las que quieras tratar
+{} valeurs pour une taille {}	{} valores para un tamaño {}
+{} états max	{} estados máx.
+Étapes : {}	Pasos: {}

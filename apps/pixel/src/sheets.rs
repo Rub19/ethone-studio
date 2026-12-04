@@ -1,4 +1,5 @@
 use crate::doc::{BLENDS, Document, Xform, fade};
+use studio_ui::i18n::tf;
 use studio_ui::i18n::tl;
 use crate::shapes::{self, TextStyle};
 use crate::tools::{self, blend_index};
@@ -751,7 +752,7 @@ impl Pixel {
             } else if apply {
                 let vals = adj.vals.clone();
                 self.doc.layers[li].adjust = Some((kind, adj.old.clone()));
-                self.doc.next_label = Some(format!("Réglage {}", kind.title()));
+                self.doc.next_label = Some(tf("Réglage {}", &[&(kind.title())]));
                 self.doc.checkpoint();
                 self.doc.layers[li].adjust = Some((kind, vals));
                 self.doc.touch_all();

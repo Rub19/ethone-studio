@@ -1,4 +1,5 @@
 use crate::model::{self, Geom, Item, Node, P};
+use studio_ui::i18n::tf;
 use resvg::usvg;
 
 pub struct Grid {
@@ -694,7 +695,7 @@ pub fn text_outlines(it: &Item, opt: &usvg::Options) -> Option<Item> {
         return None;
     }
     let first = loops.remove(0);
-    Some(Item { name: format!("{} (vectorisé)", it.name), geom: Geom::Path { nodes: first, closed: true }, sub: loops, text_path: Vec::new(), ..it.clone() })
+    Some(Item { name: tf("{} (vectorisé)", &[&it.name]), geom: Geom::Path { nodes: first, closed: true }, sub: loops, text_path: Vec::new(), ..it.clone() })
 }
 
 pub fn scribble(it: &Item, angle: f32, spacing: f32, jitter: f32) -> Option<Item> {

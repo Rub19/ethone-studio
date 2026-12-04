@@ -1,4 +1,5 @@
 use crate::audio::Clip;
+use studio_ui::i18n::tf;
 
 pub struct P {
     pub name: &'static str,
@@ -183,8 +184,8 @@ pub fn run(id: &str, c: &mut Clip, a: usize, b: usize, p: &[f32]) -> Option<Stri
         "lshelf" => c.band(a, b, 1, v(0), v(1), 0.707, 1),
         "hshelf" => c.band(a, b, 2, v(0), v(1), 0.707, 1),
         "wah" => c.auto_wah(a, b, v(0), v(1), v(2), v(3), v(4)),
-        "declick" => return Some(format!("{} clics réparés", c.declick(a, b, v(0), v(1)))),
-        "declip" => return Some(format!("{} crêtes reconstruites", c.declip(a, b, v(0)))),
+        "declick" => return Some(tf("{} clics réparés", &[&(c.declick(a, b, v(0), v(1)))])),
+        "declip" => return Some(tf("{} crêtes reconstruites", &[&(c.declip(a, b, v(0)))])),
         "dehum" => c.dehum(a, b, if v(0) < 0.5 { 50.0 } else { 60.0 }, v(1) as usize, v(2)),
         "deess" => c.deess(a, b, v(0), v(1), v(2)),
         "autodenoise" => c.auto_denoise(a, b, v(0)),

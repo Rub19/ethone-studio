@@ -1,4 +1,5 @@
 use crate::develop::{self, Settings};
+use studio_ui::i18n::tf;
 use image::{ImageDecoder, RgbImage, imageops};
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
@@ -134,7 +135,7 @@ pub fn changed_label(a: &Settings, b: &Settings) -> String {
         0 => "Réglage".into(),
         1 => names[0].into(),
         2 => format!("{} et {}", names[0], names[1]),
-        n => format!("{} et {} autres", names[0], n - 1),
+        n => tf("{} et {} autres", &[&(names[0]), &(n - 1)]),
     }
 }
 

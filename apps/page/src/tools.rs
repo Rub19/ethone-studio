@@ -1,4 +1,5 @@
 use crate::model::{self, Frame, Kind, MASTER, Node};
+use studio_ui::i18n::tf;
 use studio_ui::i18n::tl;
 use crate::{HANDLES, MM, PageApp};
 use eframe::egui::{self, Color32, CornerRadius, Key, Modifiers, Painter, Pos2, Rect, RichText, Shape, Stroke, StrokeKind, Ui, vec2};
@@ -392,7 +393,7 @@ impl PageApp {
                         added += 1;
                     }
                 }
-                self.notice = Some((if added > 0 { format!("{added} couleur(s) ajoutée(s) au nuancier") } else { "Aucune nouvelle couleur trouvée".into() }, added > 0));
+                self.notice = Some((if added > 0 { tf("{} couleur(s) ajoutée(s) au nuancier", &[&format!("{added}")]) } else { "Aucune nouvelle couleur trouvée".into() }, added > 0));
             }
             Select | FreeTransform | Pipette => {
                 if self.tool != Pipette

@@ -1,4 +1,5 @@
 use crate::P;
+use studio_ui::i18n::tf;
 use studio_ui::i18n::tl;
 use eframe::egui::{self, Align2, Color32, CornerRadius, FontId, Key, Rect, RichText, Sense, Shape, Stroke, StrokeKind, TextureHandle, TextureOptions, Ui, pos2, vec2};
 use std::path::{Path, PathBuf};
@@ -92,7 +93,7 @@ impl Auto {
                         {
                             let _ = std::process::Command::new("explorer").arg(d).spawn();
                         }
-                        if exists && ui.small_button(tl("Rouvrir")).on_hover_text(format!("Rouvre ce fichier dans {}", studio_core::handoff::name(&t.to))).clicked() {
+                        if exists && ui.small_button(tl("Rouvrir")).on_hover_text(tf("Rouvre ce fichier dans {}", &[&(studio_core::handoff::name(&t.to))])).clicked() {
                             reopen = Some((t.to.clone(), t.file.clone()));
                         }
                     });
@@ -208,7 +209,7 @@ impl Auto {
                         Kind::Pdf => "PDF",
                         _ => "Fichier",
                     };
-                    ui.painter().text(pos2(x, drop.center().y + 12.0), Align2::LEFT_CENTER, format!("{kind} · clique pour en choisir un autre"), FontId::proportional(12.0), P.muted);
+                    ui.painter().text(pos2(x, drop.center().y + 12.0), Align2::LEFT_CENTER, tf("{} · clique pour en choisir un autre", &[&format!("{kind}")]), FontId::proportional(12.0), P.muted);
                 }
                 None => {
                     ui.painter().text(drop.center() - vec2(0.0, 10.0), Align2::CENTER_CENTER, tl("Glisse un fichier ici, ou clique pour le choisir"), semibold(13.0), P.ink);
@@ -289,7 +290,7 @@ impl Auto {
             match &self.result {
                 Some(Ok(o)) => {
                     ui.add_space(10.0);
-                    ui.label(RichText::new(if o.opened.is_empty() { "Terminé".to_string() } else { format!("Terminé · {}", o.opened) }).font(semibold(15.0)).color(P.green));
+                    ui.label(RichText::new(if o.opened.is_empty() { "Terminé".to_string() } else { tf("Terminé · {}", &[&o.opened]) }).font(semibold(15.0)).color(P.green));
                     for n in &o.notes {
                         ui.label(RichText::new(tl(&n)).size(12.0).color(P.ink));
                     }

@@ -1,4 +1,5 @@
 use super::*;
+use studio_ui::i18n::tf;
 use studio_ui::i18n::tl;
 use serde_json::{Value, json};
 
@@ -541,7 +542,7 @@ impl Motion {
             }
             ui.add_space(12.0);
             ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
-                if ui.add_enabled(!self.queue.is_empty() && !self.busy(), egui::Button::new(RichText::new(format!("Lancer le rendu ({})", self.queue.len())).color(Color32::WHITE)).fill(BLUE).corner_radius(CornerRadius::same(7))).clicked() {
+                if ui.add_enabled(!self.queue.is_empty() && !self.busy(), egui::Button::new(RichText::new(tf("Lancer le rendu ({})", &[&(self.queue.len())])).color(Color32::WHITE)).fill(BLUE).corner_radius(CornerRadius::same(7))).clicked() {
                     run = true;
                 }
                 if pro::secondary(ui, tl("Ajouter…")).clicked() {

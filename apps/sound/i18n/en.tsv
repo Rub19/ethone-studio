@@ -998,3 +998,28 @@ Zoome jusqu'aux échantillons puis dessine la forme d'onde à la main pour effac
 Clic : pose une coupe (le fichier s'exporte en morceaux). Alt+clic : supprime le segment entre deux coupes.	Click: places a cut (the file exports in pieces). Alt+click: removes the segment between two cuts.
 Tire les carrés en haut à gauche et à droite : horizontalement la durée, verticalement la courbe. Double-clic : retire le fondu.	Pull the squares at the top left and right: horizontally the length, vertically the curve. Double-click: removes the fade.
 Clic sur la forme d'onde : ajoute un point de volume. Glisse un point pour le déplacer, clic droit pour le retirer.	Click the waveform: adds a volume point. Drag a point to move it, right-click to remove it.
+codec non pris en charge ({})	unsupported codec ({})
+{} clics réparés	{} clicks repaired
+{} crêtes reconstruites	{} peaks rebuilt
+format micro non pris en charge ({})	unsupported microphone format ({})
+{} silence(s) supprimé(s) · {} s gagnées	{} silence(s) removed · {} s saved
+{} appliqué {}	{} applied {}
+{} inséré	{} inserted
+{} morceaux exportés dans {}	{} pieces exported to {}
+Exporté : {}	Exported: {}
+{} appliqué à la zone spectrale	{} applied to the spectral area
+Silences rognés : {} s conservées	Silences trimmed: {} s kept
+{} fichier(s) créés dans {}	{} file(s) created in {}
+Fichier reçu illisible : {}	Received file is unreadable: {}
+Rétablir {}	Restore {}
+{} ({} s) au curseur	{} ({} s) at the cursor
+durée {}	length {}
+Un clic, appliqué {}	One click, applied {}
+Appliqué {}	Applied {}
+{} s de blancs retirés	{} s of silence removed
+Tempo estimé : {} BPM	Estimated tempo: {} BPM
+{} sons repérés	{} sounds found
+appliqué {}	applied {}
+{} Hz · {} canal(aux) · {} · {} échantillons	{} Hz · {} channel(s) · {} · {} samples
+{} coupe(s) · Alt+clic supprime un segment	{} cut(s) · Alt+click deletes a segment
+Entrée {} s · Sortie {} s	In {} s · Out {} s

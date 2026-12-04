@@ -1,4 +1,5 @@
 use crate::widgets::{caption, heading, nav_row, rgb, short};
+use studio_ui::i18n::tf;
 use studio_ui::i18n::tl;
 use crate::{Collection, LABELS, Lumen, SORTS, STAR, Smart, View, copy_index, display_name, real};
 use crate::{develop, meta};
@@ -198,7 +199,7 @@ impl Lumen {
         }
         egui::Panel::top("lib-sel").exact_size(44.0).frame(Frame::new().fill(CHROME).inner_margin(Margin::symmetric(18, 0)).stroke(Stroke::new(1.0, LINE))).show(root, |ui| {
             ui.horizontal_centered(|ui| {
-                ui.label(RichText::new(format!("{} photos sélectionnées", self.picked.len())).font(semibold(12.5)).color(INK_STRONG));
+                ui.label(RichText::new(tf("{} photos sélectionnées", &[&(self.picked.len())])).font(semibold(12.5)).color(INK_STRONG));
                 pro::toolbar_sep(ui);
                 let picked = self.picked.clone();
                 if pro::secondary(ui, tl("Synchroniser")).on_hover_text(tl("Copie les réglages de la photo active (groupes cochés dans Copier les réglages)")).clicked()
@@ -269,7 +270,7 @@ impl Lumen {
                 let targets = self.targets();
                 pro::dock_panel(ui, "quick", tl("Développement rapide"), |ui| {
                     ui.spacing_mut().item_spacing = vec2(4.0, 6.0);
-                    caption(ui, &format!("S'applique à {} photo{}", targets.len(), if targets.len() > 1 { "s" } else { "" }));
+                    caption(ui, &tf("S'applique à {} photo{}", &[&(targets.len()), &(if targets.len() > 1 { "s" } else { "" })]));
                     let rows: [(&str, fn(&mut develop::Settings, f32), [f32; 4]); 8] = [
                         ("Exposition", |s, d| s.exposure = (s.exposure + d).clamp(-4.0, 4.0), [-1.0, -0.33, 0.33, 1.0]),
                         ("Contraste", |s, d| s.contrast = (s.contrast + d).clamp(-100.0, 100.0), [-20.0, -5.0, 5.0, 20.0]),

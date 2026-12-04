@@ -11,6 +11,7 @@ mod tools;
 mod tutos;
 
 use audio::Clip;
+use studio_ui::i18n::tf;
 use studio_ui::i18n::tl;
 use tools::{SpecSel, SpecShape, Tool};
 use cpal::traits::{DeviceTrait, HostTrait, StreamTrait};
@@ -140,7 +141,7 @@ impl Recorder {
         let dev = cpal::default_host().default_input_device().ok_or("aucun micro détecté")?;
         let cfg = dev.default_input_config().map_err(|e| e.to_string())?;
         if cfg.sample_format() != cpal::SampleFormat::F32 {
-            return Err(format!("format micro non pris en charge ({:?})", cfg.sample_format()));
+            return Err(tf("format micro non pris en charge ({})", &[&format!("{:?}", cfg.sample_format())]));
         }
         let data = Arc::new(Mutex::new(Vec::new()));
         let sink = data.clone();
@@ -445,7 +446,7 @@ impl Sound {
         self.clip = c;
         self.sel = None;
         self.changed();
-        self.notice = Some((format!("{n} silence(s) supprimé(s) · {:.1} s gagnées", before - self.clip.secs(self.clip.len())), true));
+        self.notice = Some((tf("{} silence(s) supprimé(s) · {} s gagnées", &[&format!("{n}"), &format!("{:.1}", before - self.clip.secs(self.clip.len()))]), true));
     }
 
     fn snapshot(&mut self, label: &str) {
@@ -470,7 +471,7 @@ impl Sound {
         }
         self.modified = true;
         self.changed();
-        self.notice = Some((format!("{label} appliqué {}", if self.sel.is_some() { "à la sélection" } else { "à tout le fichier" }), true));
+        self.notice = Some((tf("{} appliqué {}", &[&format!("{label}"), &(if self.sel.is_some() { "à la sélection" } else { "à tout le fichier" })]), true));
     }
 
     fn preview_fx(&mut self, f: impl FnOnce(&mut Clip, usize, usize)) {
@@ -542,7 +543,7 @@ impl Sound {
         }
         self.modified = true;
         self.changed();
-        self.notice = Some((format!("{label} inséré"), true));
+        self.notice = Some((tf("{} inséré", &[&format!("{label}")]), true));
     }
 
     fn paste(&mut self) {
@@ -668,7 +669,7 @@ impl Sound {
                 }
                 n += 1;
             }
-            self.notice = Some((format!("{n} morceaux exportés dans {}", dir.display()), true));
+            self.notice = Some((tf("{} morceaux exportés dans {}", &[&format!("{n}"), &(dir.display())]), true));
             return;
         }
         let Some(path) = rfd::FileDialog::new().add_filter("WAV", &["wav"]).set_file_name(format!("{stem}.wav")).save_file() else { return };
@@ -681,7 +682,7 @@ impl Sound {
                 if o.range == 0 {
                     self.modified = false;
                 }
-                self.notice = Some((format!("Exporté : {}", path.display()), true));
+                self.notice = Some((tf("Exporté : {}", &[&(path.display())]), true));
             }
             Err(e) => self.notice = Some((format!("Export : {e}"), false)),
         }
@@ -931,7 +932,7 @@ impl Sound {
         self.clip.spectral_edit(a, b, &|s, f| sel.contains(s, f, &yf), mode);
         self.modified = true;
         self.changed();
-        self.notice = Some((format!("{label} appliqué à la zone spectrale"), true));
+        self.notice = Some((tf("{} appliqué à la zone spectrale", &[&format!("{label}")]), true));
     }
 
     fn env_gain(&self, s: usize) -> f32 {
@@ -1139,7 +1140,7 @@ impl Sound {
                     self.clip = self.clip.slice(a, b);
                     self.sel = None;
                     self.changed();
-                    self.notice = Some((format!("Silences rognés : {:.2} s conservées", self.clip.len() as f32 / self.clip.rate as f32), true));
+                    self.notice = Some((tf("Silences rognés : {} s conservées", &[&format!("{:.2}", self.clip.len() as f32 / self.clip.rate as f32)]), true));
                 }
                 Some(_) => self.notice = Some(("Aucun silence de bord à rogner".into(), false)),
                 None => self.notice = Some(("Le fichier semble entièrement silencieux".into(), false)),
@@ -1156,7 +1157,7 @@ impl Sound {
                         let part = self.clip.slice(a.saturating_sub(pad), (b + pad).min(self.clip.len()));
                         ok += usize::from(part.save_wav(&dir.join(format!("{stem} - {:02}.wav", k + 1)), 16).is_ok());
                     }
-                    self.notice = Some((format!("{ok} fichier(s) créés dans {}", dir.display()), ok > 0));
+                    self.notice = Some((tf("{} fichier(s) créés dans {}", &[&format!("{ok}"), &(dir.display())]), ok > 0));
                 }
             }
             x if x.starts_with("loop:") => {
@@ -1195,7 +1196,7 @@ impl Sound {
         }
         match Clip::decode(p) {
             Ok(c) => self.insert_clip(c, "Reçu"),
-            Err(e) => self.notice = Some((format!("Fichier reçu illisible : {e}"), false)),
+            Err(e) => self.notice = Some((tf("Fichier reçu illisible : {}", &[&format!("{e}")]), false)),
         }
     }
 }
@@ -1315,7 +1316,7 @@ impl Sound {
             if ui.add_enabled(!self.undo.is_empty(), egui::Button::new(format!("Annuler {ul}"))).clicked() {
                 self.undo();
             }
-            if ui.add_enabled(!self.redo.is_empty(), egui::Button::new(format!("Rétablir {rl}"))).clicked() {
+            if ui.add_enabled(!self.redo.is_empty(), egui::Button::new(tf("Rétablir {}", &[&format!("{rl}")]))).clicked() {
                 self.redo();
             }
             ui.separator();
@@ -1391,7 +1392,7 @@ impl Sound {
         ui.menu_button(tl("Générer"), |ui| {
             let secs = self.fx.secs;
             for (label, k) in [("Silence", 0u8), ("Tonalité 440 Hz", 1), ("Bruit blanc", 2)] {
-                if ui.button(format!("{label} ({secs:.1} s) au curseur")).clicked() {
+                if ui.button(tf("{} ({} s) au curseur", &[&format!("{label}"), &format!("{secs:.1}")])).clicked() {
                     let mut part = Clip { rate: self.clip.rate, ch: vec![Vec::new(); self.clip.ch.len().max(1)] };
                     part.generate(0, secs, k);
                     self.insert_clip(part, label);
@@ -1501,7 +1502,7 @@ impl Sound {
                         self.cursor = x;
                     }
                     if let Some((a, b)) = self.sel {
-                        ui.label(RichText::new(format!("durée {}", fmt_time(self.clip.secs(b - a)))).size(12.0).color(WAVE));
+                        ui.label(RichText::new(tf("durée {}", &[&(fmt_time(self.clip.secs(b - a)))])).size(12.0).color(WAVE));
                     }
                 }
                 ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
@@ -1597,7 +1598,7 @@ impl Sound {
                 }
                 pro::dock_panel(ui, "presets", tl("Préréglages"), |ui| {
                     ui.spacing_mut().item_spacing.y = 2.0;
-                    ui.label(RichText::new(format!("Un clic, appliqué {scope}")).size(11.5).color(FAINT));
+                    ui.label(RichText::new(tf("Un clic, appliqué {}", &[&format!("{scope}")])).size(11.5).color(FAINT));
                     ui.add_space(4.0);
                     for (k, (name, hint)) in PRESETS.iter().enumerate() {
                         let (r, resp) = ui.allocate_exact_size(vec2(ui.available_width(), 36.0), Sense::click());
@@ -1614,7 +1615,7 @@ impl Sound {
                 });
                 pro::dock_panel(ui, "amp", tl("Volume"), |ui| {
                     ui.spacing_mut().item_spacing.y = 6.0;
-                    ui.label(RichText::new(format!("Appliqué {scope}")).size(11.5).color(FAINT));
+                    ui.label(RichText::new(tf("Appliqué {}", &[&format!("{scope}")])).size(11.5).color(FAINT));
                     slider(ui, tl("Gain"), &mut fx.gain, -24.0..=24.0, " dB");
                     let g = fx.gain;
                     act!(ui, "Gain", move |c: &mut Clip, a, b| c.gain_db(a, b, g));
@@ -1841,7 +1842,7 @@ impl Sound {
                     self.modified = true;
                     self.sel = None;
                     self.changed();
-                    self.notice = Some((format!("{:.1} s de blancs retirés", removed as f64 / self.clip.rate as f64), true));
+                    self.notice = Some((tf("{} s de blancs retirés", &[&format!("{:.1}", removed as f64 / self.clip.rate as f64)]), true));
                 }
                 if let Some((c, label)) = generated {
                     self.insert_clip(c, &label);
@@ -1894,7 +1895,7 @@ impl Sound {
             self.notice = Some(match self.bpm {
                 Some((v, _)) => {
                     self.fx.bpm = v.round();
-                    (format!("Tempo estimé : {v:.1} BPM"), true)
+                    (tf("Tempo estimé : {} BPM", &[&format!("{v:.1}")]), true)
                 }
                 None => ("Passage trop court ou sans rythme net (il faut au moins 4 s)".into(), false),
             });
@@ -1920,7 +1921,7 @@ impl Sound {
                 self.markers.push((g.a, format!("Prise {}", k + 1)));
             }
             self.markers.sort_by_key(|m| m.0);
-            self.notice = Some((format!("{n} sons repérés"), n > 0));
+            self.notice = Some((tf("{} sons repérés", &[&format!("{n}")]), n > 0));
         }
     }
 
@@ -2016,7 +2017,7 @@ impl Sound {
                 if ui.small_button(tl("Valeurs par défaut")).clicked() {
                     *vals = effects::defaults(k);
                 }
-                ui.label(RichText::new(format!("appliqué {scope}")).size(11.0).color(FAINT));
+                ui.label(RichText::new(tf("appliqué {}", &[&format!("{scope}")])).size(11.0).color(FAINT));
             });
             run = fx_buttons(ui);
         });
@@ -2143,7 +2144,7 @@ impl Sound {
             let keep = pro::sheet(ctx, "props", 420.0, |ui| {
                 ui.label(RichText::new(tl("Propriétés du son")).font(semibold(18.0)).color(INK_STRONG));
                 ui.add_space(10.0);
-                ui.label(RichText::new(format!("{} Hz · {} canal(aux) · {} · {} échantillons", self.clip.rate, self.clip.ch.len(), fmt_time(self.clip.secs(self.clip.len())), self.clip.len())).size(12.0).color(MUTED));
+                ui.label(RichText::new(tf("{} Hz · {} canal(aux) · {} · {} échantillons", &[&self.clip.rate, &(self.clip.ch.len()), &(fmt_time(self.clip.secs(self.clip.len()))), &(self.clip.len())])).size(12.0).color(MUTED));
                 ui.add_space(10.0);
                 ui.label(RichText::new(tl("Convertir la fréquence d'échantillonnage")).size(12.0).color(MUTED));
                 ui.horizontal(|ui| {
@@ -2281,7 +2282,7 @@ impl Sound {
             }
             Tool::Razor => {
                 let cuts = self.markers.len();
-                small(ui, &format!("{cuts} coupe(s) · Alt+clic supprime un segment"));
+                small(ui, &tf("{} coupe(s) · Alt+clic supprime un segment", &[&format!("{cuts}")]));
                 if ui.add_enabled(cuts > 0, egui::Button::new("Exporter en morceaux…").small()).clicked() {
                     let mut o = self.export_opts();
                     o.range = 2;
@@ -2290,7 +2291,7 @@ impl Sound {
             }
             Tool::Fade => {
                 let r = self.clip.rate as f64;
-                small(ui, &format!("Entrée {:.2} s · Sortie {:.2} s", self.fades[0].0 as f64 / r, self.fades[1].0 as f64 / r));
+                small(ui, &tf("Entrée {} s · Sortie {} s", &[&format!("{:.2}", self.fades[0].0 as f64 / r), &format!("{:.2}", self.fades[1].0 as f64 / r)]));
                 for (k, label) in [(0, "Courbe entrée"), (1, "Courbe sortie")] {
                     small(ui, label);
                     ui.add(egui::Slider::new(&mut self.fades[k].1, -1.0..=1.0).show_value(false));

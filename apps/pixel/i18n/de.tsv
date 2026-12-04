@@ -699,3 +699,32 @@ Suppression	Entfernung
 Sélection rapide et baguette	Schnellauswahl und Zauberstab
 Sélections	Auswahlen
 Transformation du calque	Ebenentransformation
+ (épreuvage {})	 (Proof {})
+Agrandir ×{} (super-résolution)	Hochskalieren ×{} (Superauflösung)
+Aucun filigrane trouvé par l'OCR, et l'IA n'est pas disponible ({})	Keine Wasserzeichen per OCR gefunden, und die KI ist nicht verfügbar ({})
+Calque de réglage {}	Einstellungsebene {}
+Clique les 4 coins dans l'ordre : haut gauche, haut droit, bas droit, bas gauche · {}/4	Klicke die 4 Ecken der Reihe nach: oben links, oben rechts, unten rechts, unten links · {}/4
+Clique pour compter · total : {}	Klicken zum Zählen · gesamt: {}
+Clique pour poser des points, double-clic ou clic sur le 1er point pour fermer la courbe en sélection · {} point(s)	Klicken, um Punkte zu setzen, Doppelklick oder Klick auf den 1. Punkt schließt die Kurve als Auswahl · {} Punkt(e)
+Clique pour poser une note · {} note(s)	Klicken, um eine Notiz zu setzen · {} Notiz(en)
+Fichier reçu illisible : {}	Empfangene Datei unlesbar: {}
+Impossible d'ouvrir le PSD : {}	PSD konnte nicht geöffnet werden: {}
+Impossible d'ouvrir le projet : {}	Projekt konnte nicht geöffnet werden: {}
+Moyenne {} · {} pixels échantillonnés	Mittelwert {} · {} Pixel aufgenommen
+Règle : {} px · {}°	Lineal: {} px · {}°
+Réglage {}	Einstellung {}
+Sensibilité du filigrane : {}	Wasserzeichen-Empfindlichkeit: {}
+Sélection {}	Auswahl {}
+Sélection {} × {}	Auswahl {} × {}
+TIFF CMJN exporté ({})	CMYK-TIFF exportiert ({})
+{} (sur la sélection ou la zone de travail)	{} (auf die Auswahl oder den Arbeitsbereich)
+{} - étape {}.png	{} - Schritt {}.png
+{} calque(s) exporté(s) en PNG	{} Ebene(n) als PNG exportiert
+{} filigrane(s) trouvé(s) ({}), nettoyage…	{} Wasserzeichen gefunden ({}), wird bereinigt…
+{} ligne(s) de texte trouvée(s)	{} Textzeile(n) gefunden
+{} ligne(s) modifiée(s) : « Appliquer » pour les écrire dans l'image	{} Zeile(n) geändert: „Anwenden“, um sie ins Bild zu schreiben
+{} ligne(s) · clic sur un cadre pour la modifier	{} Zeile(n) · auf einen Rahmen klicken, um sie zu bearbeiten
+{} ligne(s) · coche celles à traiter	{} Zeile(n) · markiere die zu bearbeitenden
+{} valeurs pour une taille {}	{} Werte für Größe {}
+{} états max	max. {} Protokollobjekte
+Étapes : {}	Schritte: {}

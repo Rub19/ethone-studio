@@ -491,3 +491,21 @@ Propagation	Propagación
 Sans titre	Sin título
 Sélection de piste	Selección de pista
 Élément généré	Elemento generado
+ Durée {}	 Duración {}
+Durée {} · environ {} Mo	Duración {} · unos {} MB
+Entrée/sortie {}	Entrada/salida {}
+Espace vide de {} — Suppr pour le refermer	Hueco de {} — Supr para cerrarlo
+Exporté : {}	Exportado: {}
+Fondus de {} s appliqués à {} clip(s)	Fundidos de {} s aplicados a {} clip(s)
+Plume : {} point(s) · Entrée pour fermer · Échap pour annuler	Pluma: {} punto(s) · Intro para cerrar · Esc para cancelar
+Séquence en {} × {} · {} clip(s) recadré(s) pour remplir l'image	Secuencia en {} × {} · {} clip(s) recortado(s) para llenar la imagen
+{} ajouté	{} añadido
+{} blanc(s) fermé(s)	{} hueco(s) cerrado(s)
+{} coupe(s) ajoutée(s)	{} corte(s) añadido(s)
+{} image(s) clé(s) sur ce clip	{} fotograma(s) clave en este clip
+{} supprimé	{} eliminado
+{} transition(s) ajoutée(s)	{} transición(es) añadida(s)
+{} transition(s) retirée(s)	{} transición(es) quitada(s)
+{} × {} · image à {}	{} × {} · imagen en {}
+{} × {} · {} i/s · durée {} · environ {} Mo	{} × {} · {} fps · duración {} · unos {} MB
+{} éléments sélectionnés	{} elementos seleccionados

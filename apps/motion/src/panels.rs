@@ -1,4 +1,5 @@
 use super::*;
+use studio_ui::i18n::tf;
 use studio_ui::i18n::tl;
 use model::{CYCLES, Fx, Guide, TEXT_ORDERS, set_color_key};
 
@@ -104,14 +105,14 @@ fn color_anim(ui: &mut Ui, keys: &mut Vec<model::CKey>, t: f32, cur: Option<[u8;
         let c = r.center();
         let d = 5.5;
         ui.painter().add(Shape::convex_polygon(vec![c + vec2(0.0, -d), c + vec2(d, 0.0), c + vec2(0.0, d), c + vec2(-d, 0.0)], if has { KEY } else { Color32::TRANSPARENT }, Stroke::new(1.5, if keys.is_empty() { FAINT } else { KEY })));
-        if resp.on_hover_text(format!("Image clé de {what} à la tête de lecture")).clicked() {
+        if resp.on_hover_text(tf("Image clé de {} à la tête de lecture", &[&format!("{what}")])).clicked() {
             if has {
                 keys.retain(|k| (k.t - t).abs() >= 1e-3);
             } else if let Some(c) = cur {
                 set_color_key(keys, t, model::color_at(keys, t).unwrap_or(c));
             }
         }
-        ui.label(RichText::new(if keys.is_empty() { format!("Animer {what}") } else { format!("{what} animée · {} clés", keys.len()) }).size(12.0).color(if keys.is_empty() { MUTED } else { INK }));
+        ui.label(RichText::new(if keys.is_empty() { format!("Animer {what}") } else { tf("{} animée · {} clés", &[&format!("{what}"), &(keys.len())]) }).size(12.0).color(if keys.is_empty() { MUTED } else { INK }));
         if !keys.is_empty() && ui.small_button("×").on_hover_text(tl("Supprimer l'animation de couleur")).clicked() {
             keys.clear();
         }

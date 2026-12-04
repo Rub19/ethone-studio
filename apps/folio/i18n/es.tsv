@@ -289,3 +289,22 @@ Producteur	Productor
 Sujet	Sujeto
 Catalog	Catálogo
 Page	Página
+Agit sur {} : sélectionne des vignettes avec Ctrl+clic ou Maj+clic.	Actúa sobre {}: selecciona miniaturas con Ctrl+clic o Mayús+clic.
+Champs du formulaire · {}	Campos del formulario · {}
+Comparé à : {}	Comparado con: {}
+Copie protégée : {}	Copia protegida: {}
+Enregistré : {}	Guardado: {}
+Exporté : {}	Exportado: {}
+Page exportée : {}	Página exportada: {}
+Titre du signet (page {})	Título del marcador (página {})
+{} % modifié	{} % modificado
+{} - protégé.pdf	{} - protegido.pdf
+{} : document réorganisé	{}: documento reorganizado
+{} fichier(s) créés dans {}	{} archivo(s) creado(s) en {}
+{} image(s) exportée(s) dans {}	{} imagen(es) exportada(s) a {}
+{} image(s) extraite(s) dans {}	{} imagen(es) extraída(s) en {}
+{} image(s) réunies en PDF	{} imagen(es) reunidas en un PDF
+{} mots reconnus : le PDF est maintenant consultable	{} palabras reconocidas: el PDF ahora se puede buscar
+{} page(s) blanche(s) supprimée(s)	{} página(s) en blanco eliminada(s)
+{} page(s) différente(s) sur {}	{} página(s) diferente(s) de {}
+{} zone(s) à caviarder	{} zona(s) por redactar

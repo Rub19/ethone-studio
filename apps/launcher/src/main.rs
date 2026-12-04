@@ -6,6 +6,7 @@ use eframe::egui::{
     Sense, Shadow, Stroke, StrokeKind, TextureHandle, Ui, Vec2, pos2, vec2,
 };
 use std::collections::HashMap;
+use studio_ui::i18n::tf;
 use studio_ui::i18n::tl;
 use std::sync::{Arc, Mutex};
 use studio_core::{AppEntry, Catalog, Installed};
@@ -202,7 +203,7 @@ impl Launcher {
             self.installed = Installed::load();
             for id in finished {
                 let name = apps.iter().find(|a| a.id == id).map_or(id.clone(), |a| a.name.clone());
-                self.toast(ctx, format!("{name} est installé"), true);
+                self.toast(ctx, tf("{} est installé", &[&format!("{name}")]), true);
             }
         }
     }
@@ -432,8 +433,8 @@ impl Launcher {
         });
 
         let status = match (&installed, &app.version) {
-            (Some(v), Some(nv)) if v != nv => format!("Mise à jour {v} → {nv}"),
-            (Some(v), _) => format!("Installée · v{v}"),
+            (Some(v), Some(nv)) if v != nv => tf("Mise à jour {} → {}", &[&format!("{v}"), &format!("{nv}")]),
+            (Some(v), _) => tf("Installée · v{}", &[&format!("{v}")]),
             (None, Some(nv)) => match app.size {
                 Some(s) => format!("v{nv} · {:.0} Mo", s as f64 / 1_048_576.0),
                 None => format!("v{nv}"),
@@ -453,7 +454,7 @@ impl Launcher {
             let (r, _) = actions.allocate_exact_size(vec2(w, 6.0), Sense::hover());
             actions.painter().rect_filled(r, CornerRadius::same(3), P.line);
             actions.painter().rect_filled(Rect::from_min_size(r.min, vec2(r.width() * frac.max(0.03), r.height())), CornerRadius::same(3), P.blue);
-            painter.text(pos2(r.left(), r.top() - 10.0), Align2::LEFT_CENTER, format!("Téléchargement {:.0} %", frac * 100.0), FontId::proportional(11.5), P.muted);
+            painter.text(pos2(r.left(), r.top() - 10.0), Align2::LEFT_CENTER, tf("Téléchargement {} %", &[&format!("{:.0}", frac * 100.0)]), FontId::proportional(11.5), P.muted);
             return;
         }
         if let Some(Err(e)) = &job {
@@ -517,7 +518,7 @@ impl Launcher {
                     if menu_item(ui, label, P.red) {
                         if confirming {
                             match studio_core::uninstall(&app.id) {
-                                Ok(()) => self.toast(ctx, format!("{} a été désinstallé", app.name), true),
+                                Ok(()) => self.toast(ctx, tf("{} a été désinstallé", &[&app.name]), true),
                                 Err(e) => self.toast(ctx, format!("{} : {e}", app.name), false),
                             }
                             self.installed = Installed::load();
@@ -561,7 +562,7 @@ impl Launcher {
                 ui.label(RichText::new(studio_core::MANIFEST_URL).size(12.0).color(P.muted));
                 ui.add_space(16.0);
                 ui.label(RichText::new(tl("À propos")).font(semibold(12.5)).color(P.ink));
-                ui.label(RichText::new(format!("Ethone Studio {} · écrit en Rust", env!("CARGO_PKG_VERSION"))).size(12.0).color(P.muted));
+                ui.label(RichText::new(tf("Ethone Studio {} · écrit en Rust", &[&(env!("CARGO_PKG_VERSION"))])).size(12.0).color(P.muted));
             });
         if !open {
             self.settings_open = false;

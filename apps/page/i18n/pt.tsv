@@ -647,3 +647,30 @@ Trace un bloc de texte	Desenhe uma moldura de texto
 Trace un trait · Maj contraint à 45°	Trace uma linha · Shift restringe a 45°
 PAGES	PÁGINAS
 Page	Página
++ Nouvelle section à la page {}	+ Nova secção na página {}
+Assemblé dans {} : {} image(s), {} manquante(s)	Montado em {}: {} imagem(ns), {} em falta
+Bloc {} sur {} contenant « {} » (page {})	Moldura {} de {} com «{}» (página {})
+Caractère {}	Caractere {}
+Corps très petit ({} pt) : {}	Corpo muito pequeno ({} pt): {}
+Déborde de la page sans fond perdu : {}	Sai da página sem sangria: {}
+Hors de la page : {}	Fora da página: {}
+InDesign : {} page(s), {} bloc(s) repris (styles et chaînages non repris)	InDesign: {} página(s), {} moldura(s) importadas (estilos e encadeamentos não importados)
+QR code ajouté à droite du texte ({}×{} modules)	Código QR adicionado à direita do texto ({}×{} módulos)
+Résolution faible ({} ppp) : {}	Resolução baixa ({} ppp): {}
+Sur « {} » · jamais imprimée ni exportée	Em «{}» · nunca impressa nem exportada
+Sélectionne au moins {} bloc(s)	Selecione pelo menos {} moldura(s)
+Table des matières : {} entrée(s)	Índice: {} entrada(s)
+Texte en excès : {}	Texto em excesso: {}
+ex. 1-3, 5 (sur {})	ex.: 1-3, 5 (de {})
+{} : {} bloc(s) corrigé(s)	{}: {} moldura(s) corrigida(s)
+{} copie(s) créée(s)	{} cópia(s) criada(s)
+{} couleur(s) ajoutée(s) au nuancier	{} cor(es) adicionada(s) às amostras
+{} erreur(s) de contrôle en amont	{} erro(s) de verificação prévia
+{} exemplaire(s) sur la page	{} exemplar(es) na página
+{} exporté : {}	{} exportado: {}
+{} fiche(s) générée(s), {} page(s){}	{} ficha(s) gerada(s), {} página(s){}
+{} image(s) placée(s) · {} manquante(s)	{} imagem(ns) colocada(s) · {} em falta
+{} lien(s) rétabli(s)	{} ligação(ões) restabelecida(s)
+{} sur la sélection	{} na seleção
+{} × {} px par page	{} × {} px por página
+· {} blocs sélectionnés	 · {} molduras selecionadas

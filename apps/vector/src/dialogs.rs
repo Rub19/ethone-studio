@@ -1,4 +1,5 @@
 use crate::model::{self, Geom, Item, Node};
+use studio_ui::i18n::tf;
 use studio_ui::i18n::tl;
 use crate::panels::{preset_card, row_label};
 use crate::{Dlg, Doc, PRESETS, RecolorSt, TraceSt, VectorApp, apply_affine, c32, geom, hsl_adjust, map_colors};
@@ -89,7 +90,7 @@ impl VectorApp {
                 let mut new = Vec::new();
                 for &i in all.iter().rev() {
                     if let Some(mut o) = geom::offset(&self.doc.items[i], d) {
-                        o.name = format!("{} décalé", self.doc.items[i].name);
+                        o.name = tf("{} décalé", &[&(self.doc.items[i].name)]);
                         o.group = 0;
                         let at = if d > 0.0 { i } else { i + 1 };
                         self.doc.items.insert(at, o);
@@ -512,7 +513,7 @@ impl VectorApp {
                 v = v.into_iter().map(|i| i - 1).collect();
             }
             self.set_selection(v);
-            self.info = Some(format!("Vectorisation : {n} couche(s) de couleur"));
+            self.info = Some(tf("Vectorisation : {} couche(s) de couleur", &[&format!("{n}")]));
         } else if keep && !cancel {
             self.trace = Some(t);
         }

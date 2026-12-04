@@ -8,6 +8,7 @@ mod payload;
 mod system;
 
 use eframe::egui::{self, Color32, RichText};
+use studio_ui::i18n::tf;
 use studio_ui::i18n::tl;
 use studio_ui::pro;
 
@@ -36,7 +37,7 @@ fn install(job: &Job, desktop: bool, report: &dyn Fn(f32, &str)) -> Result<(), S
     let id = job.footer.id.as_str();
     report(0.02, "Fermeture de l'application si elle est ouverte");
     system::close_app(id);
-    std::fs::create_dir_all(system::dir(id)).map_err(|e| format!("dossier impossible à créer : {e}"))?;
+    std::fs::create_dir_all(system::dir(id)).map_err(|e| tf("dossier impossible à créer : {}", &[&format!("{e}")]))?;
     let version = if job.footer.payload_len == 0 {
         report(0.05, "Recherche de la dernière version");
         let catalog = studio_core::Catalog::fetch().map_err(|e| format!("catalogue inaccessible : {e}"))?;
@@ -147,8 +148,8 @@ impl eframe::App for Setup {
                     ui.label(RichText::new(tl(&desc)).size(13.5).color(pro::MUTED));
                     if !removing {
                         let line = match &self.previous {
-                            Some(v) if *v == version => format!("Version {version} · déjà installée, elle sera réparée"),
-                            Some(v) => format!("Version {version} · remplace la {v}"),
+                            Some(v) if *v == version => tf("Version {} · déjà installée, elle sera réparée", &[&format!("{version}")]),
+                            Some(v) => tf("Version {} · remplace la {}", &[&format!("{version}"), &format!("{v}")]),
                             None => format!("Version {version}"),
                         };
                         ui.label(RichText::new(tl(&line)).size(12.0).color(pro::FAINT));
@@ -162,7 +163,7 @@ impl eframe::App for Setup {
                     ui.set_width(ui.available_width() - 28.0);
                     match &step {
                         Step::Ready if removing => {
-                            ui.label(format!("{} va être supprimée de cet ordinateur. Tes documents ne sont jamais touchés.", system::name(&id)));
+                            ui.label(tf("{} va être supprimée de cet ordinateur. Tes documents ne sont jamais touchés.", &[&(system::name(&id))]));
                             ui.add_space(10.0);
                             ui.checkbox(&mut self.purge, tl("Supprimer aussi les préférences de l'application"));
                             ui.add_space(14.0);
@@ -171,7 +172,7 @@ impl eframe::App for Setup {
                             }
                         }
                         Step::Ready => {
-                            ui.label(format!("Installation pour ton compte Windows, sans droits administrateur, dans :\n{}", system::dir(&id).display()));
+                            ui.label(tf("Installation pour ton compte Windows, sans droits administrateur, dans :\n{}", &[&(system::dir(&id).display())]));
                             ui.add_space(10.0);
                             ui.checkbox(&mut self.desktop, tl("Créer un raccourci sur le Bureau"));
                             ui.checkbox(&mut self.open_after, tl("Ouvrir l'application à la fin"));
@@ -203,7 +204,7 @@ impl eframe::App for Setup {
                             }
                         }
                         Step::Failed(e) => {
-                            ui.colored_label(pro::RED, format!("Échec : {e}"));
+                            ui.colored_label(pro::RED, tf("Échec : {}", &[&format!("{e}")]));
                             ui.add_space(12.0);
                             if cta(ui, tl("Réessayer"), false) {
                                 *self.step.lock().unwrap_or_else(|e| e.into_inner()) = Step::Ready;

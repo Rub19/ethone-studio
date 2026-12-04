@@ -289,3 +289,22 @@ Producteur	Produzent
 Sujet	Motiv
 Catalog	Katalog
 Page	Seite
+Agit sur {} : sélectionne des vignettes avec Ctrl+clic ou Maj+clic.	Wirkt auf {}: Miniaturen mit Strg+Klick oder Umschalt+Klick auswählen.
+Champs du formulaire · {}	Formularfelder · {}
+Comparé à : {}	Verglichen mit: {}
+Copie protégée : {}	Geschützte Kopie: {}
+Enregistré : {}	Gespeichert: {}
+Exporté : {}	Exportiert: {}
+Page exportée : {}	Seite exportiert: {}
+Titre du signet (page {})	Lesezeichentitel (Seite {})
+{} % modifié	{} % geändert
+{} - protégé.pdf	{} - geschützt.pdf
+{} : document réorganisé	{}: Dokument neu geordnet
+{} fichier(s) créés dans {}	{} Datei(en) erstellt in {}
+{} image(s) exportée(s) dans {}	{} Bild(er) exportiert nach {}
+{} image(s) extraite(s) dans {}	{} Bild(er) extrahiert nach {}
+{} image(s) réunies en PDF	{} Bild(er) zu einem PDF zusammengefügt
+{} mots reconnus : le PDF est maintenant consultable	{} Wörter erkannt: das PDF ist jetzt durchsuchbar
+{} page(s) blanche(s) supprimée(s)	{} leere Seite(n) gelöscht
+{} page(s) différente(s) sur {}	{} von {} Seite(n) unterschiedlich
+{} zone(s) à caviarder	{} Bereich(e) zu schwärzen

@@ -607,3 +607,21 @@ Sans titre	Untitled
 Propagation	Spread
 Allongement	Stretch
 Sélection de piste	Track select
+{} image(s) clé(s) sur ce clip	{} keyframe(s) on this clip
+{} ajouté	{} added
+{} supprimé	{} deleted
+Fondus de {} s appliqués à {} clip(s)	{} s fades applied to {} clip(s)
+{} blanc(s) fermé(s)	{} gap(s) closed
+{} coupe(s) ajoutée(s)	{} cut(s) added
+Séquence en {} × {} · {} clip(s) recadré(s) pour remplir l'image	Sequence set to {} × {} · {} clip(s) cropped to fill the frame
+{} transition(s) retirée(s)	{} transition(s) removed
+{} transition(s) ajoutée(s)	{} transition(s) added
+{} éléments sélectionnés	{} items selected
+Entrée/sortie {}	In/out {}
+Plume : {} point(s) · Entrée pour fermer · Échap pour annuler	Pen: {} point(s) · Enter to close · Esc to cancel
+Exporté : {}	Exported: {}
+Durée {} · environ {} Mo	Duration {} · about {} MB
+{} × {} · image à {}	{} × {} · image at {}
+{} × {} · {} i/s · durée {} · environ {} Mo	{} × {} · {} fps · length {} · about {} MB
+ Durée {}	 Duration {}
+Espace vide de {} — Suppr pour le refermer	{} gap — Del to close it

@@ -874,3 +874,33 @@ Pipette, règle et notes	Eyedropper, ruler and notes
 Navigation	Navigation
 Déplacement et alignement	Move and align
 Retouche locale	Local adjustments
+{} valeurs pour une taille {}	{} values for size {}
+{} - étape {}.png	{} - step {}.png
+Étapes : {}	Steps: {}
+Agrandir ×{} (super-résolution)	Upscale ×{} (super resolution)
+Impossible d'ouvrir le projet : {}	Could not open the project: {}
+Impossible d'ouvrir le PSD : {}	Could not open the PSD: {}
+{} calque(s) exporté(s) en PNG	{} layer(s) exported as PNG
+TIFF CMJN exporté ({})	CMYK TIFF exported ({})
+Calque de réglage {}	Adjustment layer {}
+Sensibilité du filigrane : {}	Watermark sensitivity: {}
+Fichier reçu illisible : {}	Received file is unreadable: {}
+ (épreuvage {})	 (proof {})
+Sélection {}	Selection {}
+Sélection {} × {}	Selection {} × {}
+{} filigrane(s) trouvé(s) ({}), nettoyage…	{} watermark(s) found ({}), cleaning…
+Aucun filigrane trouvé par l'OCR, et l'IA n'est pas disponible ({})	No watermark found by OCR, and AI is not available ({})
+Moyenne {} · {} pixels échantillonnés	Average {} · {} pixels sampled
+Règle : {} px · {}°	Ruler: {} px · {}°
+{} états max	{} states max
+{} ligne(s) de texte trouvée(s)	{} line(s) of text found
+{} ligne(s) · clic sur un cadre pour la modifier	{} line(s) · click a box to edit it
+{} ligne(s) · coche celles à traiter	{} line(s) · tick the ones to process
+Original : {} Couleur {} sur fond {}{}	
+{} ligne(s) modifiée(s) : « Appliquer » pour les écrire dans l'image	{} line(s) changed: "Apply" to write them into the image
+Réglage {}	Setting {}
+{} (sur la sélection ou la zone de travail)	{} (on the selection or work area)
+Clique pour poser une note · {} note(s)	Click to place a note · {} note(s)
+Clique pour poser des points, double-clic ou clic sur le 1er point pour fermer la courbe en sélection · {} point(s)	Click to place points, double-click or click the 1st point to close the curve as a selection · {} point(s)
+Clique les 4 coins dans l'ordre : haut gauche, haut droit, bas droit, bas gauche · {}/4	Click the 4 corners in order: top left, top right, bottom right, bottom left · {}/4
+Clique pour compter · total : {}	Click to count · total: {}

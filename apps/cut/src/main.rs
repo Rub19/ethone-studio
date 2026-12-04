@@ -12,6 +12,7 @@ mod timeline;
 mod tutos;
 
 use cpal::traits::{DeviceTrait, HostTrait, StreamTrait};
+use studio_ui::i18n::tf;
 use studio_ui::i18n::tl;
 use eframe::egui::{
     self, Align, Align2, Color32, CornerRadius, FontId, Frame, Key, Layout, Margin, Painter, Pos2,
@@ -1715,8 +1716,8 @@ fn markers_csv(p: &Project) -> String {
 
 fn describe(a: &Project, b: &Project) -> String {
     let n = |x: usize, y: usize, what: &str| match x.cmp(&y) {
-        std::cmp::Ordering::Less => Some(format!("{what} ajouté")),
-        std::cmp::Ordering::Greater => Some(format!("{what} supprimé")),
+        std::cmp::Ordering::Less => Some(tf("{} ajouté", &[&format!("{what}")])),
+        std::cmp::Ordering::Greater => Some(tf("{} supprimé", &[&format!("{what}")])),
         _ => None,
     };
     n(a.clips.len(), b.clips.len(), "Clip")
@@ -1809,13 +1810,13 @@ impl Cut {
                 (clip.fade_in, clip.fade_out) = (fade, fade);
             }
             let count = self.proj.clips.len();
-            studio_ui::handoff::toast(ctx, format!("Fondus de {seconds:.1} s appliqués à {count} clip(s)"), count > 0);
+            studio_ui::handoff::toast(ctx, tf("Fondus de {} s appliqués à {} clip(s)", &[&format!("{seconds:.1}"), &format!("{count}")]), count > 0);
             return;
         }
         if id == "close-gaps" {
             let count = self.proj.clips.iter().filter(|clip| clip.gap > 1e-6).count();
             self.proj.close_gaps();
-            studio_ui::handoff::toast(ctx, format!("{count} blanc(s) fermé(s)"), count > 0);
+            studio_ui::handoff::toast(ctx, tf("{} blanc(s) fermé(s)", &[&format!("{count}")]), count > 0);
             return;
         }
         if let Some(t) = id.strip_prefix("send:") {
@@ -1836,17 +1837,17 @@ impl Cut {
                 _ => None,
             };
             let n = self.proj.split_every(every, only);
-            studio_ui::handoff::toast(ctx, format!("{n} coupe(s) ajoutée(s)"), n > 0);
+            studio_ui::handoff::toast(ctx, tf("{} coupe(s) ajoutée(s)", &[&format!("{n}")]), n > 0);
             return;
         }
         if let Some((w, h)) = id.strip_prefix("format:").and_then(|f| f.split_once('x')).and_then(|(w, h)| Some((w.parse::<u32>().ok()?, h.parse::<u32>().ok()?))) {
             let n = model::reframe(&mut self.proj, w, h);
-            studio_ui::handoff::toast(ctx, format!("Séquence en {w} × {h} · {n} clip(s) recadré(s) pour remplir l'image"), true);
+            studio_ui::handoff::toast(ctx, tf("Séquence en {} × {} · {} clip(s) recadré(s) pour remplir l'image", &[&format!("{w}"), &format!("{h}"), &format!("{n}")]), true);
             return;
         }
         if let Some(k) = id.strip_prefix("trans-all:").and_then(|k| k.parse::<u8>().ok()) {
             let n = self.set_all_transitions(k, 1.0);
-            studio_ui::handoff::toast(ctx, if k == 0 { format!("{n} transition(s) retirée(s)") } else { format!("{n} transition(s) ajoutée(s)") }, true);
+            studio_ui::handoff::toast(ctx, if k == 0 { tf("{} transition(s) retirée(s)", &[&format!("{n}")]) } else { tf("{} transition(s) ajoutée(s)", &[&format!("{n}")]) }, true);
         }
     }
 
@@ -2383,7 +2384,7 @@ impl Cut {
                 if !self.home {
                     let n = self.all_sel().len();
                     let sel = match self.sel {
-                        _ if n > 1 => Some(format!("{n} éléments sélectionnés")),
+                        _ if n > 1 => Some(tf("{} éléments sélectionnés", &[&format!("{n}")])),
                         Some(s @ (Sel::Clip(_) | Sel::Over(_))) => self.clip_ref(s).map(|c| format!("Clip · {} · {}", short(&self.proj.sources[c.src].name(), 26), tc(c.len(), self.proj.fps))),
                         Some(Sel::Music(i)) => self.proj.music.get(i).map(|m| format!("Musique · {}", short(&self.proj.sources[m.src].name(), 26))),
                         Some(Sel::Title(i)) => self.proj.titles.get(i).map(|t| format!("Titre · {}", short(t.text.lines().next().unwrap_or(""), 26))),
@@ -2392,13 +2393,13 @@ impl Cut {
                     };
                     ui.label(small(sel.unwrap_or(format!("{} clip(s) · {} titre(s) · {}", self.proj.clips.len() + self.proj.overlays.len(), self.proj.titles.len(), tc(self.proj.duration(), self.proj.fps)))));
                     if let (Some(a), Some(b)) = (self.mark_in, self.mark_out) {
-                        ui.label(RichText::new(format!("Entrée/sortie {}", tc((b - a).abs(), self.proj.fps))).size(12.0).color(MARK));
+                        ui.label(RichText::new(tf("Entrée/sortie {}", &[&(tc((b - a).abs(), self.proj.fps))])).size(12.0).color(MARK));
                     }
                     if (self.shuttle - 1.0).abs() > 1e-6 && self.playing {
                         ui.label(RichText::new(format!("Navette {}{}×", if self.shuttle < 0.0 { "◀ " } else { "▶ " }, self.shuttle.abs())).size(12.0).color(BLUE));
                     }
                     if self.tool == Tool::Pen && !self.pen.is_empty() {
-                        ui.label(RichText::new(format!("Plume : {} point(s) · Entrée pour fermer · Échap pour annuler", self.pen.len())).size(12.0).color(BLUE));
+                        ui.label(RichText::new(tf("Plume : {} point(s) · Entrée pour fermer · Échap pour annuler", &[&(self.pen.len())])).size(12.0).color(BLUE));
                     }
                 }
                 let mut open_dir = None;
@@ -2410,7 +2411,7 @@ impl Cut {
                             ui.label(RichText::new(format!("Export : {e}")).size(12.0).color(RED));
                         }
                         None => {
-                            ui.label(RichText::new(format!("Exporté : {}", j.path.display())).size(12.0).color(GREEN));
+                            ui.label(RichText::new(tf("Exporté : {}", &[&(j.path.display())])).size(12.0).color(GREEN));
                             if ui.small_button(tl("Afficher")).clicked() {
                                 open_dir = Some(j.path.clone());
                             }
@@ -3128,11 +3129,11 @@ impl Cut {
                 let (w, h) = self.out_size(&opts);
                 let fps = if opts.fps == 0 { self.proj.fps } else { opts.fps } as f64;
                 let info = match opts.kind {
-                    1 => format!("Durée {} · environ {:.0} Mo", tc(secs, self.proj.fps), secs * OUT_RATE as f64 * 4.0 / 1e6),
+                    1 => tf("Durée {} · environ {} Mo", &[&(tc(secs, self.proj.fps)), &format!("{:.0}", secs * OUT_RATE as f64 * 4.0 / 1e6)]),
                     2 => format!("{w} × {h} · {} images · environ {:.0} Mo", (secs * fps).ceil(), w as f64 * h as f64 * secs * fps * 0.25 / 1e6),
                     3 => format!("{w} × {h} · {} images PNG", (secs * fps).ceil()),
-                    4 | 5 => format!("{w} × {h} · image à {}", tc(self.t, self.proj.fps)),
-                    _ => format!("{w} × {h} · {} i/s · durée {} · environ {:.0} Mo", fps, tc(secs, self.proj.fps), secs * (opts.mbps as f64 * 1e6 + ABR[opts.abr.min(3)].1 as f64 * 8.0) / 8e6),
+                    4 | 5 => tf("{} × {} · image à {}", &[&format!("{w}"), &format!("{h}"), &(tc(self.t, self.proj.fps))]),
+                    _ => tf("{} × {} · {} i/s · durée {} · environ {} Mo", &[&format!("{w}"), &format!("{h}"), &fps, &(tc(secs, self.proj.fps)), &format!("{:.0}", secs * (opts.mbps as f64 * 1e6 + ABR[opts.abr.min(3)].1 as f64 * 8.0) / 8e6)]),
                 };
                 ui.label(RichText::new(tl(&info)).size(12.0).color(FAINT));
                 ui.add_space(14.0);
@@ -3342,7 +3343,7 @@ fn kind_label(s: &Source) -> String {
 fn media_info(s: &Source) -> String {
     let mut info = s.name();
     if s.kind() != 2 {
-        info.push_str(&format!("\nDurée {}", tc(s.duration, 30)));
+        info.push_str(&tf("\nDurée {}", &[&(tc(s.duration, 30))]));
     }
     if s.has_video {
         info.push_str(&format!("\n{} × {}", s.width, s.height));

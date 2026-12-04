@@ -150,3 +150,21 @@ Vermillon	Zinnoberrot
 Émeraude	Smaragd
 Fine	Fein
 Curseurs	Regler
+Ethone Studio {} · écrit en Rust	Ethone Studio {} · in Rust geschrieben
+Installation pour ton compte Windows, sans droits administrateur, dans : {}	Installation für dein Windows-Konto, ohne Administratorrechte, in: {}
+Installée · v{}	Installiert · v{}
+Mise à jour {} → {}	Update {} → {}
+Rouvre ce fichier dans {}	Diese Datei in {} erneut öffnen
+Terminé · {}	Fertig · {}
+Téléchargement {} %	Download {} %
+Version {} · déjà installée, elle sera réparée	Version {} · bereits installiert, wird repariert
+Version {} · remplace la {}	Version {} · ersetzt {}
+dossier impossible à créer : {}	Ordner konnte nicht erstellt werden: {}
+l'application est encore ouverte, ferme-la puis réessaie ({})	die App ist noch geöffnet, schließe sie und versuche es erneut ({})
+{} a été désinstallé	{} wurde deinstalliert
+{} est installé	{} ist installiert
+{} photo(s) · {} affichée(s)	{} Foto(s) · {} angezeigt
+{} va être supprimée de cet ordinateur. Tes documents ne sont jamais touchés.	{} wird von diesem Computer entfernt. Deine Dokumente bleiben unangetastet.
+{} · clique pour en choisir un autre	{} · klicken, um einen anderen zu wählen
+Échec : {}	Fehlgeschlagen: {}
+écriture impossible dans {} : {}	Schreiben in {} nicht möglich: {}

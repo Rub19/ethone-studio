@@ -9,6 +9,7 @@ mod render;
 mod tutos;
 
 use eframe::egui::{self, Align, Align2, Color32, CornerRadius, FontId, Frame, Key, Layout, Margin, Painter, Rect, RichText, Sense, Shape, Stroke, StrokeKind, TextureHandle, TextureOptions, Ui, Vec2, pos2, vec2};
+use studio_ui::i18n::tf;
 use studio_ui::i18n::tl;
 use engine::{Mark, MarkKind};
 use std::collections::HashMap;
@@ -371,7 +372,7 @@ impl Folio {
                 od.dirty = false;
                 od.name = path.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_default();
                 od.path = Some(path.clone());
-                toast(ctx, format!("Enregistré : {}", path.display()), true);
+                toast(ctx, tf("Enregistré : {}", &[&(path.display())]), true);
                 self.remember(&path);
             }
             Err(e) => toast(ctx, format!("Enregistrement impossible : {e}"), false),
@@ -1181,7 +1182,7 @@ impl Folio {
                     self.progress = None;
                     self.jobs = None;
                     let diff = v.iter().filter(|d| **d > 0.0005).count();
-                    toast(ctx, format!("{diff} page(s) différente(s) sur {}", v.len()), true);
+                    toast(ctx, tf("{} page(s) différente(s) sur {}", &[&format!("{diff}"), &(v.len())]), true);
                     if let Some(c) = &mut self.st.cmp {
                         c.diffs = v;
                     }
@@ -1256,7 +1257,7 @@ impl Folio {
                     && let Some(image) = self.render_page(self.page, 200.0 / 72.0)
                 {
                     match image.save(&path) {
-                        Ok(()) => toast(ctx, format!("Page exportée : {}", path.display()), true),
+                        Ok(()) => toast(ctx, tf("Page exportée : {}", &[&(path.display())]), true),
                         Err(error) => toast(ctx, error.to_string(), false),
                     }
                 }

@@ -1,4 +1,5 @@
 use crate::{Folio, Job, Opened, STAMPS, Tool, engine, render, toast};
+use studio_ui::i18n::tf;
 use studio_ui::i18n::tl;
 use studio_ocr as ocr;
 use eframe::egui::{self, Color32, CornerRadius, Rect, RichText, Sense, Stroke, TextureHandle, TextureOptions, Ui, vec2};
@@ -352,7 +353,7 @@ fn fill_sign(app: &mut Folio, ui: &mut Ui, ctx: &egui::Context) {
     tool_buttons(app, ui, &[Tool::TextBox, Tool::Date, Tool::Sign]);
     hint(ui, tl("Texte : clique où écrire. Date du jour : un clic."));
     ui.add_space(12.0);
-    label(ui, &format!("Champs du formulaire · {}", app.st.fields.len()));
+    label(ui, &tf("Champs du formulaire · {}", &[&(app.st.fields.len())]));
     if app.st.fields.is_empty() {
         hint(ui, tl("Ce PDF n'a pas de champs : utilise Texte, Date et Signature pour le remplir."));
         return;
@@ -386,7 +387,7 @@ fn organize(app: &mut Folio, ui: &mut Ui, ctx: &egui::Context) {
     title(ui, app, tl("Organiser les pages"));
     let n = app.od.as_ref().map_or(0, |o| o.n());
     let idx = app.scope(2);
-    hint(ui, &format!("Agit sur {} : sélectionne des vignettes avec Ctrl+clic ou Maj+clic.", if app.sel.is_empty() { format!("la page {}", app.page + 1) } else { format!("{} page(s) sélectionnée(s)", app.sel.len()) }));
+    hint(ui, &tf("Agit sur {} : sélectionne des vignettes avec Ctrl+clic ou Maj+clic.", &[&(if app.sel.is_empty() { format!("la page {}", app.page + 1) } else { format!("{} page(s) sélectionnée(s)", app.sel.len()) })]));
     ui.add_space(6.0);
     ui.horizontal_wrapped(|ui| {
         if ui.button(tl("↺ Pivoter à gauche")).clicked() {
@@ -486,7 +487,7 @@ fn organize(app: &mut Folio, ui: &mut Ui, ctx: &egui::Context) {
                     for (i, b) in parts.into_iter().enumerate() {
                         let _ = std::fs::write(dir.join(format!("{} - partie {}.pdf", stem(&o.name), i + 1)), b);
                     }
-                    toast(ctx, format!("{k} fichier(s) créés dans {}", dir.display()), true);
+                    toast(ctx, tf("{} fichier(s) créés dans {}", &[&format!("{k}"), &(dir.display())]), true);
                 }
                 Err(e) => toast(ctx, e, false),
             }
@@ -502,7 +503,7 @@ fn organize(app: &mut Folio, ui: &mut Ui, ctx: &egui::Context) {
             toast(ctx, "Toutes les pages semblent vides : rien n'a été supprimé", false);
         } else {
             let k = blank.len();
-            app.edit(ctx, &format!("{k} page(s) blanche(s) supprimée(s)"), |d| engine::delete(d, &blank));
+            app.edit(ctx, &tf("{} page(s) blanche(s) supprimée(s)", &[&format!("{k}")]), |d| engine::delete(d, &blank));
         }
     }
     ui.add_space(6.0);
@@ -510,7 +511,7 @@ fn organize(app: &mut Folio, ui: &mut Ui, ctx: &egui::Context) {
     ui.horizontal(|ui| {
         for (k, name) in [(2usize, "2 pages par feuille"), (4, "4 pages par feuille")] {
             if ui.button(tl(&name)).on_hover_text(tl("Nouvelle mise en page A4 : chaque feuille regroupe plusieurs pages réduites")).clicked() {
-                app.edit(ctx, &format!("{name} : document réorganisé"), |d| engine::n_up(d, k));
+                app.edit(ctx, &tf("{} : document réorganisé", &[&format!("{name}")]), |d| engine::n_up(d, k));
             }
         }
     });
@@ -617,7 +618,7 @@ pub fn create_from_images(app: &mut Folio, ctx: &egui::Context, size: Option<(f3
     match imgs.and_then(|i| engine::images_to_pdf(&i, size)).and_then(|mut d| engine::save(&mut d)) {
         Ok(b) => {
             app.set_doc(Opened::new(b, None, "Nouveau PDF.pdf".into(), ""), ctx);
-            toast(ctx, format!("{} image(s) réunies en PDF", files.len()), true);
+            toast(ctx, tf("{} image(s) réunies en PDF", &[&(files.len())]), true);
         }
         Err(e) => toast(ctx, e, false),
     }
@@ -697,7 +698,7 @@ pub fn ocr_done(app: &mut Folio, ctx: &egui::Context, pages: Vec<(usize, String,
     let words: usize = pages.iter().map(|p| p.2.len()).sum();
     app.st.ocr_text = pages.iter().map(|(i, t, _)| format!("— Page {} —\n{}", i + 1, t.trim())).collect::<Vec<_>>().join("\n\n");
     if layer && words > 0 {
-        app.edit(ctx, &format!("{words} mots reconnus : le PDF est maintenant consultable"), |d| pages.iter().try_for_each(|(i, _, w)| engine::add_text_layer(d, *i, w)));
+        app.edit(ctx, &tf("{} mots reconnus : le PDF est maintenant consultable", &[&format!("{words}")]), |d| pages.iter().try_for_each(|(i, _, w)| engine::add_text_layer(d, *i, w)));
     } else {
         toast(ctx, if words > 0 { format!("{words} mots reconnus") } else { "Aucun texte trouvé".into() }, words > 0);
     }
@@ -749,7 +750,7 @@ fn redact(app: &mut Folio, ui: &mut Ui, ctx: &egui::Context) {
     hint(ui, tl("Trace des rectangles avec l'outil Caviardage sur ce qui doit disparaître. Appliquer remplace ces pages par une image : le texte caché n'existe plus du tout dans le fichier."));
     ui.add_space(6.0);
     tool_buttons(app, ui, &[Tool::Redact]);
-    label(ui, &format!("{} zone(s) à caviarder", app.redactions.len()));
+    label(ui, &tf("{} zone(s) à caviarder", &[&(app.redactions.len())]));
     let mut del = None;
     for (k, (p, r)) in app.redactions.iter().enumerate() {
         ui.horizontal(|ui| {
@@ -810,12 +811,12 @@ fn protect(app: &mut Folio, ui: &mut Ui, ctx: &egui::Context) {
     ui.add_space(6.0);
     if ui.add_enabled(!app.st.pw.is_empty(), egui::Button::new(RichText::new(tl("Enregistrer une copie protégée…")).color(Color32::WHITE)).fill(BLUE)).clicked()
         && let Some(o) = &app.od
-        && let Some(p) = rfd::FileDialog::new().add_filter("PDF", &["pdf"]).set_file_name(format!("{} - protégé.pdf", stem(&o.name))).save_file()
+        && let Some(p) = rfd::FileDialog::new().add_filter("PDF", &["pdf"]).set_file_name(tf("{} - protégé.pdf", &[&(stem(&o.name))])).save_file()
     {
         let mut d = o.doc.clone();
         let [pr, cp, md] = app.st.perm;
         match engine::encrypt(&mut d, &app.st.pw, &app.st.pw_owner, pr, cp, md).and_then(|_| engine::save(&mut d)).and_then(|b| std::fs::write(&p, b).map_err(|e| e.to_string())) {
-            Ok(()) => toast(ctx, format!("Copie protégée : {}", p.display()), true),
+            Ok(()) => toast(ctx, tf("Copie protégée : {}", &[&(p.display())]), true),
             Err(e) => toast(ctx, e, false),
         }
     }
@@ -941,7 +942,7 @@ fn export(app: &mut Folio, ui: &mut Ui, ctx: &egui::Context) {
                             ok += usize::from(r.is_ok());
                         }
                     }
-                    toast(ctx, format!("{ok} image(s) exportée(s) dans {}", dir.display()), ok > 0);
+                    toast(ctx, tf("{} image(s) exportée(s) dans {}", &[&format!("{ok}"), &(dir.display())]), ok > 0);
                 }
             }
             k => {
@@ -956,7 +957,7 @@ fn export(app: &mut Folio, ui: &mut Ui, ctx: &egui::Context) {
                 let (ext, filter, body) = if k == 2 { ("txt", "Texte", texts.join("\n\n\u{c}")) } else { ("rtf", "Document Word (RTF)", engine::to_rtf(&texts)) };
                 if let Some(p) = rfd::FileDialog::new().add_filter(filter, &[ext]).set_file_name(format!("{name}.{ext}")).save_file() {
                     match std::fs::write(&p, body) {
-                        Ok(()) => toast(ctx, format!("Exporté : {}", p.display()), true),
+                        Ok(()) => toast(ctx, tf("Exporté : {}", &[&(p.display())]), true),
                         Err(e) => toast(ctx, e.to_string(), false),
                     }
                 }
@@ -977,7 +978,7 @@ fn export(app: &mut Folio, ui: &mut Ui, ctx: &egui::Context) {
             for (k, (page, img)) in found.iter().enumerate() {
                 ok += usize::from(img.save(dir.join(format!("{name} - p{} - image {}.png", page + 1, k + 1))).is_ok());
             }
-            toast(ctx, format!("{ok} image(s) extraite(s) dans {}", dir.display()), ok > 0);
+            toast(ctx, tf("{} image(s) extraite(s) dans {}", &[&format!("{ok}"), &(dir.display())]), ok > 0);
         }
     }
     ui.add_space(10.0);
@@ -1030,11 +1031,11 @@ fn compare(app: &mut Folio, ui: &mut Ui, ctx: &egui::Context) {
         hint(ui, tl("Compare le document ouvert à une autre version : chaque page reçoit un taux de différence, et les zones modifiées peuvent s'afficher en rouge."));
         return;
     };
-    label(ui, &format!("Comparé à : {}", c.name));
+    label(ui, &tf("Comparé à : {}", &[&c.name]));
     ui.checkbox(&mut app.st.cmp_show, tl("Afficher les différences sur les pages"));
     let mut go = None;
     for (i, d) in c.diffs.iter().enumerate() {
-        let t = if *d <= 0.0005 { "identique".to_string() } else if *d >= 1.0 { "absente d'un des fichiers".into() } else { format!("{:.1} % modifié", d * 100.0) };
+        let t = if *d <= 0.0005 { "identique".to_string() } else if *d >= 1.0 { "absente d'un des fichiers".into() } else { tf("{} % modifié", &[&format!("{:.1}", d * 100.0)]) };
         let col = if *d <= 0.0005 { FAINT } else { Color32::from_rgb(255, 120, 100) };
         if ui.add(egui::Label::new(RichText::new(format!("Page {} · {t}", i + 1)).size(12.0).color(col)).sense(Sense::click())).clicked() {
             go = Some(i);
@@ -1146,7 +1147,7 @@ pub fn bookmarks_list(app: &mut Folio, ui: &mut Ui) {
 
 fn bookmarks(app: &mut Folio, ui: &mut Ui, ctx: &egui::Context) {
     title(ui, app, tl("Signets"));
-    ui.add(egui::TextEdit::singleline(&mut app.st.bm_title).hint_text(format!("Titre du signet (page {})", app.page + 1)).desired_width(f32::INFINITY));
+    ui.add(egui::TextEdit::singleline(&mut app.st.bm_title).hint_text(tf("Titre du signet (page {})", &[&(app.page + 1)])).desired_width(f32::INFINITY));
     let mut changed = false;
     ui.horizontal(|ui| {
         if ui.button(tl("Ajouter pour la page courante")).clicked() {

@@ -1,4 +1,5 @@
 use crate::model::{self, Geom, Item, MeshPt, Stop};
+use studio_ui::i18n::tf;
 use studio_ui::i18n::tl;
 use crate::{Dlg, Doc, GROUPS, NewDoc, PRESETS, Style, Tool, VectorApp, arr, c32, geom, tool_name, FONTS};
 use eframe::egui::{self, Align, Align2, Color32, CornerRadius, FontId, Frame, Layout, Margin, Painter, Pos2, Rect, RichText, Sense, Shape, Stroke, StrokeKind, Ui, Vec2, pos2, vec2};
@@ -596,7 +597,7 @@ impl VectorApp {
                 ui.label(s(format!("{} objet(s)", self.doc.items.len())));
                 let n = self.selection().len();
                 if n > 0 {
-                    ui.label(s(format!("{n} sélectionné(s)")));
+                    ui.label(s(tf("{} sélectionné(s)", &[&format!("{n}")])));
                 }
                 if let Some(l) = self.doc.layers.get(self.active_layer) {
                     ui.label(s(format!("Calque : {}", l.name)));
@@ -1394,7 +1395,7 @@ impl VectorApp {
                         if pro::ghost(ui, tl("Redéfinir")).on_hover_text(tl("Remplace le symbole par la sélection et met à jour ses occurrences")).clicked() {
                             redefine = Some(k);
                         }
-                        if pro::ghost(ui, "×").on_hover_text(format!("Supprimer ({count} occurrence(s) conservée(s))")).clicked() {
+                        if pro::ghost(ui, "×").on_hover_text(tf("Supprimer ({} occurrence(s) conservée(s))", &[&format!("{count}")])).clicked() {
                             delete = Some(k);
                         }
                     });
@@ -1581,7 +1582,7 @@ fn stroke_panel(ui: &mut Ui, it: &mut Item) {
         it.profile = p as u8;
         if !it.widths.is_empty() {
             ui.horizontal(|ui| {
-                hint(ui, &format!("{} point(s) de largeur", it.widths.len()));
+                hint(ui, &tf("{} point(s) de largeur", &[&(it.widths.len())]));
                 if pro::ghost(ui, tl("Réinitialiser")).clicked() {
                     it.widths.clear();
                 }
@@ -1679,7 +1680,7 @@ fn gradient_panel(ui: &mut Ui, it: &mut Item) {
 
 fn mesh_row(ui: &mut Ui, mesh: &mut Vec<MeshPt>) {
     ui.horizontal(|ui| {
-        hint(ui, &format!("Filet : {} point(s) de couleur", mesh.len()));
+        hint(ui, &tf("Filet : {} point(s) de couleur", &[&(mesh.len())]));
         if pro::ghost(ui, tl("Effacer")).clicked() {
             mesh.clear();
         }
@@ -1748,7 +1749,7 @@ fn shape_props(ui: &mut Ui, it: &mut Item) -> bool {
             slider(ui, tl("Arrondi des coins"), r, 0.0..=max, " px");
         }
         Geom::Path { nodes, closed } => {
-            hint(ui, &format!("{} points{}", nodes.len(), if it.sub.is_empty() { String::new() } else { format!(" · {} sous-tracé(s)", it.sub.len()) }));
+            hint(ui, &format!("{} points{}", nodes.len(), if it.sub.is_empty() { String::new() } else { tf(" · {} sous-tracé(s)", &[&(it.sub.len())]) }));
             ui.checkbox(closed, tl("Tracé fermé"));
             ui.horizontal_wrapped(|ui| {
                 if pro::chip(ui, tl("Lisser")).clicked() {

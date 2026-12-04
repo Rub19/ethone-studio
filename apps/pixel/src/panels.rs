@@ -1,4 +1,5 @@
 use crate::doc::{BLENDS, rgb_to_hsl};
+use studio_ui::i18n::tf;
 use studio_ui::i18n::tl;
 use crate::tools::{self, BRUSH_PRESETS, brushy};
 use crate::{Pixel, SWATCH_SETS, lock_glyph};
@@ -393,7 +394,7 @@ impl Pixel {
             }
             let total: u64 = h.iter().map(|v| *v as u64).sum();
             let mean = h.iter().enumerate().map(|(i, v)| i as u64 * *v as u64).sum::<u64>() as f32 / total.max(1) as f32;
-            ui.label(RichText::new(format!("Moyenne {mean:.1} · {} pixels échantillonnés", total)).size(11.5).color(FAINT));
+            ui.label(RichText::new(tf("Moyenne {} · {} pixels échantillonnés", &[&format!("{mean:.1}"), &total])).size(11.5).color(FAINT));
         }
         let pix = |x: f32, y: f32| (x >= 0.0 && y >= 0.0 && (x as u32) < self.composite.width() && (y as u32) < self.composite.height()).then(|| self.composite.get_pixel(x as u32, y as u32).0);
         match self.cursor.and_then(|(x, y)| pix(x, y).map(|c| (x as u32, y as u32, c))) {
@@ -421,7 +422,7 @@ impl Pixel {
         }
         if let Some((a, b)) = self.ruler {
             let (dx, dy) = (b.0 - a.0, b.1 - a.1);
-            ui.label(RichText::new(format!("Règle : {:.1} px · {:.1}°", (dx * dx + dy * dy).sqrt(), -dy.atan2(dx).to_degrees())).size(11.5).color(MUTED));
+            ui.label(RichText::new(tf("Règle : {} px · {}°", &[&format!("{:.1}", (dx * dx + dy * dy).sqrt()), &format!("{:.1}", -dy.atan2(dx).to_degrees())])).size(11.5).color(MUTED));
         }
     }
 
@@ -454,7 +455,7 @@ impl Pixel {
             if ui.small_button(tl("Vider l'historique")).clicked() {
                 self.doc.clear_history();
             }
-            ui.label(RichText::new(format!("{} états max", self.doc.undo_limit)).size(11.0).color(FAINT));
+            ui.label(RichText::new(tf("{} états max", &[&self.doc.undo_limit])).size(11.0).color(FAINT));
         });
     }
 

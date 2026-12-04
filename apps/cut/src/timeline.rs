@@ -1,4 +1,5 @@
 use crate::inspect::draw_keys;
+use studio_ui::i18n::tf;
 use studio_ui::i18n::tl;
 use crate::model::{Clip, LABELS, MARKER_COLORS, Project, TRANSITIONS};
 use crate::{Cut, Drag, G, GROUPS, MARK, MUSIC, PLAYHEAD, Sel, TITLE, Tool, glyph, speaker, tc, tool_glyph, waveform};
@@ -514,7 +515,7 @@ impl Cut {
                     p.rect_stroke(g, CornerRadius::same(6), Stroke::new(1.5, Color32::WHITE), StrokeKind::Inside);
                 }
                 if g.width() > 6.0 && !self.proj.lock[2] {
-                    let resp = ui.interact(g, ui.make_persistent_id(("gap", i)), Sense::click()).on_hover_text(format!("Espace vide de {} — Suppr pour le refermer", tc(c.gap, self.proj.fps)));
+                    let resp = ui.interact(g, ui.make_persistent_id(("gap", i)), Sense::click()).on_hover_text(tf("Espace vide de {} — Suppr pour le refermer", &[&(tc(c.gap, self.proj.fps))]));
                     if resp.clicked() && matches!(self.tool, Tool::Select | Tool::Ripple) {
                         clicked_sel = Some(Sel::Gap(i));
                     }

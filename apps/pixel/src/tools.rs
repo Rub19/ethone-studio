@@ -1,4 +1,5 @@
 use crate::doc::{BLENDS, Blend, blend_name};
+use studio_ui::i18n::tf;
 use studio_ui::i18n::tl;
 use crate::{Pixel, Sheet};
 use eframe::egui::{self, Color32, CornerRadius, Key, Painter, Rect, RichText, Sense, Stroke, StrokeKind, Ui, Vec2, vec2};
@@ -518,7 +519,7 @@ impl Pixel {
                 ui.checkbox(&mut self.show_bounds, tl("Cadre de sélection"));
                 pro::toolbar_sep(ui);
                 for (k, tip) in ["Aligner à gauche", "Centrer horizontalement", "Aligner à droite", "Aligner en haut", "Centrer verticalement", "Aligner en bas"].iter().enumerate() {
-                    if pro::icon_button(ui, 28.0, false, &format!("{tip} (sur la sélection ou la zone de travail)"), |p, r, c| align_icon(p, r, k as u8, c)).clicked() {
+                    if pro::icon_button(ui, 28.0, false, &tf("{} (sur la sélection ou la zone de travail)", &[&format!("{tip}")]), |p, r, c| align_icon(p, r, k as u8, c)).clicked() {
                         let to = self.doc.selection.unwrap_or(self.doc.full());
                         self.doc.next_label = Some(tip.to_string());
                         self.doc.align_layer(k as u8, to);
@@ -584,7 +585,7 @@ impl Pixel {
                 }
             }
             Tool::Note => {
-                hint(ui, &format!("Clique pour poser une note · {} note(s)", self.notes.len()));
+                hint(ui, &tf("Clique pour poser une note · {} note(s)", &[&(self.notes.len())]));
                 if !self.notes.is_empty() && pro::secondary(ui, tl("Tout effacer")).clicked() {
                     self.notes.clear();
                 }
@@ -607,15 +608,15 @@ impl Pixel {
                 pro::option_slider(ui, tl("Tolérance"), &mut self.tolerance, 0..=255, "", false);
                 hint(ui, tl("Trace un rectangle autour de l'objet : il est détouré automatiquement"));
             }
-            Tool::CurvePen => hint(ui, &format!("Clique pour poser des points, double-clic ou clic sur le 1er point pour fermer la courbe en sélection · {} point(s)", self.poly.len())),
+            Tool::CurvePen => hint(ui, &tf("Clique pour poser des points, double-clic ou clic sur le 1er point pour fermer la courbe en sélection · {} point(s)", &[&(self.poly.len())])),
             Tool::PerspCrop => {
-                hint(ui, &format!("Clique les 4 coins dans l'ordre : haut gauche, haut droit, bas droit, bas gauche · {}/4", self.persp.len()));
+                hint(ui, &tf("Clique les 4 coins dans l'ordre : haut gauche, haut droit, bas droit, bas gauche · {}/4", &[&(self.persp.len())]));
                 if !self.persp.is_empty() && pro::secondary(ui, tl("Annuler")).clicked() {
                     self.persp.clear();
                 }
             }
             Tool::Count => {
-                hint(ui, &format!("Clique pour compter · total : {}", self.counts.len()));
+                hint(ui, &tf("Clique pour compter · total : {}", &[&(self.counts.len())]));
                 if !self.counts.is_empty() && pro::secondary(ui, tl("Remettre à zéro")).clicked() {
                     self.counts.clear();
                 }

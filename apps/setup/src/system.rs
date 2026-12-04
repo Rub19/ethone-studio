@@ -3,6 +3,7 @@
 //! Start menu and optional desktop shortcuts, and an entry in « Applications installées ».
 
 use std::os::windows::process::CommandExt;
+use studio_ui::i18n::tf;
 use std::path::{Path, PathBuf};
 use std::process::Command;
 
@@ -90,8 +91,8 @@ pub fn register(id: &str, version: &str) -> Result<(), String> {
         ("Publisher", "REG_SZ", "Ethone".to_string()),
         ("DisplayIcon", "REG_SZ", exe(id).display().to_string()),
         ("InstallLocation", "REG_SZ", dir(id).display().to_string()),
-        ("UninstallString", "REG_SZ", format!("\"{un}\" --uninstall")),
-        ("QuietUninstallString", "REG_SZ", format!("\"{un}\" --uninstall /S")),
+        ("UninstallString", "REG_SZ", tf("\"{}\" --uninstall", &[&format!("{un}")])),
+        ("QuietUninstallString", "REG_SZ", tf("\"{}\" --uninstall /S", &[&format!("{un}")])),
         ("EstimatedSize", "REG_DWORD", size),
         ("NoModify", "REG_DWORD", "1".into()),
         ("NoRepair", "REG_DWORD", "1".into()),

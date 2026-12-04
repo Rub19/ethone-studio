@@ -7,6 +7,7 @@ mod algos;
 mod canvas;
 mod doc;
 use studio_fx::{filters, fx};
+use studio_ui::i18n::tf;
 use studio_ui::i18n::tl;
 mod extras;
 mod inpaint;
@@ -512,7 +513,7 @@ impl Pixel {
                     self.file = Some(path.to_path_buf());
                     self.remember(path);
                 }
-                Err(e) => self.error = Some(format!("Impossible d'ouvrir le projet : {e}")),
+                Err(e) => self.error = Some(tf("Impossible d'ouvrir le projet : {}", &[&format!("{e}")])),
             }
             return;
         }
@@ -533,7 +534,7 @@ impl Pixel {
                     self.set_doc(doc);
                     self.remember(path);
                 }
-                Err(e) => self.error = Some(format!("Impossible d'ouvrir le PSD : {e}")),
+                Err(e) => self.error = Some(tf("Impossible d'ouvrir le PSD : {}", &[&format!("{e}")])),
             }
             return;
         }
@@ -712,7 +713,7 @@ impl Pixel {
                 n += 1;
             }
         }
-        self.error = Some(format!("{n} calque(s) exporté(s) en PNG"));
+        self.error = Some(tf("{} calque(s) exporté(s) en PNG", &[&format!("{n}")]));
     }
 
     pub fn export_sheet(&mut self) {
@@ -868,7 +869,7 @@ impl Pixel {
         }
         let result = cmyk.from_srgb(flat.as_raw()).and_then(|ink| studio_fx::color::write_cmyk_tiff(&path, flat.width(), flat.height(), &ink));
         match result {
-            Ok(()) => studio_ui::handoff::toast(ctx, format!("TIFF CMJN exporté ({})", cmyk.name), true),
+            Ok(()) => studio_ui::handoff::toast(ctx, tf("TIFF CMJN exporté ({})", &[&cmyk.name]), true),
             Err(e) => self.error = Some(format!("Export CMJN impossible : {e}")),
         }
     }
@@ -999,7 +1000,7 @@ impl Pixel {
     }
 
     pub fn new_adjustment_layer(&mut self, k: Kind) {
-        self.doc.next_label = Some(format!("Calque de réglage {}", k.title()));
+        self.doc.next_label = Some(tf("Calque de réglage {}", &[&(k.title())]));
         self.doc.add_adjustment(k, k.defaults());
         if !k.params().is_empty() {
             let i = self.doc.active;
@@ -1392,7 +1393,7 @@ impl Pixel {
             "wm-ai" => self.remove_watermark_ai(ctx),
             x if x.starts_with("wm-sens:") => {
                 self.wm_sens = x[8..].parse().unwrap_or(55.0);
-                studio_ui::handoff::toast(ctx, format!("Sensibilité du filigrane : {:.0}", self.wm_sens), true);
+                studio_ui::handoff::toast(ctx, tf("Sensibilité du filigrane : {}", &[&format!("{:.0}", self.wm_sens)]), true);
             }
             x if x.starts_with("expand:") => self.expand_image(x[7..].parse().unwrap_or(0.1), None, ctx),
             x if x.starts_with("expand-to:") => self.expand_image(0.0, x[10..].parse().ok(), ctx),
@@ -1435,7 +1436,7 @@ impl Pixel {
                 self.doc.next_label = Some("Reçu".into());
                 self.doc.add_layer(name, Some(img.into_rgba8()));
             }
-            Err(e) => self.error = Some(format!("Fichier reçu illisible : {e}")),
+            Err(e) => self.error = Some(tf("Fichier reçu illisible : {}", &[&format!("{e}")])),
         }
     }
 }
@@ -1495,7 +1496,7 @@ impl eframe::App for Pixel {
                 }
             }
         }
-        let proof = self.proof.as_ref().map(|c| format!(" (épreuvage {})", c.name)).unwrap_or_default();
+        let proof = self.proof.as_ref().map(|c| tf(" (épreuvage {})", &[&c.name])).unwrap_or_default();
         let title = if self.home { "Pixel".to_string() } else { format!("{}{}{proof} — Pixel", self.doc.name, if self.doc.modified { " •" } else { "" }) };
         if title != self.title {
             ctx.send_viewport_cmd(egui::ViewportCommand::Title(title.clone()));
@@ -1997,7 +1998,7 @@ impl Pixel {
             });
             ui.separator();
             if self.mie(ui, has, tl("Mémoriser la sélection…"), "") {
-                self.sheet = Some(Sheet::SaveSelection { name: format!("Sélection {}", self.saved_sel.len() + 1) });
+                self.sheet = Some(Sheet::SaveSelection { name: tf("Sélection {}", &[&(self.saved_sel.len() + 1)]) });
             }
             ui.add_enabled_ui(!self.saved_sel.is_empty(), |ui| {
                 ui.menu_button(tl("Récupérer la sélection"), |ui| {
@@ -2250,7 +2251,7 @@ impl Pixel {
                 }
                 ui.label(small(format!("{} × {} px", self.doc.width(), self.doc.height())));
                 if let Some(s) = self.doc.selection {
-                    ui.label(small(format!("Sélection {} × {}", s.width(), s.height())));
+                    ui.label(small(tf("Sélection {} × {}", &[&(s.width()), &(s.height())])));
                 }
                 if let Some((x, y)) = self.cursor {
                     ui.label(small(format!("x {:.0}  y {:.0}", x.floor(), y.floor())));

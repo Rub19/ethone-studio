@@ -289,3 +289,22 @@ Producteur	Produttore
 Sujet	Soggetto
 Catalog	Catalogo
 Page	Pagina
+Agit sur {} : sélectionne des vignettes avec Ctrl+clic ou Maj+clic.	Agisce su {}: seleziona le miniature con Ctrl+clic o Maiusc+clic.
+Champs du formulaire · {}	Campi del modulo · {}
+Comparé à : {}	Confrontato con: {}
+Copie protégée : {}	Copia protetta: {}
+Enregistré : {}	Salvato: {}
+Exporté : {}	Esportato: {}
+Page exportée : {}	Pagina esportata: {}
+Titre du signet (page {})	Titolo del segnalibro (pagina {})
+{} % modifié	{} % modificato
+{} - protégé.pdf	{} - protetto.pdf
+{} : document réorganisé	{}: documento riorganizzato
+{} fichier(s) créés dans {}	{} file creato/i in {}
+{} image(s) exportée(s) dans {}	{} immagine/i esportata/e in {}
+{} image(s) extraite(s) dans {}	{} immagine/i estratta/e in {}
+{} image(s) réunies en PDF	{} immagine/i riunite in PDF
+{} mots reconnus : le PDF est maintenant consultable	{} parole riconosciute: il PDF è ora ricercabile
+{} page(s) blanche(s) supprimée(s)	{} pagina/e vuota/e eliminata/e
+{} page(s) différente(s) sur {}	{} pagina/e diversa/e su {}
+{} zone(s) à caviarder	{} area/e da oscurare

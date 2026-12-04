@@ -739,3 +739,27 @@ Glisse un cadre, ou clique une forme fermée	Arraste uma caixa, ou clique numa f
 Image	Imagem
 Plan de travail 1	Prancheta 1
 Sans titre	Sem título
+ · {} sous-tracé(s)	 · {} subtraçado(s)
+Coup de pinceau {}	Pincelada {}
+Export {} terminé	Exportação {} concluída
+Filet : {} point(s) de couleur	Preenchimento: {} ponto(s) de cor
+Nettoyage : {} objet(s) vide(s) supprimé(s)	Limpeza: {} objeto(s) vazio(s) removido(s)
+Plan de travail {}	Prancheta {}
+QR code groupé ajouté à droite du texte ({}×{})	Código QR agrupado adicionado à direita do texto ({}×{})
+Rangée {}	Linha {}
+Supprimer ({} occurrence(s) conservée(s))	Eliminar ({} ocorrência(s) mantida(s))
+Sélectionne au moins {} objets	Selecione pelo menos {} objetos
+Sélectionner : {}	Selecionar: {}
+Vectorisation : {} couche(s) de couleur	Vetorização: {} camada(s) de cor
+{} (vectorisé)	{} (vetorizado)
+{} : aucun résultat (les formes se chevauchent-elles ?)	{}: nenhum resultado (as formas sobrepõem-se?)
+{} ajouté aux effets bitmap de l'export	{} adicionado aos efeitos bitmap da exportação
+{} décalé	{} deslocado
+{} icônes enregistrées dans {}	{} ícones guardados em {}
+{} objet(s) recoloré(s) : {}	{} objeto(s) recolorido(s): {}
+{} objet(s) sélectionné(s)	{} objeto(s) selecionado(s)
+{} occurrence(s) pulvérisée(s)	{} instância(s) pulverizada(s)
+{} point(s) de largeur	{} ponto(s) de largura
+{} sélectionné(s)	{} selecionado(s)
+{} étapes créées entre les deux objets	{} passos criados entre os dois objetos
+Échelle {} % × {} %	Escala {} % × {} %

@@ -1,4 +1,5 @@
 use crate::model::{self, CharStyle, Doc, Frame, Kind, Layer, MASTER, NUMBERING, ObjStyle, Section};
+use studio_ui::i18n::tf;
 use studio_ui::i18n::tl;
 use crate::{PageApp, STYLES, color_row};
 use eframe::egui::{self, Align, Align2, Color32, CornerRadius, FontId, Key, Layout, RichText, Sense, Ui, Vec2, vec2};
@@ -301,7 +302,7 @@ impl PageApp {
         st.next = k + 1;
         (self.page, self.sel) = (hits[k].0, Some(hits[k].1));
         self.picks.clear();
-        st.result = Some(format!("Bloc {} sur {} contenant « {} » (page {})", k + 1, hits.len(), st.find, self.doc.page_label(hits[k].0)));
+        st.result = Some(tf("Bloc {} sur {} contenant « {} » (page {})", &[&(k + 1), &(hits.len()), &st.find, &(self.doc.page_label(hits[k].0))]));
     }
 
     pub fn typo_all(&mut self, kinds: &[usize]) -> usize {
@@ -518,7 +519,7 @@ impl PageApp {
                 *link = None;
             }
         }
-        self.notice = Some((format!("{made} copie(s) créée(s)"), true));
+        self.notice = Some((tf("{} copie(s) créée(s)", &[&format!("{made}")]), true));
     }
 
     pub fn make_toc(&mut self, o: &TocOpts) {
@@ -563,7 +564,7 @@ impl PageApp {
         let mut f = Frame::new(m, m, pw - 2.0 * m, ph - 2.0 * m, k);
         f.name = "Table des matières".into();
         self.push_frame(f);
-        self.notice = Some((format!("Table des matières : {} entrée(s)", lines.len() - usize::from(!o.title.is_empty())), true));
+        self.notice = Some((tf("Table des matières : {} entrée(s)", &[&(lines.len() - usize::from(!o.title.is_empty()))]), true));
     }
 
     pub fn compute_preflight(&self) -> Vec<Issue> {
@@ -577,7 +578,7 @@ impl PageApp {
             for (fi, f) in self.doc.pages[pi].frames.iter().enumerate() {
                 let name = f.title();
                 if over.get(fi).copied().unwrap_or(false) {
-                    push(pi, Some(fi), true, format!("Texte en excès : {name}"));
+                    push(pi, Some(fi), true, tf("Texte en excès : {}", &[&format!("{name}")]));
                 }
                 match &f.kind {
                     Kind::Image { path, zoom, .. } => {
@@ -588,7 +589,7 @@ impl PageApp {
                         } else if let Ok((w, _)) = image::image_dimensions(path) {
                             let ppi = w as f32 / (f.w * zoom / 72.0).max(0.01);
                             if ppi < 150.0 {
-                                push(pi, Some(fi), false, format!("Résolution faible ({ppi:.0} ppp) : {name}"));
+                                push(pi, Some(fi), false, tf("Résolution faible ({} ppp) : {}", &[&format!("{ppi:.0}"), &format!("{name}")]));
                             }
                         }
                     }
@@ -600,7 +601,7 @@ impl PageApp {
                             push(pi, Some(fi), false, format!("Espaces doubles : {name}"));
                         }
                         if *size < 6.0 {
-                            push(pi, Some(fi), false, format!("Corps très petit ({size:.1} pt) : {name}"));
+                            push(pi, Some(fi), false, tf("Corps très petit ({} pt) : {}", &[&format!("{size:.1}"), &format!("{name}")]));
                         }
                         if !self.families.contains(family) {
                             push(pi, Some(fi), true, format!("Police absente : {family}"));
@@ -609,9 +610,9 @@ impl PageApp {
                     _ => {}
                 }
                 if f.x + f.w < -b || f.y + f.h < -b || f.x > pw + b || f.y > ph + b {
-                    push(pi, Some(fi), false, format!("Hors de la page : {name}"));
+                    push(pi, Some(fi), false, tf("Hors de la page : {}", &[&format!("{name}")]));
                 } else if b <= 0.0 && (f.x < -0.5 || f.y < -0.5 || f.x + f.w > pw + 0.5 || f.y + f.h > ph + 0.5) && !matches!(f.kind, Kind::Text { .. }) {
-                    push(pi, Some(fi), false, format!("Déborde de la page sans fond perdu : {name}"));
+                    push(pi, Some(fi), false, tf("Déborde de la page sans fond perdu : {}", &[&format!("{name}")]));
                 }
                 if !f.fx.note.is_empty() {
                     push(pi, Some(fi), false, format!("Note : {}", f.fx.note.lines().next().unwrap_or("")));
@@ -692,7 +693,7 @@ impl PageApp {
         pro::dock_panel(ui, "links", tl("Liens"), |ui| {
             ui.spacing_mut().item_spacing.y = 4.0;
             let missing = links.iter().filter(|l| !std::path::Path::new(&l.2).is_file()).count();
-            ui.label(RichText::new(format!("{} image(s) placée(s) · {missing} manquante(s)", links.len())).size(12.0).color(if missing > 0 { RED } else { MUTED }));
+            ui.label(RichText::new(tf("{} image(s) placée(s) · {} manquante(s)", &[&(links.len()), &format!("{missing}")])).size(12.0).color(if missing > 0 { RED } else { MUTED }));
             for (p, i, path) in &links {
                 let ok = std::path::Path::new(path).is_file();
                 let name = std::path::Path::new(path).file_name().map(|s| s.to_string_lossy().into_owned()).unwrap_or_default();
@@ -756,7 +757,7 @@ impl PageApp {
                     }
                 }
             }
-            self.notice = Some((format!("{found} lien(s) rétabli(s)"), found > 0));
+            self.notice = Some((tf("{} lien(s) rétabli(s)", &[&format!("{found}")]), found > 0));
         }
     }
 
@@ -906,7 +907,7 @@ impl PageApp {
             self.doc.char_styles.remove(k);
         }
         if new_c {
-            self.char_sheet = Some(CharStyle { name: format!("Caractère {}", self.doc.char_styles.len() + 1), bold: true, italic: false, underline: false, strike: false, caps: false, color: None, scale: 1.0 });
+            self.char_sheet = Some(CharStyle { name: tf("Caractère {}", &[&(self.doc.char_styles.len() + 1)]), bold: true, italic: false, underline: false, strike: false, caps: false, color: None, scale: 1.0 });
         }
         let mut del_o = None;
         let mut apply_o = None;
@@ -1148,7 +1149,7 @@ impl PageApp {
                 if let Some(k) = remove {
                     self.doc.sections.remove(k);
                 }
-                if pro::ghost(ui, &format!("+ Nouvelle section à la page {}", cur + 1)).clicked() && !self.doc.sections.iter().any(|s| s.start == cur) {
+                if pro::ghost(ui, &tf("+ Nouvelle section à la page {}", &[&(cur + 1)])).clicked() && !self.doc.sections.iter().any(|s| s.start == cur) {
                     self.doc.sections.push(Section { start: cur, name: format!("Section {}", self.doc.sections.len() + 1), prefix: String::new(), first: 1, style: 0 });
                 }
                 ui.add_space(10.0);
@@ -1240,7 +1241,7 @@ impl PageApp {
             let keep = match self.frames().get_mut(i) {
                 Some(f) => pro::sheet(ctx, "note", 380.0, |ui| {
                     ui.label(RichText::new(tl("Note")).font(semibold(18.0)).color(INK_STRONG));
-                    ui.label(RichText::new(format!("Sur « {} » · jamais imprimée ni exportée", f.title())).size(12.0).color(MUTED));
+                    ui.label(RichText::new(tf("Sur « {} » · jamais imprimée ni exportée", &[&(f.title())])).size(12.0).color(MUTED));
                     ui.add_space(8.0);
                     egui::ScrollArea::vertical().max_height(200.0).show(ui, |ui| {
                         ui.add(egui::TextEdit::multiline(&mut f.fx.note).desired_rows(5).desired_width(f32::INFINITY));

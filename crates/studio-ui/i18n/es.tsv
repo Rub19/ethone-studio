@@ -150,3 +150,21 @@ Vermillon	Bermellón
 Émeraude	Esmeralda
 Fine	Fina
 Curseurs	Controles
+Ethone Studio {} · écrit en Rust	Ethone Studio {} · escrito en Rust
+Installation pour ton compte Windows, sans droits administrateur, dans : {}	Instalación para tu cuenta de Windows, sin permisos de administrador, en: {}
+Installée · v{}	Instalada · v{}
+Mise à jour {} → {}	Actualización {} → {}
+Rouvre ce fichier dans {}	Reabrir este archivo en {}
+Terminé · {}	Terminado · {}
+Téléchargement {} %	Descargando {} %
+Version {} · déjà installée, elle sera réparée	Versión {} · ya instalada, se reparará
+Version {} · remplace la {}	Versión {} · sustituye a la {}
+dossier impossible à créer : {}	no se pudo crear la carpeta: {}
+l'application est encore ouverte, ferme-la puis réessaie ({})	la aplicación sigue abierta, ciérrala y vuelve a intentarlo ({})
+{} a été désinstallé	{} se ha desinstalado
+{} est installé	{} está instalado
+{} photo(s) · {} affichée(s)	{} foto(s) · {} mostrada(s)
+{} va être supprimée de cet ordinateur. Tes documents ne sont jamais touchés.	{} se eliminará de este ordenador. Tus documentos nunca se tocan.
+{} · clique pour en choisir un autre	{} · haz clic para elegir otro
+Échec : {}	Error: {}
+écriture impossible dans {} : {}	no se puede escribir en {}: {}

@@ -808,3 +808,17 @@ Clic : sommet · glisser : courbe · clic sur le 1er : fermer	Click: vertex · d
 Clic sur un segment du tracé sélectionné	Click a segment of the selected path
 Clic sur un sommet pour le retirer	Click a vertex to remove it
 Clic : angle ↔ courbe · glisser : nouvelles poignées	Click: corner ↔ curve · drag: new handles
+Lancer le rendu ({})	Start render ({})
+Repère {}	Guide {}
+Planche de sprites {} px, {} i/s	Sprite sheet {} px, {} fps
+Calques en cascade : {} d'écart	Cascading layers: {} apart
+Durée adaptée à {} s	Duration fitted to {} s
+{} images de {}×{} en {}×{} : {}	{} images of {}×{} as {}×{}: {}
+{} calques en cascade	{} cascading layers
+{} appliqué à « {} »	{} applied to "{}"
+Export {} terminé	Export {} finished
+{} · {} · {} Clic : choisir · Maj/Ctrl+clic : ajouter · glisser : déplacer	
+{} sommets · outil Plume (G) pour éditer	{} vertices · Pen tool (G) to edit
+{} traits · Pinceau (Ctrl+B) pour peindre, Gomme pour effacer	{} strokes · Brush (Ctrl+B) to paint, Eraser to erase
+Image clé de {} à la tête de lecture	{} keyframe at the playhead
+{} animée · {} clés	{} animated · {} keys

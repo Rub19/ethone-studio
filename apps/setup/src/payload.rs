@@ -2,6 +2,7 @@
 //! version (16 bytes) · app id (16 bytes) · stub length (u64 LE) · payload length (u64 LE) · "ETHSETUP".
 
 use flate2::read::GzDecoder;
+use studio_ui::i18n::tf;
 use std::io::{Read, Write};
 use std::path::Path;
 
@@ -62,7 +63,7 @@ pub fn extract(file: &[u8], f: &Footer, target: &Path, report: &dyn Fn(f32)) -> 
     let start = f.stub_len as usize;
     let gz = file.get(start..start + f.payload_len as usize).ok_or("installateur incomplet")?;
     let tmp = target.with_extension("new");
-    let mut out = std::fs::File::create(&tmp).map_err(|e| format!("écriture impossible dans {} : {e}", tmp.display()))?;
+    let mut out = std::fs::File::create(&tmp).map_err(|e| tf("écriture impossible dans {} : {}", &[&(tmp.display()), &format!("{e}")]))?;
     let mut dec = GzDecoder::new(gz);
     let mut buf = vec![0u8; 256 * 1024];
     let mut done = 0usize;
@@ -81,7 +82,7 @@ pub fn extract(file: &[u8], f: &Footer, target: &Path, report: &dyn Fn(f32)) -> 
             Ok(()) => return Ok(()),
             Err(e) if attempt == 39 => {
                 let _ = std::fs::remove_file(&tmp);
-                return Err(format!("l'application est encore ouverte, ferme-la puis réessaie ({e})"));
+                return Err(tf("l'application est encore ouverte, ferme-la puis réessaie ({})", &[&format!("{e}")]));
             }
             Err(_) => std::thread::sleep(std::time::Duration::from_millis(250)),
         }

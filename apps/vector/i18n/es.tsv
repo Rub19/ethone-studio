@@ -739,3 +739,27 @@ Glisse un cadre, ou clique une forme fermée	Arrastra un recuadro o haz clic en 
 Image	Imagen
 Plan de travail 1	Mesa de trabajo 1
 Sans titre	Sin título
+ · {} sous-tracé(s)	 · {} subtrazado(s)
+Coup de pinceau {}	Pincelada {}
+Export {} terminé	Exportación {} terminada
+Filet : {} point(s) de couleur	Relleno: {} punto(s) de color
+Nettoyage : {} objet(s) vide(s) supprimé(s)	Limpieza: {} objeto(s) vacío(s) eliminado(s)
+Plan de travail {}	Mesa de trabajo {}
+QR code groupé ajouté à droite du texte ({}×{})	Código QR agrupado añadido a la derecha del texto ({}×{})
+Rangée {}	Fila {}
+Supprimer ({} occurrence(s) conservée(s))	Eliminar ({} instancia(s) conservada(s))
+Sélectionne au moins {} objets	Selecciona al menos {} objetos
+Sélectionner : {}	Seleccionar: {}
+Vectorisation : {} couche(s) de couleur	Vectorización: {} capa(s) de color
+{} (vectorisé)	{} (vectorizado)
+{} : aucun résultat (les formes se chevauchent-elles ?)	{}: ningún resultado (¿se solapan las formas?)
+{} ajouté aux effets bitmap de l'export	{} añadido a los efectos de mapa de bits de la exportación
+{} décalé	{} desplazado
+{} icônes enregistrées dans {}	{} iconos guardados en {}
+{} objet(s) recoloré(s) : {}	{} objeto(s) recoloreado(s): {}
+{} objet(s) sélectionné(s)	{} objeto(s) seleccionado(s)
+{} occurrence(s) pulvérisée(s)	{} instancia(s) rociada(s)
+{} point(s) de largeur	{} punto(s) de anchura
+{} sélectionné(s)	{} seleccionado(s)
+{} étapes créées entre les deux objets	{} pasos creados entre los dos objetos
+Échelle {} % × {} %	Escala {} % × {} %

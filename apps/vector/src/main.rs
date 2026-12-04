@@ -12,6 +12,7 @@ mod panels;
 mod tutos;
 
 use eframe::egui::{self, Color32, Frame, Key, Margin, Pos2, Rect, TextureHandle, Ui, Vec2, pos2, vec2};
+use studio_ui::i18n::tf;
 use studio_ui::i18n::tl;
 use model::{BBox, Board, Doc, Geom, Item, Layer, Node, P};
 use resvg::{tiny_skia, usvg};
@@ -1198,7 +1199,7 @@ impl VectorApp {
         let n = before - self.doc.items.len();
         self.sel = None;
         self.extra.clear();
-        self.info = Some(format!("Nettoyage : {n} objet(s) vide(s) supprimé(s)"));
+        self.info = Some(tf("Nettoyage : {} objet(s) vide(s) supprimé(s)", &[&format!("{n}")]));
         if n == 0 {
             self.undo.pop();
         }
@@ -1233,7 +1234,7 @@ impl VectorApp {
         let items: Vec<Item> = all.iter().map(|i| self.doc.items[*i].clone()).collect();
         let out = geom::pathfinder(&items, op);
         if out.is_empty() {
-            self.info = Some(format!("{} : aucun résultat (les formes se chevauchent-elles ?)", geom::PATHFINDER[op]));
+            self.info = Some(tf("{} : aucun résultat (les formes se chevauchent-elles ?)", &[&(geom::PATHFINDER[op])]));
             return;
         }
         self.checkpoint();
@@ -1353,7 +1354,7 @@ impl VectorApp {
         self.checkpoint();
         let all = self.doc.all_boards();
         let right = all.iter().map(|b| b.x + b.w).fold(0.0, f32::max);
-        self.doc.boards.push(Board { name: format!("Plan de travail {}", all.len() + 1), x: right + 80.0, y: 0.0, w, h });
+        self.doc.boards.push(Board { name: tf("Plan de travail {}", &[&(all.len() + 1)]), x: right + 80.0, y: 0.0, w, h });
         self.active_board = self.doc.boards.len();
         self.fit_pending = 2;
     }
@@ -1520,7 +1521,7 @@ impl VectorApp {
                 self.checkpoint();
                 self.set_selection(vec![a.min(h), a.max(h)]);
                 self.apply_dlg(&Dlg::Blend { steps: self.o.blend_steps }, false);
-                self.info = Some(format!("{} étapes créées entre les deux objets", self.o.blend_steps));
+                self.info = Some(tf("{} étapes créées entre les deux objets", &[&self.o.blend_steps]));
             }
             None => {
                 self.o.blend_from = Some(h);
@@ -1547,7 +1548,7 @@ impl VectorApp {
             it.layer = self.active_layer;
             self.push_item(it);
         }
-        self.info = Some(format!("{n} occurrence(s) pulvérisée(s)"));
+        self.info = Some(tf("{} occurrence(s) pulvérisée(s)", &[&format!("{n}")]));
     }
 
     fn place_symbol(&mut self, k: usize) {
@@ -1822,7 +1823,7 @@ impl VectorApp {
             Ok(())
         })();
         match result {
-            Ok(()) => self.info = Some(format!("Export {} terminé", ext.to_uppercase())),
+            Ok(()) => self.info = Some(tf("Export {} terminé", &[&(ext.to_uppercase())])),
             Err(e) => self.error = Some(format!("Export : {e}")),
         }
     }
@@ -2264,7 +2265,7 @@ impl VectorApp {
 
         ];
         for (id, label, min, _) in outils::TOOLS {
-            let reason = if min > 1 { format!("Sélectionne au moins {min} objets") } else { "Sélectionne d'abord un objet".to_string() };
+            let reason = if min > 1 { tf("Sélectionne au moins {} objets", &[&format!("{min}")]) } else { "Sélectionne d'abord un objet".to_string() };
             v.push(studio_ui::palette::Cmd::new(format!("Outil : {label}"), "Vector · nouvel outil · sélection", format!("tool:{id}")).enabled_if(selection_count >= min, &reason));
         }
         v.push(studio_ui::palette::Cmd::new(tl("QR code vectoriel du texte sélectionné"), tl("Objet · groupé, net à toutes les tailles"), "qr").enabled_if(text_selected, "Sélectionne d'abord un texte"));
@@ -2275,7 +2276,7 @@ impl VectorApp {
         v.push(studio_ui::palette::Cmd::new(tl("Grouper la sélection"), tl("Objets · Ctrl+G"), "group").enabled_if(selection_count > 1, "Sélectionne au moins deux objets"));
         v.push(studio_ui::palette::Cmd::new(tl("Dégrouper la sélection"), tl("Objets · Ctrl+Maj+G"), "ungroup").enabled_if(has_selection, "Sélectionne d'abord un groupe"));
         for (label, kind) in [("Même couleur de fond", 0), ("Même couleur de contour", 1), ("Même type d'objet", 5), ("Même aspect complet", 6)] {
-            v.push(studio_ui::palette::Cmd::new(format!("Sélectionner : {label}"), "Objet actif · document", format!("select-same:{kind}")).enabled_if(has_selection, "Sélectionne d'abord un objet de référence"));
+            v.push(studio_ui::palette::Cmd::new(tf("Sélectionner : {}", &[&format!("{label}")]), "Objet actif · document", format!("select-same:{kind}")).enabled_if(has_selection, "Sélectionne d'abord un objet de référence"));
         }
         for (k, name) in model::RECOLOR.iter().enumerate() {
             v.push(studio_ui::palette::Cmd::new(format!("Recolorer : {name}"), "Sélection, sinon tout", format!("recolor:{k}")));
@@ -2303,7 +2304,7 @@ impl VectorApp {
         if let Some(kind) = id.strip_prefix("select-same:").and_then(|value| value.parse::<u8>().ok()) {
             if self.sel.is_some() {
                 self.select_same(kind);
-                studio_ui::handoff::toast(ctx, format!("{} objet(s) sélectionné(s)", self.selection().len()), true);
+                studio_ui::handoff::toast(ctx, tf("{} objet(s) sélectionné(s)", &[&(self.selection().len())]), true);
             } else {
                 studio_ui::handoff::toast(ctx, "Sélectionne d'abord un objet de référence".into(), false);
             }
@@ -2318,7 +2319,7 @@ impl VectorApp {
             self.checkpoint();
             let title = studio_fx::stack::kind(&effect.kind).map_or("Effet", |kind| kind.title());
             self.doc.raster_fx.push(effect);
-            studio_ui::handoff::toast(ctx, format!("{title} ajouté aux effets bitmap de l'export"), true);
+            studio_ui::handoff::toast(ctx, tf("{} ajouté aux effets bitmap de l'export", &[&format!("{title}")]), true);
             return;
         }
         if id == "qr" {
@@ -2359,7 +2360,7 @@ impl VectorApp {
             }
             let idx: Vec<usize> = (0..self.doc.items.len()).filter(|i| self.doc.items[*i].group == g).collect();
             self.set_selection(idx);
-            studio_ui::handoff::toast(ctx, format!("QR code groupé ajouté à droite du texte ({n}×{n})"), true);
+            studio_ui::handoff::toast(ctx, tf("QR code groupé ajouté à droite du texte ({}×{})", &[&format!("{n}"), &format!("{n}")]), true);
             return;
         }
         if id == "icon-pack" {
@@ -2375,7 +2376,7 @@ impl VectorApp {
                     ok += 1;
                 }
             }
-            studio_ui::handoff::toast(ctx, format!("{ok} icônes enregistrées dans {}", dir.display()), ok > 0);
+            studio_ui::handoff::toast(ctx, tf("{} icônes enregistrées dans {}", &[&format!("{ok}"), &(dir.display())]), ok > 0);
             return;
         }
         if let Some(k) = id.strip_prefix("recolor:").and_then(|k| k.parse::<usize>().ok()) {
@@ -2390,7 +2391,7 @@ impl VectorApp {
                     *c = model::recolor(*c, k);
                 }
             }
-            studio_ui::handoff::toast(ctx, format!("{} objet(s) recoloré(s) : {}", targets.len(), model::RECOLOR[k]), true);
+            studio_ui::handoff::toast(ctx, tf("{} objet(s) recoloré(s) : {}", &[&(targets.len()), &(model::RECOLOR[k])]), true);
             return;
         }
         match id {

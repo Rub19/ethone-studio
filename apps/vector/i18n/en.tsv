@@ -883,3 +883,27 @@ Clique un tracé pour écrire le long	Click a path to type along it
 Clique pour écrire de haut en bas	Click to write top to bottom
 Clique pour écrire, clique un texte pour le modifier	Click to write, click a text to edit it
 Caractère et paragraphe	Character and paragraph
+Échelle {} % × {} %	Scale {} % × {} %
+Plan de travail {}	Artboard {}
+Rangée {}	Row {}
+Coup de pinceau {}	Brush stroke {}
+{} décalé	{} moved
+Vectorisation : {} couche(s) de couleur	Vectorization: {} colour layer(s)
+{} (vectorisé)	{} (vectorized)
+Nettoyage : {} objet(s) vide(s) supprimé(s)	Cleanup: {} empty object(s) removed
+{} : aucun résultat (les formes se chevauchent-elles ?)	{}: no result (do the shapes overlap?)
+{} étapes créées entre les deux objets	{} steps created between the two objects
+{} occurrence(s) pulvérisée(s)	{} instance(s) sprayed
+Export {} terminé	Export {} finished
+Sélectionne au moins {} objets	Select at least {} objects
+Sélectionner : {}	Select: {}
+{} objet(s) sélectionné(s)	{} object(s) selected
+{} ajouté aux effets bitmap de l'export	{} added to the export's bitmap effects
+QR code groupé ajouté à droite du texte ({}×{})	Grouped QR code added to the right of the text ({}×{})
+{} icônes enregistrées dans {}	{} icons saved in {}
+{} objet(s) recoloré(s) : {}	{} object(s) recoloured: {}
+{} sélectionné(s)	{} selected
+Supprimer ({} occurrence(s) conservée(s))	Delete ({} occurrence(s) kept)
+{} point(s) de largeur	{} width point(s)
+Filet : {} point(s) de couleur	Fill: {} colour point(s)
+ · {} sous-tracé(s)	 · {} subpath(s)

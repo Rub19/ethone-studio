@@ -85,6 +85,26 @@ pub fn tl<'a>(fr: &'a str) -> &'a str {
     v[k].get(fr).or_else(|| v[1].get(fr)).copied().unwrap_or(fr)
 }
 
+/// A sentence with holes: `tf("{} photo(s) · {} affichée(s)", &[&n, &shown])` translates the
+/// template, then fills each `{}` in order. A translation with a different number of holes is ignored.
+pub fn tf(fr: &str, args: &[&dyn std::fmt::Display]) -> String {
+    use std::fmt::Write;
+    let t = tl(fr);
+    let t = if t.matches("{}").count() == fr.matches("{}").count() { t } else { fr };
+    let mut out = String::with_capacity(t.len() + 16);
+    let mut it = args.iter();
+    let mut rest = t;
+    while let Some(i) = rest.find("{}") {
+        out.push_str(&rest[..i]);
+        if let Some(a) = it.next() {
+            let _ = write!(out, "{a}");
+        }
+        rest = &rest[i + 2..];
+    }
+    out.push_str(rest);
+    out
+}
+
 /// A shortcut label ("Ctrl+Maj+Suppr") with its key names in the interface language.
 pub fn keys(fr: &str) -> String {
     let k = lang();
@@ -140,6 +160,16 @@ mod tests {
         assert_eq!(keys("Ctrl+Maj+Suppr"), "Strg+Umschalt+Entf");
         set_lang(0);
         assert_eq!(keys("Ctrl+Maj+S"), "Ctrl+Maj+S");
+    }
+
+    #[test]
+    fn templates_fill_their_holes_in_order() {
+        register_lang(3, "{} photo(s) test · {} affichée(s)\t{} Foto(s) · {} angezeigt\nTrou test {}\tFalsch\n");
+        set_lang(3);
+        assert_eq!(tf("{} photo(s) test · {} affichée(s)", &[&5, &"3"]), "5 Foto(s) · 3 angezeigt");
+        assert_eq!(tf("Trou test {}", &[&1]), "Trou test 1", "a translation that lost its hole is ignored");
+        set_lang(0);
+        assert_eq!(tf("{} photo(s) test · {} affichée(s)", &[&5, &3]), "5 photo(s) test · 3 affichée(s)");
     }
 
     #[test]

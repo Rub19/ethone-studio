@@ -289,3 +289,22 @@ Producteur	Produtor
 Sujet	Motivo
 Catalog	Catálogo
 Page	Página
+Agit sur {} : sélectionne des vignettes avec Ctrl+clic ou Maj+clic.	Atua sobre {}: selecione miniaturas com Ctrl+clique ou Shift+clique.
+Champs du formulaire · {}	Campos do formulário · {}
+Comparé à : {}	Comparado com: {}
+Copie protégée : {}	Cópia protegida: {}
+Enregistré : {}	Guardado: {}
+Exporté : {}	Exportado: {}
+Page exportée : {}	Página exportada: {}
+Titre du signet (page {})	Título do marcador (página {})
+{} % modifié	{} % alterado
+{} - protégé.pdf	{} - protegido.pdf
+{} : document réorganisé	{}: documento reorganizado
+{} fichier(s) créés dans {}	{} ficheiro(s) criado(s) em {}
+{} image(s) exportée(s) dans {}	{} imagem(ns) exportada(s) para {}
+{} image(s) extraite(s) dans {}	{} imagem(ns) extraída(s) para {}
+{} image(s) réunies en PDF	{} imagem(ns) reunida(s) em PDF
+{} mots reconnus : le PDF est maintenant consultable	{} palavras reconhecidas: o PDF já é pesquisável
+{} page(s) blanche(s) supprimée(s)	{} página(s) em branco eliminada(s)
+{} page(s) différente(s) sur {}	{} página(s) diferente(s) de {}
+{} zone(s) à caviarder	{} zona(s) a rasurar

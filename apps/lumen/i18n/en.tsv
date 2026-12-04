@@ -704,3 +704,19 @@ Plage de luminance	Luminance range
 Plage de couleur	Colour range
 Image entière	Whole image
 Suppression	Removal
+Instantané {}	Snapshot {}
+{} touche(s) de pinceau	{} brush stroke(s)
+{} photos sélectionnées	{} photos selected
+S'applique à {} photo{}	Applies to {} photo{}
+{} étoile(s) attribuée(s) à {} photo(s)	{} star(s) given to {} photo(s)
+Réglages synchronisés vers {} photo(s)	Settings synced to {} photo(s)
+{} photo(s) floue(s) rejetée(s) (X)	{} blurry photo(s) rejected (X)
+{} photo(s) floue(s) sélectionnée(s)	{} blurry photo(s) selected
+{} sur {} photo(s)	{} on {} photo(s)
+{} · {} photo(s) · {} affichée(s){}	{} · {} photo(s) · {} shown{}
+Export terminé, {} erreur(s)	Export finished, {} error(s)
+{} photo(s) exportée(s)	{} photo(s) exported
+{} et {} autres	{} and {} more
+Masque « {} » créé : règle ses curseurs dans le panneau Masques	Mask "{}" created: set its sliders in the Masks panel
+{} masque(s) · {} retouche(s) · {} instantané(s)	{} mask(s) · {} retouch(es) · {} snapshot(s)
+{} Double-clic : valeur par défaut	{} Double-click: default value

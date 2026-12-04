@@ -20,6 +20,7 @@ use eframe::egui::{
     pos2, vec2,
 };
 use export::ExportOpts;
+use studio_ui::i18n::tf;
 use studio_ui::i18n::tl;
 use model::{BLENDS, Comp, Content, Ease, Ease2, Layer, MATTES, Marker, PROPS, Prop};
 use viewer::{Tool, ToolOpts, VDrag};
@@ -1129,7 +1130,7 @@ impl Motion {
         let t = self.t;
         if !self.comp.markers.iter().any(|m| (m.t - t).abs() < 1e-3) {
             let n = self.comp.markers.len() + 1;
-            self.comp.markers.push(Marker { t, name: format!("Repère {n}") });
+            self.comp.markers.push(Marker { t, name: tf("Repère {}", &[&format!("{n}")]) });
             self.comp.markers.sort_by(|a, b| a.t.total_cmp(&b.t));
         }
     }
@@ -1465,10 +1466,10 @@ impl Motion {
 
         ];
         for (size, fps) in [(128u32, 12u32), (256, 12), (256, 24), (512, 12)] {
-            v.push(studio_ui::palette::Cmd::new(format!("Planche de sprites {size} px, {fps} i/s"), "Export pour jeux · PNG transparent", format!("sprites:{size}:{fps}")));
+            v.push(studio_ui::palette::Cmd::new(tf("Planche de sprites {} px, {} i/s", &[&format!("{size}"), &format!("{fps}")]), "Export pour jeux · PNG transparent", format!("sprites:{size}:{fps}")));
         }
         for (step, name) in [(0.1, "0,1 s"), (0.25, "0,25 s"), (0.5, "0,5 s"), (1.0, "1 s")] {
-            v.push(studio_ui::palette::Cmd::new(format!("Calques en cascade : {name} d'écart"), "Composition", format!("cascade:{step}")));
+            v.push(studio_ui::palette::Cmd::new(tf("Calques en cascade : {} d'écart", &[&format!("{name}")]), "Composition", format!("cascade:{step}")));
         }
         v.push(studio_ui::palette::Cmd::new(tl("Aligner tous les calques au même départ"), tl("Composition"), "cascade:0"));
         v.push(studio_ui::palette::Cmd::new(tl("Inverser les images clés du calque"), tl("Animation · plage des clés"), "keys-reverse").enabled_if(has_layer, "Sélectionne d'abord un calque"));
@@ -1503,7 +1504,7 @@ impl Motion {
                 let end = self.comp.layers.iter().map(|layer| layer.end).fold(0.0, f32::max);
                 if end > 0.0 {
                     self.comp.duration = end;
-                    studio_ui::handoff::toast(ctx, format!("Durée adaptée à {end:.2} s"), true);
+                    studio_ui::handoff::toast(ctx, tf("Durée adaptée à {} s", &[&format!("{end:.2}")]), true);
                 }
             }
             "keys-reverse" | "keys-spread" | "fit-layer" | "split-layer" | "duplicate-layer" => studio_ui::handoff::toast(ctx, "Sélectionne d'abord un calque".into(), false),
@@ -1541,7 +1542,7 @@ impl Motion {
                 image::imageops::overlay(&mut sheet, &img, ((f % cols) * fw) as i64, ((f / cols) * fh) as i64);
             }
             match sheet.save(&p) {
-                Ok(()) => studio_ui::handoff::toast(ctx, format!("{frames} images de {fw}×{fh} en {cols}×{rows} : {}", p.display()), true),
+                Ok(()) => studio_ui::handoff::toast(ctx, tf("{} images de {}×{} en {}×{} : {}", &[&format!("{frames}"), &format!("{fw}"), &format!("{fh}"), &format!("{cols}"), &format!("{rows}"), &(p.display())]), true),
                 Err(e) => studio_ui::handoff::toast(ctx, e.to_string(), false),
             }
             return;
@@ -1552,7 +1553,7 @@ impl Motion {
             if end > self.comp.duration {
                 self.comp.duration = end;
             }
-            studio_ui::handoff::toast(ctx, if step > 0.0 { format!("{} calques en cascade", self.comp.layers.len()) } else { "Calques alignés".into() }, true);
+            studio_ui::handoff::toast(ctx, if step > 0.0 { tf("{} calques en cascade", &[&(self.comp.layers.len())]) } else { "Calques alignés".into() }, true);
             return;
         }
         if let Some(k) = id.strip_prefix("anim:").and_then(|k| k.parse::<usize>().ok()).filter(|k| *k < model::ANIM_PRESETS.len()) {
@@ -1560,7 +1561,7 @@ impl Motion {
             match self.sel.and_then(|i| self.comp.layers.get_mut(i)) {
                 Some(l) => {
                     model::apply_anim_preset(l, k, w, h);
-                    studio_ui::handoff::toast(ctx, format!("{} appliqué à « {} »", model::ANIM_PRESETS[k], l.name), true);
+                    studio_ui::handoff::toast(ctx, tf("{} appliqué à « {} »", &[&(model::ANIM_PRESETS[k]), &l.name]), true);
                 }
                 None => studio_ui::handoff::toast(ctx, "Sélectionne d'abord un calque".into(), false),
             }
@@ -1720,7 +1721,7 @@ impl Motion {
                 {
                     match j.error.lock().ok().and_then(|e| e.clone()) {
                         Some(e) => ui.label(RichText::new(format!("Export {} : {e}", j.label)).size(12.0).color(RED)),
-                        None => ui.label(RichText::new(format!("Export {} terminé", j.label)).size(12.0).color(GREEN)),
+                        None => ui.label(RichText::new(tf("Export {} terminé", &[&j.label])).size(12.0).color(GREEN)),
                     };
                 }
                 if self.busy() {
@@ -2198,7 +2199,7 @@ impl Motion {
                     for (ki, key) in keys.iter().enumerate() {
                         let c = pos2(x_of(key.t), sub.center().y);
                         let kr = Rect::from_center_size(c, Vec2::splat(14.0));
-                        let resp = ui.interact(kr, ui.make_persistent_id(("key", li, pi, ki)), Sense::click_and_drag()).on_hover_text(format!("{} · {:.1} · {}\nClic : choisir · Maj/Ctrl+clic : ajouter · glisser : déplacer", secs(key.t), key.v, key.ease_name()));
+                        let resp = ui.interact(kr, ui.make_persistent_id(("key", li, pi, ki)), Sense::click_and_drag()).on_hover_text(tf("{} · {} · {}\nClic : choisir · Maj/Ctrl+clic : ajouter · glisser : déplacer", &[&(secs(key.t)), &format!("{:.1}", key.v), &(key.ease_name())]));
                         let selected = self.ksel.iter().any(|s| s.0 == li && s.1 == pi && (s.2 - key.t).abs() < 1e-3);
                         let dragging = self.key_drag.as_ref().is_some_and(|(_, v)| v.iter().any(|d| d.0 == li && d.1 == pi && d.2 == ki));
                         key_shape(&p, c, if resp.hovered() || dragging { 6.5 } else { 5.0 }, if selected || dragging { Color32::WHITE } else { KEY }, key);
@@ -2558,7 +2559,7 @@ fn content_editor(ui: &mut Ui, content: &mut Content, focus: bool) {
             ui.label(RichText::new(tl("Compte pendant 80 % de la durée du calque")).size(12.0).color(FAINT));
         }
         Content::Path { pts, closed, color, fill } => {
-            ui.label(RichText::new(format!("{} sommets · outil Plume (G) pour éditer", pts.len())).size(12.0).color(FAINT));
+            ui.label(RichText::new(tf("{} sommets · outil Plume (G) pour éditer", &[&(pts.len())])).size(12.0).color(FAINT));
             ui.horizontal(|ui| {
                 ui.checkbox(closed, tl("Tracé fermé"));
                 ui.checkbox(fill, tl("Remplir"));
@@ -2587,7 +2588,7 @@ fn content_editor(ui: &mut Ui, content: &mut Content, focus: bool) {
             }
         }
         Content::Strokes { strokes, width, color } => {
-            ui.label(RichText::new(format!("{} traits · Pinceau (Ctrl+B) pour peindre, Gomme pour effacer", strokes.len())).size(12.0).color(FAINT));
+            ui.label(RichText::new(tf("{} traits · Pinceau (Ctrl+B) pour peindre, Gomme pour effacer", &[&(strokes.len())])).size(12.0).color(FAINT));
             ui.label(RichText::new(tl("Épaisseur")).size(12.0).color(MUTED));
             ui.add(egui::Slider::new(width, 0.5..=200.0).logarithmic(true).suffix(" px"));
             ui.horizontal(|ui| {

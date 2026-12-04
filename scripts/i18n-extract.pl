@@ -19,7 +19,14 @@ if (open my $d, '<:utf8', $dict) {
 my $new = 0;
 for my $f (@ARGV) {
   open my $in, '<:utf8', $f or die "$f: $!"; local $/; my $s = <$in>; close $in;
-  while ($s =~ /\btl\("((?:[^"\\]|\\.)*)"\)/g) {
+  while ($s =~ /\b(?:tl\("((?:[^"\\]|\\.)*)"\)|tf\("((?:[^"\\]|\\.)*)",)/g) {
+    my $raw = defined $1 ? $1 : $2;
+    (my $fr = $raw) =~ s/\\"/"/g;
+    $fr =~ s/\\n/ /g;
+    next if $seen{$fr}++;
+    push @order, $fr; $en{$fr} = ''; $new++;
+  }
+  while (0) {
     (my $fr = $1) =~ s/\\"/"/g;
     $fr =~ s/\\n/ /g;
     next if $seen{$fr}++;

@@ -2,6 +2,7 @@
 //! rewrite, erase, blur or copy it, keeping the original colour and size.
 
 use crate::Pixel;
+use studio_ui::i18n::tf;
 use studio_ui::i18n::tl;
 use crate::doc::Area;
 use crate::lookalike::{self, Hand, Look};
@@ -257,7 +258,7 @@ impl Pixel {
                 let n = lines.len();
                 self.pt.lines = lines;
                 self.pt.sel = None;
-                studio_ui::handoff::toast(ctx, if n > 0 { format!("{n} ligne(s) de texte trouvée(s)") } else { "Aucun texte trouvé".into() }, n > 0);
+                studio_ui::handoff::toast(ctx, if n > 0 { tf("{} ligne(s) de texte trouvée(s)", &[&format!("{n}")]) } else { "Aucun texte trouvé".into() }, n > 0);
             }
             Job::Ocr(Err(e)) => studio_ui::handoff::toast(ctx, e, false),
             Job::Erased(layer, img, write, label) => {
@@ -475,7 +476,7 @@ impl Pixel {
             ui.add(egui::Spinner::new());
             ui.label(RichText::new(&self.pt.busy).size(12.0).color(MUTED));
         } else {
-            ui.label(RichText::new(format!("{} ligne(s) · clic sur un cadre pour la modifier", self.pt.lines.len())).size(12.0).color(FAINT));
+            ui.label(RichText::new(tf("{} ligne(s) · clic sur un cadre pour la modifier", &[&(self.pt.lines.len())])).size(12.0).color(FAINT));
         }
     }
 
@@ -524,7 +525,7 @@ impl Pixel {
             return;
         }
         ui.add_space(6.0);
-        lab(ui, &format!("{} ligne(s) · coche celles à traiter", self.pt.lines.len()));
+        lab(ui, &tf("{} ligne(s) · coche celles à traiter", &[&(self.pt.lines.len())]));
         let mut act: Option<(u8, usize)> = None;
         let sel = self.pt.sel;
         egui::ScrollArea::vertical().id_salt("pt-lines").max_height(260.0).show(ui, |ui| {
@@ -543,7 +544,7 @@ impl Pixel {
                         act = Some((9, i));
                     }
                     let font = l.look.map(|k| format!("\n{} : {}{}{}", tl("Police"), FONTS[k.font].0, if k.bold { " · Bold" } else { "" }, if k.italic { " · Italic" } else { "" })).unwrap_or_default();
-                    resp.on_hover_text(format!("Original : {}\nCouleur {} sur fond {}{font}", l.orig, hex(l.color), hex(l.bg)));
+                    resp.on_hover_text(tf("Original : {}\nCouleur {} sur fond {}{}", &[&l.orig, &(hex(l.color)), &(hex(l.bg)), &format!("{font}")]));
                 });
                 if sel == Some(i) {
                     ui.horizontal_wrapped(|ui| {
@@ -624,7 +625,7 @@ impl Pixel {
                         n += 1;
                     }
                 }
-                studio_ui::handoff::toast(ctx, format!("{n} ligne(s) modifiée(s) : « Appliquer » pour les écrire dans l'image"), n > 0);
+                studio_ui::handoff::toast(ctx, tf("{} ligne(s) modifiée(s) : « Appliquer » pour les écrire dans l'image", &[&format!("{n}")]), n > 0);
             }
         });
         egui::CollapsingHeader::new(RichText::new(tl("Rendu du nouveau texte")).size(12.0)).id_salt("pt-style").default_open(true).show(ui, |ui| {

@@ -1,4 +1,5 @@
 use crate::Pixel;
+use studio_ui::i18n::tf;
 use crate::doc::Area;
 pub use crate::algos::*;
 use eframe::egui;
@@ -73,7 +74,7 @@ impl Pixel {
                         *d |= s;
                     }
                 }
-                studio_ui::handoff::toast(ctx, format!("{} filigrane(s) trouvé(s) ({how}), nettoyage…", boxes.len()), true);
+                studio_ui::handoff::toast(ctx, tf("{} filigrane(s) trouvé(s) ({}), nettoyage…", &[&(boxes.len()), &format!("{how}")]), true);
                 self.start_fill(mask, ctx);
             }
             Ok(_) => studio_ui::handoff::toast(ctx, "Aucun filigrane trouvé : sélectionne la zone et utilise « Retirer le filigrane de la sélection »".into(), false),
@@ -299,7 +300,7 @@ pub fn find_watermarks(img: &image::DynamicImage) -> Result<(Vec<[f32; 4]>, &'st
         .collect();
     match (marks.is_empty(), ai) {
         (false, _) => Ok((marks, "texte repéré par l'OCR")),
-        (true, Err(e)) => Err(format!("Aucun filigrane trouvé par l'OCR, et l'IA n'est pas disponible ({e})")),
+        (true, Err(e)) => Err(tf("Aucun filigrane trouvé par l'OCR, et l'IA n'est pas disponible ({})", &[&format!("{e}")])),
         (true, Ok(_)) => Ok((Vec::new(), "")),
     }
 }

@@ -647,3 +647,30 @@ Trace un bloc de texte	Disegna una cornice di testo
 Trace un trait · Maj contraint à 45°	Traccia una linea · Maiusc vincola a 45°
 PAGES	PAGINE
 Page	Pagina
++ Nouvelle section à la page {}	+ Nuova sezione alla pagina {}
+Assemblé dans {} : {} image(s), {} manquante(s)	Assemblato in {}: {} immagine/i, {} mancante/i
+Bloc {} sur {} contenant « {} » (page {})	Cornice {} di {} contenente «{}» (pagina {})
+Caractère {}	Carattere {}
+Corps très petit ({} pt) : {}	Corpo molto piccolo ({} pt): {}
+Déborde de la page sans fond perdu : {}	Esce dalla pagina senza abbondanza: {}
+Hors de la page : {}	Fuori dalla pagina: {}
+InDesign : {} page(s), {} bloc(s) repris (styles et chaînages non repris)	InDesign: {} pagina/e, {} cornice/i riprese (stili e concatenazioni non ripresi)
+QR code ajouté à droite du texte ({}×{} modules)	Codice QR aggiunto a destra del testo ({}×{} moduli)
+Résolution faible ({} ppp) : {}	Risoluzione bassa ({} ppi): {}
+Sur « {} » · jamais imprimée ni exportée	Su «{}» · mai stampata né esportata
+Sélectionne au moins {} bloc(s)	Seleziona almeno {} cornice/i
+Table des matières : {} entrée(s)	Sommario: {} voce/i
+Texte en excès : {}	Testo in eccesso: {}
+ex. 1-3, 5 (sur {})	es. 1-3, 5 (su {})
+{} : {} bloc(s) corrigé(s)	{}: {} cornice/i corretta/e
+{} copie(s) créée(s)	{} copia/e creata/e
+{} couleur(s) ajoutée(s) au nuancier	{} colore/i aggiunto/i ai campioni
+{} erreur(s) de contrôle en amont	{} errore/i di verifica preliminare
+{} exemplaire(s) sur la page	{} esemplare/i sulla pagina
+{} exporté : {}	{} esportato: {}
+{} fiche(s) générée(s), {} page(s){}	{} scheda/e generata/e, {} pagina/e{}
+{} image(s) placée(s) · {} manquante(s)	{} immagine/i posizionata/e · {} mancante/i
+{} lien(s) rétabli(s)	{} collegamento/i ripristinato/i
+{} sur la sélection	{} sulla selezione
+{} × {} px par page	{} × {} px per pagina
+· {} blocs sélectionnés	 · {} cornici selezionate

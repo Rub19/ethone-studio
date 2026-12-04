@@ -739,3 +739,27 @@ Glisse un cadre, ou clique une forme fermée	Einen Rahmen ziehen oder eine gesch
 Image	Bild
 Plan de travail 1	Zeichenfläche 1
 Sans titre	Ohne Titel
+ · {} sous-tracé(s)	 · {} Unterpfad(e)
+Coup de pinceau {}	Pinselstrich {}
+Export {} terminé	Export {} beendet
+Filet : {} point(s) de couleur	Füllung: {} Farbpunkt(e)
+Nettoyage : {} objet(s) vide(s) supprimé(s)	Bereinigung: {} leere(s) Objekt(e) entfernt
+Plan de travail {}	Zeichenfläche {}
+QR code groupé ajouté à droite du texte ({}×{})	Gruppierter QR-Code rechts vom Text hinzugefügt ({}×{})
+Rangée {}	Zeile {}
+Supprimer ({} occurrence(s) conservée(s))	Löschen ({} Instanz(en) bleiben)
+Sélectionne au moins {} objets	Wähle mindestens {} Objekte
+Sélectionner : {}	Auswählen: {}
+Vectorisation : {} couche(s) de couleur	Vektorisierung: {} Farbschicht(en)
+{} (vectorisé)	{} (vektorisiert)
+{} : aucun résultat (les formes se chevauchent-elles ?)	{}: kein Ergebnis (überlappen sich die Formen?)
+{} ajouté aux effets bitmap de l'export	{} zu den Bitmap-Effekten des Exports hinzugefügt
+{} décalé	{} verschoben
+{} icônes enregistrées dans {}	{} Symbole gespeichert in {}
+{} objet(s) recoloré(s) : {}	{} Objekt(e) umgefärbt: {}
+{} objet(s) sélectionné(s)	{} Objekt(e) ausgewählt
+{} occurrence(s) pulvérisée(s)	{} Instanz(en) gesprüht
+{} point(s) de largeur	{} Breitenpunkt(e)
+{} sélectionné(s)	{} ausgewählt
+{} étapes créées entre les deux objets	{} Zwischenstufen zwischen den beiden Objekten erstellt
+Échelle {} % × {} %	Skalierung {} % × {} %

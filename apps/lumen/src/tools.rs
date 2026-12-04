@@ -1,4 +1,5 @@
 use crate::develop::{self, Dab, Mask, Part, PartKind, RedEye, Settings, Spot, SpotMode, View as Geo};
+use studio_ui::i18n::tf;
 use studio_ui::i18n::tl;
 use crate::widgets::{caption, short};
 use crate::{Lumen, display_name};
@@ -221,7 +222,7 @@ impl Lumen {
                 self.set_settings(i, s);
                 self.show_overlay = true;
                 self.tool = Tool::None;
-                self.notify(format!("Masque « {} » créé : règle ses curseurs dans le panneau Masques", part_name(kind)), ctx);
+                self.notify(tf("Masque « {} » créé : règle ses curseurs dans le panneau Masques", &[&(part_name(kind))]), ctx);
             }
             Tool::Brush => {
                 self.tool = Tool::Brush;
@@ -1024,7 +1025,7 @@ impl Lumen {
         if self.info_overlay == 1 {
             let s = &e.settings;
             lines.push(format!("Expo {:+.2} · Contraste {:+.0} · Temp {:+.0}", s.exposure, s.contrast, s.temperature));
-            lines.push(format!("{} masque(s) · {} retouche(s) · {} instantané(s)", s.masks.len(), s.spots.len(), e.snapshots.len()));
+            lines.push(tf("{} masque(s) · {} retouche(s) · {} instantané(s)", &[&(s.masks.len()), &(s.spots.len()), &(e.snapshots.len())]));
         } else {
             for (k, v) in self.exif_for(i).into_iter().take(6) {
                 lines.push(format!("{k} : {v}"));

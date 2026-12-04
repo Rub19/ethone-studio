@@ -1,4 +1,5 @@
 use crate::model::{ALIGNS, ANIMS, Clip, FONTS, KPROPS, LABELS, LOOKS, MARKER_COLORS, Mask, ROLLS, TRANSITIONS, Title};
+use studio_ui::i18n::tf;
 use studio_ui::i18n::tl;
 use crate::{Cut, G, Sel, glyph, short, tc};
 use eframe::egui::{self, Align, Color32, CornerRadius, Frame, Layout, Margin, Pos2, Rect, RichText, Sense, Shape, Stroke, Ui, Vec2, pos2, vec2};
@@ -449,7 +450,7 @@ impl Cut {
                 });
                 pro::dock_panel(ui, "clip-keys", tl("Images clés"), |ui| {
                     ui.spacing_mut().item_spacing.y = 6.0;
-                    ui.label(RichText::new(format!("{} image(s) clé(s) sur ce clip", c.keys.len())).size(12.0).color(MUTED));
+                    ui.label(RichText::new(tf("{} image(s) clé(s) sur ce clip", &[&(c.keys.len())])).size(12.0).color(MUTED));
                     ui.horizontal_wrapped(|ui| {
                         let mut smooth = c.keys.iter().any(|k| k.ease);
                         if ui.add_enabled(!c.keys.is_empty(), egui::Checkbox::new(&mut smooth, "Lissage")).changed() {

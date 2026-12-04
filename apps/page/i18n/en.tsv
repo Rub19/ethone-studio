@@ -811,3 +811,31 @@ Clique une image ou un bloc : ses 5 couleurs dominantes rejoignent le nuancier	C
 Glisse pour mesurer une distance et un angle	Drag to measure a distance and an angle
 Glisse pour faire défiler · Espace maintenu marche avec tous les outils	Drag to scroll · holding Space works with every tool
 Clic pour zoomer · Alt+clic pour dézoomer	Click to zoom in · Alt+click to zoom out
+{} exporté : {}	{} exported: {}
+Assemblage de {}  Pages : {} Images copiées : {} Images manquantes : {} Polices utilisées : {} 	
+Assemblé dans {} : {} image(s), {} manquante(s)	Assembled in {}: {} image(s), {} missing
+InDesign : {} page(s), {} bloc(s) repris (styles et chaînages non repris)	InDesign: {} page(s), {} frame(s) imported (styles and threads not imported)
+Sélectionne au moins {} bloc(s)	Select at least {} frame(s)
+QR code ajouté à droite du texte ({}×{} modules)	QR code added to the right of the text ({}×{} modules)
+{} exemplaire(s) sur la page	{} instance(s) on the page
+{} fiche(s) générée(s), {} page(s){}	{} sheet(s) generated, {} page(s){}
+{} : {} bloc(s) corrigé(s)	{}: {} frame(s) fixed
+Caractère {}	Character {}
+{} erreur(s) de contrôle en amont	{} preflight error(s)
+· {} blocs sélectionnés	 · {} frames selected
+{} sur la sélection	{} on the selection
+ex. 1-3, 5 (sur {})	e.g. 1-3, 5 (of {})
+{} × {} px par page	{} × {} px per page
+Bloc {} sur {} contenant « {} » (page {})	Frame {} of {} containing "{}" (page {})
+{} copie(s) créée(s)	{} copy(ies) created
+Table des matières : {} entrée(s)	Table of contents: {} entry(ies)
+Texte en excès : {}	Overset text: {}
+Résolution faible ({} ppp) : {}	Low resolution ({} ppi): {}
+Corps très petit ({} pt) : {}	Very small type ({} pt): {}
+Hors de la page : {}	Off the page: {}
+Déborde de la page sans fond perdu : {}	Runs off the page without bleed: {}
+{} image(s) placée(s) · {} manquante(s)	{} image(s) placed · {} missing
+{} lien(s) rétabli(s)	{} link(s) restored
++ Nouvelle section à la page {}	+ New section at page {}
+Sur « {} » · jamais imprimée ni exportée	On "{}" · never printed or exported
+{} couleur(s) ajoutée(s) au nuancier	{} colour(s) added to the swatches

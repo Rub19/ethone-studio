@@ -236,3 +236,115 @@ Flechas
 Frecce	
 Insert	
 Curseurs	Sliders
+{} photo(s) · {} affichée(s)	{} photo(s) · {} shown
+{} photo(s) test · {} affichée(s)	
+Trou test {}	
+Rouvre ce fichier dans {}	Reopen this file in {}
+{} · clique pour en choisir un autre	{} · click to choose another
+Glisse un fichier ici, ou clique pour le choisir	
+Facultatif : sans fichier, l'assistant crée (logo, titre animé, affiche…)	
+Terminé · {}	Done · {}
+{} est installé	{} is installed
+BIBLIOTHÈQUE	
+CATÉGORIES	
+Disponibles	
+Mise à jour {} → {}	Update {} → {}
+Installée · v{}	Installed · v{}
+Téléchargement {} %	Downloading {} %
+Afficher dans l'explorateur	Show in Explorer
+Réinstaller	
+{} a été désinstallé	{} has been uninstalled
+Ethone Studio {} · écrit en Rust	Ethone Studio {} · written in Rust
+dossier impossible à créer : {}	could not create folder: {}
+Version {} · déjà installée, elle sera réparée	Version {} · already installed, it will be repaired
+Version {} · remplace la {}	Version {} · replaces {}
+{} va être supprimée de cet ordinateur. Tes documents ne sont jamais touchés.	{} will be removed from this computer. Your documents are never touched.
+Installation pour ton compte Windows, sans droits administrateur, dans : {}	Installing for your Windows account, without admin rights, in: {}
+Échec : {}	Failed: {}
+Sans compte · sans droits administrateur	
+écriture impossible dans {} : {}	cannot write to {}: {}
+l'application est encore ouverte, ferme-la puis réessaie ({})	the app is still open, close it and try again ({})
+"{}" --uninstall	
+"{}" --uninstall /S	
+Vidéo	Video
+Trou test 1	
+Retire les oiseaux	
+Retire le filigrane	
+Supprime le fond	
+Étends l'image en format story	
+Efface le texte	
+Traduis le texte en anglais	
+Noir et blanc et plus lumineuse	
+Couleurs vives et plus nette	
+Recadre en carré	
+Rends-la vintage	
+Anime-la en GIF	
+Lis le texte	
+Recadre aux pixels visibles	
+Extrais le son	
+Monte cette vidéo	
+Nettoie ce podcast	
+Normalise ce son à −16 LUFS	
+Supprime les silences	
+Rogne le silence au début et à la fin	
+Rends-la bouclable	
+Plus fort avec des fondus	
+Ajoute de la réverbération	
+Accélère un peu	
+Résume ce document	
+Fais l'OCR	
+Je veux le signer	
+Compresse-le	
+Protège-le par mot de passe	
+Ajoute un filigrane	
+Un logo « Nova Café »	
+Une intro animée « Bienvenue »	
+Je veux faire une affiche	
+Un bip de 3 secondes	
+Monter une vidéo	
+Images, vidéos, sons, PDF	
+Image	
+Image et illustration	
+Photo	
+Vidéo et animation	
+Publication	Post
+Audio	
+Document	
+Documents et PDF	
+Mettre à jour	
+Fermeture de l'application si elle est ouverte	
+Recherche de la dernière version	
+Téléchargement	
+Copie des fichiers	
+Création du désinstalleur	
+Raccourcis, types de fichiers et inscription dans Windows	
+Terminé	Done
+Fermeture de l'application	
+Suppression des raccourcis	
+Suppression des fichiers	
+Suppression des préférences	
+Préparation	
+Cet installateur ne contient aucune application.	
+Pixel	
+Retouche photo et calques	
+Lumen	
+Développement et bibliothèque photo	
+Vector	
+Dessin vectoriel et logos	
+Cut	
+Montage vidéo	
+Motion	
+Animation et effets animés	
+Page	
+Mise en page et publication	
+Folio	
+Sound	
+Édition audio	
+Lanceur de la suite	
+Ethone	
+Publisher	
+Photo RAW	
+Son	Audio
+Fichier	File
+Aucune app	
+Bientôt disponible	

@@ -1,4 +1,5 @@
 use crate::model::{self, BBox, Geom, Guide, Item, MeshPt, Node, P, dist};
+use studio_ui::i18n::tf;
 use crate::{Cam, Dlg, Drag, Tool, VectorApp, arr, c32, geom};
 use eframe::egui::{self, Align2, Color32, CornerRadius, FontId, Frame, Key, Painter, Pos2, Rect, Sense, Shape, Stroke, StrokeKind, TextureOptions, Ui, Vec2, pos2, vec2};
 use resvg::{tiny_skia, usvg};
@@ -914,7 +915,7 @@ impl VectorApp {
                     }
                     self.doc.items[*i] = n;
                 }
-                self.info = Some(format!("Échelle {:.0} % × {:.0} %", sx * 100.0, sy * 100.0));
+                self.info = Some(tf("Échelle {} % × {} %", &[&format!("{:.0}", sx * 100.0), &format!("{:.0}", sy * 100.0)]));
             }
             Drag::Distort { corner, orig, bbox } => {
                 let mut q = bbox.corners();
@@ -1221,7 +1222,7 @@ impl VectorApp {
                 if !small {
                     self.checkpoint();
                     let n = self.doc.boards.len() + 2;
-                    self.doc.boards.push(model::Board { name: format!("Plan de travail {n}"), x, y, w, h });
+                    self.doc.boards.push(model::Board { name: tf("Plan de travail {}", &[&format!("{n}")]), x, y, w, h });
                     self.active_board = self.doc.boards.len();
                 }
             }
@@ -1264,7 +1265,7 @@ impl VectorApp {
                         }
                         for r in 1..self.o.grid_rows {
                             let yy = y + h * r as f32 / self.o.grid_rows as f32;
-                            items.push(line([x, yy], [x + w, yy], format!("Rangée {r}")));
+                            items.push(line([x, yy], [x + w, yy], tf("Rangée {}", &[&format!("{r}")])));
                         }
                         for c in 1..self.o.grid_cols {
                             let xx = x + w * c as f32 / self.o.grid_cols as f32;
@@ -1330,7 +1331,7 @@ impl VectorApp {
                 self.checkpoint();
                 let mut it = self.new_item(Geom::Path { nodes, closed });
                 if self.tool == Tool::Brush {
-                    it.name = format!("Coup de pinceau {}", self.doc.items.len() + 1);
+                    it.name = tf("Coup de pinceau {}", &[&(self.doc.items.len() + 1)]);
                     it.fill = None;
                     it.stroke = self.style.stroke.or(self.style.fill).map(arr).or(Some([0, 0, 0, 255]));
                     it.stroke_w = self.o.brush_w;

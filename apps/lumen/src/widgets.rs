@@ -1,4 +1,5 @@
 use eframe::egui::{self, Align2, Color32, CornerRadius, FontId, Pos2, Rect, RichText, Sense, Stroke, Ui, Vec2, pos2, vec2};
+use studio_ui::i18n::tf;
 use studio_ui::i18n::tl;
 use image::RgbImage;
 use studio_ui::pro::{BLUE, FAINT, FIELD, INK, INK_STRONG, MUTED, semibold};
@@ -61,7 +62,7 @@ pub fn slider_full(ui: &mut Ui, label: &str, v: &mut f32, range: std::ops::Range
     if !label.is_empty() {
         ui.painter().text(lr.left_center(), Align2::LEFT_CENTER, short(label, (label_w / 6.6) as usize), FontId::proportional(12.0), if *v != default { INK } else { MUTED });
     }
-    if lresp.on_hover_text(format!("{label}\nDouble-clic : valeur par défaut")).double_clicked() {
+    if lresp.on_hover_text(tf("{}\nDouble-clic : valeur par défaut", &[&format!("{label}")])).double_clicked() {
         *v = default;
     }
     let tr = Rect::from_min_max(pos2(row.left() + label_w + 4.0, row.top()), pos2(row.right() - value_w - 6.0, row.bottom()));

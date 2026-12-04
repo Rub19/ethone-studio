@@ -16,6 +16,7 @@ use eframe::egui::{
     pos2, vec2,
 };
 use krilla_svg::{SurfaceExt, SvgSettings};
+use studio_ui::i18n::tf;
 use studio_ui::i18n::tl;
 use model::{BLENDS, BULLETS, CORNERS, CharStyle, Doc, FILTERS, Frame, Guide, Kind, LISTS, MASTER, Node, Page, RenderOpts, TextStyle, WRAPS};
 use templates::{LOREM, PRESETS, TEMPLATES, starter, template};
@@ -413,7 +414,7 @@ impl PageApp {
                 if o.open_after {
                     let _ = std::process::Command::new("explorer").arg(&p).spawn();
                 }
-                (format!("{} exporté : {}", FORMATS[o.format], p.display()), true)
+                (tf("{} exporté : {}", &[&(FORMATS[o.format]), &(p.display())]), true)
             }
             Err(e) => (format!("Export {} : {e}", FORMATS[o.format]), false),
         });
@@ -450,14 +451,14 @@ impl PageApp {
                 }
             }
             std::fs::write(root.join(format!("{base}.epage")), serde_json::to_vec_pretty(&doc).map_err(|e| e.to_string())?).map_err(|e| e.to_string())?;
-            let report = format!("Assemblage de {base}\n\nPages : {}\nImages copiées : {ok}\nImages manquantes : {missing}\nPolices utilisées :\n{}\n", doc.pages.len(), fonts.iter().map(|f| format!("  - {f}")).collect::<Vec<_>>().join("\n"));
+            let report = tf("Assemblage de {}\n\nPages : {}\nImages copiées : {}\nImages manquantes : {}\nPolices utilisées :\n{}\n", &[&format!("{base}"), &(doc.pages.len()), &format!("{ok}"), &format!("{missing}"), &(fonts.iter().map(|f| format!("  - {f}")).collect::<Vec<_>>().join("\n"))]);
             std::fs::write(root.join("Instructions.txt"), report).map_err(|e| e.to_string())?;
             Ok((ok, missing))
         })();
         self.notice = Some(match result {
             Ok((ok, missing)) => {
                 let _ = std::process::Command::new("explorer").arg(&root).spawn();
-                (format!("Assemblé dans {} : {ok} image(s), {missing} manquante(s)", root.display()), missing == 0)
+                (tf("Assemblé dans {} : {} image(s), {} manquante(s)", &[&(root.display()), &format!("{ok}"), &format!("{missing}")]), missing == 0)
             }
             Err(e) => (format!("Assemblage : {e}"), false),
         });
@@ -489,7 +490,7 @@ impl PageApp {
                 Ok((d, n)) => {
                     let pages = d.pages.len();
                     self.set_doc(d, None);
-                    self.notice = Some((format!("InDesign : {pages} page(s), {n} bloc(s) repris (styles et chaînages non repris)"), true));
+                    self.notice = Some((tf("InDesign : {} page(s), {} bloc(s) repris (styles et chaînages non repris)", &[&format!("{pages}"), &format!("{n}")]), true));
                 }
                 Err(e) => self.notice = Some((format!("InDesign : {e}"), false)),
             }
@@ -1043,7 +1044,7 @@ impl PageApp {
         v.push(studio_ui::palette::Cmd::new(tl("Retourner les blocs verticalement"), tl("Disposition · sélection"), "flip-y").enabled_if(has_selection, "Sélectionne d'abord un bloc"));
         for (id, label, min, _) in outils::TOOLS {
             let cmd = studio_ui::palette::Cmd::new(format!("Outil : {label}"), "Page · nouvel outil · page ou blocs", format!("tool:{id}"));
-            v.push(if min > 0 { cmd.enabled_if(selection_count >= min, format!("Sélectionne au moins {min} bloc(s)")) } else { cmd.enabled_if(self.page != MASTER, "Choisis une page (pas le gabarit)") });
+            v.push(if min > 0 { cmd.enabled_if(selection_count >= min, tf("Sélectionne au moins {} bloc(s)", &[&format!("{min}")])) } else { cmd.enabled_if(self.page != MASTER, "Choisis une page (pas le gabarit)") });
         }
         v.extend(studio_ui::palette::send_cmds(&[("pixel", "retoucher la page"), ("lumen", "développer"), ("vector", "placer la page"), ("cut", "ajouter au montage"), ("motion", "animer la page")]));
         v.extend(studio_ui::palette::effect_cmds().into_iter().map(|command| command.enabled_if(image_selected, "Sélectionne d'abord un bloc image")));
@@ -1115,7 +1116,7 @@ impl PageApp {
             q.name = "QR code".into();
             q.fx.layer = f.fx.layer;
             self.frames().push(q);
-            studio_ui::handoff::toast(ctx, format!("QR code ajouté à droite du texte ({n}×{n} modules)"), true);
+            studio_ui::handoff::toast(ctx, tf("QR code ajouté à droite du texte ({}×{} modules)", &[&format!("{n}"), &format!("{n}")]), true);
             return;
         }
         if let Some(gap) = id.strip_prefix("grid:").and_then(|g| g.parse::<f32>().ok()) {
@@ -1137,7 +1138,7 @@ impl PageApp {
                 (g.x, g.y) = (c[0], c[1]);
                 frames.push(g);
             }
-            studio_ui::handoff::toast(ctx, format!("{n} exemplaire(s) sur la page"), true);
+            studio_ui::handoff::toast(ctx, tf("{} exemplaire(s) sur la page", &[&format!("{n}")]), true);
         }
     }
 
@@ -1162,7 +1163,7 @@ impl PageApp {
         self.doc = merged;
         self.page = 0;
         let warn = if missing.is_empty() { String::new() } else { format!(" · colonne(s) absente(s) : {}", missing.iter().map(|s| s.as_str()).collect::<Vec<_>>().join(", ")) };
-        studio_ui::handoff::toast(ctx, format!("{n} fiche(s) générée(s), {} page(s){warn}", self.doc.pages.len()), missing.is_empty());
+        studio_ui::handoff::toast(ctx, tf("{} fiche(s) générée(s), {} page(s){}", &[&format!("{n}"), &(self.doc.pages.len()), &format!("{warn}")]), missing.is_empty());
     }
 
     fn send_to(&mut self, target: &str, ctx: &egui::Context) {
@@ -1415,7 +1416,7 @@ impl PageApp {
                 for (k, t) in panels::TYPO.iter().enumerate() {
                     if ui.button(tl(*t)).clicked() {
                         let n = self.typo_all(&[k]);
-                        self.notice = Some((format!("{t} : {n} bloc(s) corrigé(s)"), true));
+                        self.notice = Some((tf("{} : {} bloc(s) corrigé(s)", &[&format!("{t}"), &format!("{n}")]), true));
                     }
                 }
                 ui.separator();
@@ -1689,7 +1690,7 @@ impl PageApp {
                 self.open_toc();
             }
             if mi(ui, true, tl("Nouveau style de caractère…"), "") {
-                self.char_sheet = Some(CharStyle { name: format!("Caractère {}", self.doc.char_styles.len() + 1), bold: true, italic: false, underline: false, strike: false, caps: false, color: None, scale: 1.0 });
+                self.char_sheet = Some(CharStyle { name: tf("Caractère {}", &[&(self.doc.char_styles.len() + 1)]), bold: true, italic: false, underline: false, strike: false, caps: false, color: None, scale: 1.0 });
             }
             ui.separator();
             ui.label(RichText::new(tl("Balises : <b> <i> <u> <s> <sup> <sub> <sc> <c=#ff0000>")).size(11.5).color(FAINT));
@@ -1987,7 +1988,7 @@ impl PageApp {
                 let small = |t: String| RichText::new(tl(&t)).size(12.0).color(MUTED);
                 let (dot, resp) = ui.allocate_exact_size(vec2(14.0, 14.0), Sense::click());
                 ui.painter().circle_filled(dot.center(), 5.0, if errors > 0 { RED } else { GREEN });
-                if resp.on_hover_text(if errors > 0 { format!("{errors} erreur(s) de contrôle en amont") } else { "Aucune erreur de contrôle en amont".into() }).clicked() {
+                if resp.on_hover_text(if errors > 0 { tf("{} erreur(s) de contrôle en amont", &[&format!("{errors}")]) } else { "Aucune erreur de contrôle en amont".into() }).clicked() {
                     self.tab = 3;
                 }
                 let (w, h) = self.cur_size();
@@ -1995,7 +1996,7 @@ impl PageApp {
                 ui.label(small(format!("{where_} · {:.0} × {:.0} mm · {} {}", w / MM, h / MM, self.word_count(), tl("mots"))));
                 let n = self.selection().len();
                 if n > 1 {
-                    ui.label(small(format!("· {n} blocs sélectionnés")));
+                    ui.label(small(tf("· {} blocs sélectionnés", &[&format!("{n}")])));
                 }
                 if self.overflow.iter().any(|o| *o) {
                     ui.label(RichText::new(tl("· texte en excès sur cette page")).size(12.0).color(RED));
@@ -3327,7 +3328,7 @@ impl PageApp {
                         ("x₂", "Indice", "<sub>", "</sub>"),
                         ("Pc", "Petites capitales", "<sc>", "</sc>"),
                     ] {
-                        if ui.small_button(tl(&label)).on_hover_text(format!("{tip} sur la sélection")).clicked() {
+                        if ui.small_button(tl(&label)).on_hover_text(tf("{} sur la sélection", &[&format!("{tip}")])).clicked() {
                             wrap = Some((open.into(), close.into()));
                         }
                     }
@@ -3448,7 +3449,7 @@ impl PageApp {
                 ui.horizontal(|ui| {
                     pro::segmented(ui, &mut o.pages, &[tl("Toutes"), tl("Page affichée"), tl("Plage")]);
                     if o.pages == 2 {
-                        ui.add(egui::TextEdit::singleline(&mut o.range).hint_text(format!("ex. 1-3, 5 (sur {n})")).desired_width(120.0));
+                        ui.add(egui::TextEdit::singleline(&mut o.range).hint_text(tf("ex. 1-3, 5 (sur {})", &[&format!("{n}")])).desired_width(120.0));
                     }
                 });
                 ui.add_space(8.0);
@@ -3457,7 +3458,7 @@ impl PageApp {
                     let labels: Vec<&str> = DPIS.iter().map(|d| d.0).collect();
                     pro::segmented(ui, &mut o.dpi, &labels);
                     let s = DPIS[o.dpi].1 / 72.0;
-                    ui.label(RichText::new(format!("{:.0} × {:.0} px par page", self.doc.width * s, self.doc.height * s)).size(11.5).color(FAINT));
+                    ui.label(RichText::new(tf("{} × {} px par page", &[&format!("{:.0}", self.doc.width * s), &format!("{:.0}", self.doc.height * s)])).size(11.5).color(FAINT));
                     ui.add_space(8.0);
                 }
                 if o.format == 2 {

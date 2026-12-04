@@ -491,3 +491,21 @@ Propagation	Ausbreitung
 Sans titre	Ohne Titel
 Sélection de piste	Spurauswahl
 Élément généré	Erzeugtes Element
+ Durée {}	 Dauer {}
+Durée {} · environ {} Mo	Dauer {} · etwa {} MB
+Entrée/sortie {}	Ein/Aus {}
+Espace vide de {} — Suppr pour le refermer	Lücke von {} — Entf zum Schließen
+Exporté : {}	Exportiert: {}
+Fondus de {} s appliqués à {} clip(s)	{}-s-Blenden auf {} Clip(s) angewendet
+Plume : {} point(s) · Entrée pour fermer · Échap pour annuler	Zeichenstift: {} Punkt(e) · Eingabe zum Schließen · Esc zum Abbrechen
+Séquence en {} × {} · {} clip(s) recadré(s) pour remplir l'image	Sequenz in {} × {} · {} Clip(s) zum Füllen beschnitten
+{} ajouté	{} hinzugefügt
+{} blanc(s) fermé(s)	{} Lücke(n) geschlossen
+{} coupe(s) ajoutée(s)	{} Schnitt(e) hinzugefügt
+{} image(s) clé(s) sur ce clip	{} Keyframe(s) auf diesem Clip
+{} supprimé	{} gelöscht
+{} transition(s) ajoutée(s)	{} Übergang/Übergänge hinzugefügt
+{} transition(s) retirée(s)	{} Übergang/Übergänge entfernt
+{} × {} · image à {}	{} × {} · Bild bei {}
+{} × {} · {} i/s · durée {} · environ {} Mo	{} × {} · {} B/s · Dauer {} · etwa {} MB
+{} éléments sélectionnés	{} Elemente ausgewählt
