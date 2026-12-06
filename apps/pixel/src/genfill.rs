@@ -103,7 +103,9 @@ fn install(cancel: &AtomicBool, done: &AtomicU64) -> Result<(), String> {
     if engine().is_none() {
         let out = dir().join("engine");
         std::fs::create_dir_all(&out).map_err(|e| e.to_string())?;
-        let st = std::process::Command::new("tar")
+        // Windows' own tar.exe: another tar on the PATH (Git's) does not understand C:\ paths
+        let tar = std::env::var_os("SystemRoot").map_or(PathBuf::from("tar"), |r| PathBuf::from(r).join("System32").join("tar.exe"));
+        let st = std::process::Command::new(tar)
             .arg("-xf")
             .arg(file(&PARTS[0]))
             .arg("-C")
@@ -133,6 +135,71 @@ impl NoWindow for std::process::Command {
     }
 }
 
+#[derive(Clone, Debug, PartialEq)]
+pub struct Gpu {
+    pub name: String,
+    pub vendor: u32,
+    /// Dedicated video memory, in bytes.
+    pub vram: u64,
+}
+
+/// The graphics card with the most dedicated memory, as Windows reports it.
+#[cfg(windows)]
+pub fn gpu() -> Option<Gpu> {
+    use windows::Win32::Graphics::Dxgi::{CreateDXGIFactory1, DXGI_ADAPTER_FLAG_SOFTWARE, IDXGIFactory1};
+    let factory: IDXGIFactory1 = unsafe { CreateDXGIFactory1() }.ok()?;
+    let mut best: Option<Gpu> = None;
+    let mut i = 0;
+    while let Ok(a) = unsafe { factory.EnumAdapters1(i) } {
+        i += 1;
+        let Ok(d) = (unsafe { a.GetDesc1() }) else { continue };
+        if d.Flags & DXGI_ADAPTER_FLAG_SOFTWARE.0 as u32 != 0 {
+            continue;
+        }
+        let len = d.Description.iter().position(|c| *c == 0).unwrap_or(d.Description.len());
+        let g = Gpu { name: String::from_utf16_lossy(&d.Description[..len]), vendor: d.VendorId, vram: d.DedicatedVideoMemory as u64 };
+        if best.as_ref().is_none_or(|b| g.vram > b.vram) {
+            best = Some(g);
+        }
+    }
+    best
+}
+
+#[cfg(not(windows))]
+pub fn gpu() -> Option<Gpu> {
+    None
+}
+
+/// How hard the model can be pushed on this PC.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct Plan {
+    /// Long side of the picture the model works on.
+    pub side: u32,
+    /// Keep the weights in RAM and stream them to the card (needed below ~24 GB of video memory).
+    pub offload: bool,
+    /// The card is too small or missing: it will work, but very slowly.
+    pub slow: bool,
+}
+
+pub fn plan(vram: u64) -> Plan {
+    const GB: u64 = 1 << 30;
+    match vram {
+        v if v >= 22 * GB => Plan { side: 1024, offload: false, slow: false },
+        v if v >= 11 * GB => Plan { side: 1024, offload: true, slow: false },
+        v if v >= 7 * GB => Plan { side: 768, offload: true, slow: false },
+        _ => Plan { side: 512, offload: true, slow: true },
+    }
+}
+
+pub fn hardware() -> &'static (Option<Gpu>, Plan) {
+    static HW: std::sync::OnceLock<(Option<Gpu>, Plan)> = std::sync::OnceLock::new();
+    HW.get_or_init(|| {
+        let g = gpu();
+        let p = plan(g.as_ref().map_or(0, |g| g.vram));
+        (g, p)
+    })
+}
+
 /// Width and height for the model: the long side at most `max`, both multiples of 16.
 pub fn model_size(w: u32, h: u32, max: u32) -> (u32, u32) {
     let k = (max as f32 / w.max(h) as f32).min(1.0);
@@ -146,12 +213,17 @@ fn generate(src: &RgbaImage, prompt: &str, seed: u64) -> Result<RgbaImage, Strin
     let tmp = dir().join("tmp");
     std::fs::create_dir_all(&tmp).map_err(|e| e.to_string())?;
     let (w, h) = src.dimensions();
-    let (sw, sh) = model_size(w, h, 1024);
+    let plan = hardware().1;
+    let (sw, sh) = model_size(w, h, plan.side);
     let input = tmp.join("in.png");
     let output = tmp.join("out.png");
     let _ = std::fs::remove_file(&output);
     imageops::resize(src, sw, sh, imageops::FilterType::Lanczos3).save(&input).map_err(|e| e.to_string())?;
-    let out = std::process::Command::new(&exe)
+    let mut cmd = std::process::Command::new(&exe);
+    if plan.offload {
+        cmd.arg("--offload-to-cpu");
+    }
+    let out = cmd
         .current_dir(exe.parent().unwrap_or(&tmp))
         .arg("--diffusion-model").arg(file(&PARTS[1]))
         .arg("--vae").arg(file(&PARTS[2]))
@@ -160,7 +232,7 @@ fn generate(src: &RgbaImage, prompt: &str, seed: u64) -> Result<RgbaImage, Strin
         .args(["--model-args", "qwen_image_zero_cond_t=true"])
         .arg("-r").arg(&input)
         .arg("-p").arg(prompt)
-        .args(["--cfg-scale", "2.5", "--sampling-method", "euler", "--flow-shift", "3", "--offload-to-cpu"])
+        .args(["--cfg-scale", "2.5", "--sampling-method", "euler", "--flow-shift", "3"])
         .args(["-W", &sw.to_string(), "-H", &sh.to_string(), "--seed", &seed.to_string()])
         .arg("-o").arg(&output)
         .creation_flags_no_window()
@@ -313,6 +385,15 @@ impl Pixel {
         let ready = !busy && ready();
         let keep = pro::sheet(ctx, "genfill", 440.0, |ui| {
             ui.label(RichText::new(tl("Remplissage génératif")).strong().size(15.0));
+            let (g, p) = hardware();
+            let card = match g {
+                Some(g) => tf("Carte graphique : {} · {} Go de mémoire vidéo · images traitées jusqu'à {} px", &[&g.name, &gb(g.vram), &p.side]),
+                None => tl("Aucune carte graphique détectée : le modèle tournera sur le processeur.").to_string(),
+            };
+            ui.label(RichText::new(card).size(11.5).color(FAINT));
+            if p.slow {
+                ui.label(RichText::new(tl("Carte un peu juste : la génération sera lente (plusieurs minutes) et en plus petite taille.")).size(11.5).color(egui::Color32::from_rgb(255, 180, 80)));
+            }
             ui.add_space(4.0);
             if self.genai.installing || (!busy && !ready) {
                 ui.label(RichText::new(tl("Un modèle d'IA de retouche tourne sur ce PC : rien n'est envoyé en ligne et aucun filtre ne bloque ta demande. Il faut d'abord le télécharger une fois.")).size(12.0).color(MUTED));
@@ -395,10 +476,51 @@ mod tests {
         assert!(x + w <= 2000 && y + h <= 1333 && x <= 1950 && y <= 1300);
     }
 
+    /// GEN_INSTALL=1 downloads everything; GEN_PHOTO, GEN_PROMPT and GEN_OUT run one edit.
+    #[test]
+    #[ignore]
+    fn real_install_and_edit() {
+        if std::env::var("GEN_INSTALL").is_ok() {
+            let (cancel, done) = (AtomicBool::new(false), AtomicU64::new(0));
+            install(&cancel, &done).unwrap();
+            assert!(ready());
+        }
+        if let (Ok(photo), Ok(prompt), Ok(out)) = (std::env::var("GEN_PHOTO"), std::env::var("GEN_PROMPT"), std::env::var("GEN_OUT")) {
+            let img = image::open(photo).unwrap().to_rgba8();
+            let t = Instant::now();
+            let res = generate(&img, &prompt, 7).unwrap();
+            eprintln!("GENERATED in {:.0} s", t.elapsed().as_secs_f32());
+            assert_eq!(res.dimensions(), img.dimensions());
+            res.save(out).unwrap();
+        }
+    }
+
     #[test]
     fn the_download_list_is_complete() {
         assert_eq!(PARTS.len(), 5);
         assert!(PARTS.iter().all(|p| p.sha256.len() == 64 && p.url.starts_with("https://")));
         assert!(total() > 20_000_000_000);
+    }
+}
+
+#[cfg(test)]
+mod hw_tests {
+    use super::*;
+
+    #[test]
+    fn plans_follow_video_memory() {
+        const GB: u64 = 1 << 30;
+        assert_eq!(plan(24 * GB), Plan { side: 1024, offload: false, slow: false });
+        assert_eq!(plan(16 * GB), Plan { side: 1024, offload: true, slow: false });
+        assert_eq!(plan(8 * GB), Plan { side: 768, offload: true, slow: false });
+        assert!(plan(4 * GB).slow && plan(0).slow);
+    }
+
+    #[test]
+    #[cfg(windows)]
+    fn this_pc_has_a_graphics_card() {
+        let g = gpu().expect("no graphics card found");
+        eprintln!("GPU {} vendor {:#x} {} MB", g.name, g.vendor, g.vram >> 20);
+        assert!(!g.name.is_empty());
     }
 }

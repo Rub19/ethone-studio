@@ -3068,6 +3068,7 @@ dependencies = [
  "studio-fx",
  "studio-ocr",
  "studio-ui",
+ "windows",
  "winresource",
 ]
 

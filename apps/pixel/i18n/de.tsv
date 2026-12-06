@@ -743,3 +743,6 @@ Zone : la sélection (et un peu autour pour le contexte)	Bereich: die Auswahl (u
 Zone : toute l'image	Bereich: das ganze Bild
 {} / {} Go	{} / {} GB
 À télécharger : {} Go (déjà là : {} Go). Place libre conseillée : 25 Go.	Herunterzuladen: {} GB (bereits vorhanden: {} GB). Empfohlener freier Speicher: 25 GB.
+Carte graphique : {} · {} Go de mémoire vidéo · images traitées jusqu'à {} px	Grafikkarte: {} · {} GB Grafikspeicher · Bilder bis {} px verarbeitet
+Aucune carte graphique détectée : le modèle tournera sur le processeur.	Keine Grafikkarte gefunden: Das Modell läuft auf dem Prozessor.
+Carte un peu juste : la génération sera lente (plusieurs minutes) et en plus petite taille.	Knappe Grafikkarte: Die Erzeugung ist langsam (mehrere Minuten) und kleiner.

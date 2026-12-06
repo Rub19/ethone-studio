@@ -920,3 +920,6 @@ Générer	Generate
 Chaque essai crée un nouveau calque ; relance pour une autre variante.	Each try creates a new layer; run it again for another variant.
 Remplissage génératif (IA)…	Generative fill (AI)…
 Moteur IA absent	AI engine missing
+Carte graphique : {} · {} Go de mémoire vidéo · images traitées jusqu'à {} px	Graphics card: {} · {} GB of video memory · pictures processed up to {} px
+Aucune carte graphique détectée : le modèle tournera sur le processeur.	No graphics card found: the model will run on the processor.
+Carte un peu juste : la génération sera lente (plusieurs minutes) et en plus petite taille.	Card on the small side: generating will be slow (several minutes) and at a smaller size.

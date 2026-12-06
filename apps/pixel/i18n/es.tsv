@@ -743,3 +743,6 @@ Zone : la sélection (et un peu autour pour le contexte)	Zona: la selección (y 
 Zone : toute l'image	Zona: toda la imagen
 {} / {} Go	{} / {} GB
 À télécharger : {} Go (déjà là : {} Go). Place libre conseillée : 25 Go.	Por descargar: {} GB (ya aquí: {} GB). Espacio libre recomendado: 25 GB.
+Carte graphique : {} · {} Go de mémoire vidéo · images traitées jusqu'à {} px	Tarjeta gráfica: {} · {} GB de memoria de vídeo · imágenes procesadas hasta {} px
+Aucune carte graphique détectée : le modèle tournera sur le processeur.	No se detectó ninguna tarjeta gráfica: el modelo se ejecutará en el procesador.
+Carte un peu juste : la génération sera lente (plusieurs minutes) et en plus petite taille.	Tarjeta algo justa: la generación será lenta (varios minutos) y a menor tamaño.
