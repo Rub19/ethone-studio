@@ -1,6 +1,11 @@
 # Nouveautés Ethone Studio
 
-Version **0.10.0**. Les installateurs (Pixel-Setup.exe…) sont téléchargeables sur [studio.ethone.dev](https://studio.ethone.dev) et sur la page des versions GitHub du projet.
+Version **0.10.1**. Les installateurs (Pixel-Setup.exe…) sont téléchargeables sur [studio.ethone.dev](https://studio.ethone.dev) et sur la page des versions GitHub du projet.
+
+## 0.10.1
+
+- **Langues** : les messages et lignes d'état qui contiennent des nombres ou des noms (« 5 photo(s) · 5 affichée(s) », « Export terminé »…) sont maintenant traduits dans les six langues.
+- **Langues** : effets de Sound, préréglages de Lumen, pinceaux de Pixel, pistes et générateurs de Cut, descriptions des outils de Folio traduits ; un même mot traduit une fois l'est dans toutes les apps.
 
 ## 0.10.0
 
@@ -150,6 +155,7 @@ Chaque option est une vraie combinaison des réglages de l'app, nommée en fran�
 
 ## Rappel des versions précédentes
 
+- v0.10.1 : messages et lignes d'état traduits, effets de Sound et préréglages de Lumen traduits.
 - v0.10.0 : six langues d'interface, texte manuscrit réécrit dans Pixel, couleurs ICC et CMJN, récupération après plantage, panneaux déplaçables.
 - v0.9.1 : miniatures de Page, curseurs de Lumen, palette de Motion, transport de Sound.
 - v0.9.0 : nouvelle identité et interface pro (section du haut).
