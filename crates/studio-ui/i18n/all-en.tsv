@@ -601,6 +601,7 @@ Ce PDF n'a pas de champs : utilise Texte, Date et Signature pour le remplir.	Thi
 Ce PDF ne peut pas être affiché	This PDF cannot be displayed
 Ce certificat est décerné à	This certificate is awarded to
 Ce que je vais faire	What I will do
+Ce que l'IA doit faire…	What the AI should do…
 Ce qui est écrit	What it says
 Centièmes	Hundredths
 Centre	Center
@@ -642,6 +643,7 @@ Chapeau	Hat
 Chapitre	Chapter
 Chaque canal atteint la même crête, utile si un côté est plus faible.	Each channel reaches the same peak, useful when one side is quieter.
 Chaque clic ajoute un point, la courbe se lisse toute seule · clic sur le premier point : fermer	Each click adds a point and the curve smooths itself · click the first point: close
+Chaque essai crée un nouveau calque ; relance pour une autre variante.	Each try creates a new layer; run it again for another variant.
 Chaque image devient une page. Lance ensuite l'OCR pour rendre le texte des scans consultable.	Each image becomes a page. Then run OCR to make scanned text searchable.
 Chaque objet autour de son propre centre	Each object around its own centre
 Chaque réglage	Each setting
@@ -1248,6 +1250,7 @@ Décoder le M/S	Decode M/S
 Décomposer	Expand
 Découpe	Cutout
 Découper aux silences en fichiers WAV…	Split at silences into WAV files…
+Décris la retouche, par exemple « ajoute une bouteille de rhum sur la table » ou « mets des billets de dollar dans sa main ». Avec une sélection, seule la zone choisie change.	Describe the edit, for example "add a bottle of rum on the table" or "put dollar bills in his hand". With a selection, only the chosen area changes.
 Décroissance	Decay
 Décélération	Ease out
 Défilement	Roll
@@ -1830,6 +1833,7 @@ Guillemets français autour	French quotes around
 Guitare	Guitar
 Général	General
 Généraliser	Grow
+Génération en cours · {} s (environ une minute, la carte graphique tourne à fond)	Generating · {} s (about a minute, the graphics card runs flat out)
 Générer	Generate
 Générique défilant	Rolling credits
 HISTORIQUE	HISTORY
@@ -1876,6 +1880,7 @@ Hors de la page : {}	Off the page: {}
 Hue	Hue
 Humidité	Wetness
 I / O	I / O
+IA : {}	AI: {}
 ICO	ICO
 INSTANTANÉS	SNAPSHOTS
 Icône	Icon
@@ -1997,6 +2002,7 @@ Interface, outils, performances · Ctrl+,	Interface, tools, performance · Ctrl+
 Interlignage	Leading
 Interligne	Line spacing
 Interligne · Alt+↑ / ↓	Leading · Alt+↑ / ↓
+Interrompre (reprend plus tard)	Pause (resumes later)
 Intersecter	Intersect
 Intersection	Intersect
 Intervertir	Inverse
@@ -2403,6 +2409,7 @@ Mot de passe incorrect	Wrong password
 Mot entier	Whole word
 Mot ou phrase	Word or phrase
 Mot-clé	Keyword
+Moteur IA absent	AI engine missing
 Motif damier	Checkerboard pattern
 Motion · nouvel outil · calque ou composition	Motion · new tool · layer or composition
 Mots-clés	Keywords
@@ -3175,6 +3182,8 @@ Remplir selon le contenu	Content-aware fill
 Remplir, remplir en couleur principale	Fill, fill with primary colour
 Remplir…	Fill…
 Remplissage	Fill
+Remplissage génératif	Generative fill
+Remplissage génératif (IA)…	Generative fill (AI)…
 Remplit la sélection selon le contenu autour	Fills the selection from the surrounding content
 Rend le tracé irrégulier, façon dessin à la main	Makes the path irregular, hand-drawn style
 Rendre le PDF consultable (calque de texte invisible)	Make the PDF searchable (invisible text layer)
@@ -3996,6 +4005,7 @@ Type d'objet	Object type
 Type de fichier	File type
 Type de zones sûres	Safe zone type
 Téléchargement {} %	Downloading {} %
+Télécharger le modèle	Download the model
 Téléphone	Phone
 Télévision	Television
 Télévision (EBU R128)	Television (EBU R128)
@@ -4009,6 +4019,7 @@ Un clic, appliqué {}	One click, applied {}
 Un espace vide précède le clip : la transition est ignorée.	There is a gap before the clip: the transition is ignored.
 Un fichier par marqueur	One file per marker
 Un fichier vectoriel par image	One vector file per frame
+Un modèle d'IA de retouche tourne sur ce PC : rien n'est envoyé en ligne et aucun filtre ne bloque ta demande. Il faut d'abord le télécharger une fois.	An AI retouching model runs on this PC: nothing is sent online and no filter blocks your request. It has to be downloaded once first.
 Un mot dans tout le document	A word across the whole document
 Un nul est invisible au rendu : choisis-le comme parent pour piloter plusieurs calques à la fois.	A null is invisible in the render: make it a parent to drive several layers at once.
 Un par page	One per page
@@ -4162,6 +4173,8 @@ YouTube 1440p	YouTube 1440p
 YouTube 4K	YouTube 4K
 YouTube 720p	YouTube 720p
 Zigzag	Zig zag
+Zone : la sélection (et un peu autour pour le contexte)	Area: the selection (plus a little around it for context)
+Zone : toute l'image	Area: the whole image
 Zone de texte	Text box
 Zone de travail	Work area
 Zones de sécurité	Safe margins
@@ -4268,6 +4281,7 @@ tfont	tfont
 {} ({} s) au curseur	{} ({} s) at the cursor
 {} - protégé.pdf	{} - protected.pdf
 {} - étape {}.png	{} - step {}.png
+{} / {} Go	{} / {} GB
 {} : aucun résultat (les formes se chevauchent-elles ?)	{}: no result (do the shapes overlap?)
 {} : document réorganisé	{}: document reorganized
 {} : {} bloc(s) corrigé(s)	{}: {} frame(s) fixed
@@ -4359,6 +4373,7 @@ tfont	tfont
 À l'envers	Reverse
 À la une	Featured
 À propos	About
+À télécharger : {} Go (déjà là : {} Go). Place libre conseillée : 25 Go.	To download: {} GB (already here: {} GB). Recommended free space: 25 GB.
 ÉTIQUETTES	LABELS
 Écart	Offset
 Écart 	Gap 

@@ -574,6 +574,7 @@ Ce PDF n'a pas de champs : utilise Texte, Date et Signature pour le remplir.	Die
 Ce PDF ne peut pas être affiché	Dieses PDF kann nicht angezeigt werden
 Ce certificat est décerné à	Diese Urkunde wird verliehen an
 Ce que je vais faire	Was ich tun werde
+Ce que l'IA doit faire…	Was die KI tun soll…
 Ce qui est écrit	Was dort steht
 Centièmes	Hundertstel
 Centre	Mitte
@@ -615,6 +616,7 @@ Chapeau	Hut
 Chapitre	Kapitel
 Chaque canal atteint la même crête, utile si un côté est plus faible.	Jeder Kanal erreicht dieselbe Spitze, nützlich, wenn eine Seite leiser ist.
 Chaque clic ajoute un point, la courbe se lisse toute seule · clic sur le premier point : fermer	Jeder Klick fügt einen Punkt hinzu, die Kurve glättet sich selbst · Klick auf den ersten Punkt: schließen
+Chaque essai crée un nouveau calque ; relance pour une autre variante.	Jeder Versuch erzeugt eine neue Ebene; erneut starten für eine andere Variante.
 Chaque image devient une page. Lance ensuite l'OCR pour rendre le texte des scans consultable.	Jedes Bild wird eine Seite. Danach OCR ausführen, damit gescannter Text durchsuchbar wird.
 Chaque objet autour de son propre centre	Jedes Objekt um seinen eigenen Mittelpunkt
 Chaque réglage	Jede Einstellung
@@ -1191,6 +1193,7 @@ Décoder le M/S	M/S dekodieren
 Décomposer	Erweitern
 Découpe	Ausschnitt
 Découper aux silences en fichiers WAV…	An Stillen in WAV-Dateien teilen…
+Décris la retouche, par exemple « ajoute une bouteille de rhum sur la table » ou « mets des billets de dollar dans sa main ». Avec une sélection, seule la zone choisie change.	Beschreibe die Retusche, zum Beispiel „füge eine Flasche Rum auf dem Tisch hinzu“ oder „leg Dollarscheine in seine Hand“. Mit einer Auswahl ändert sich nur der gewählte Bereich.
 Décroissance	Abklingen
 Décélération	Ausblenden weich
 Défilement	Rollen
@@ -1759,6 +1762,7 @@ Guillemets français autour	Französische Anführungszeichen drumherum
 Guitare	Gitarre
 Général	Allgemein
 Généraliser	Wachsen
+Génération en cours · {} s (environ une minute, la carte graphique tourne à fond)	Wird erzeugt · {} s (etwa eine Minute, die Grafikkarte läuft auf Hochtouren)
 Générer	Erzeugen
 Générique défilant	Abspann
 Habillage	Textumfluss
@@ -1801,6 +1805,7 @@ Horizontale	Horizontal
 Hors de la page : {}	Außerhalb der Seite: {}
 Hue	Farbton
 Humidité	Nässe
+IA : {}	KI: {}
 Icône	Symbol
 Idéal pour les scans lourds. Le texte n'est plus sélectionnable : relance l'OCR ensuite.	Ideal für schwere Scans. Text ist danach nicht mehr auswählbar: OCR erneut ausführen.
 Idéal sur la piste V2, au-dessus de la vidéo principale.	Am besten auf Spur V2, über dem Hauptvideo.
@@ -1918,6 +1923,7 @@ Interface, outils, performances · Ctrl+,	Oberfläche, Werkzeuge, Leistung · St
 Interlignage	Zeilenabstand
 Interligne	Zeilenabstand
 Interligne · Alt+↑ / ↓	Zeilenabstand · Alt+↑ / ↓
+Interrompre (reprend plus tard)	Unterbrechen (geht später weiter)
 Intersecter	Schnittmenge
 Intersection	Schnittmenge
 Intervertir	Umkehren
@@ -2311,6 +2317,7 @@ Mot de passe incorrect	Falsches Kennwort
 Mot entier	Ganzes Wort
 Mot ou phrase	Wort oder Satz
 Mot-clé	Stichwort
+Moteur IA absent	KI-Engine fehlt
 Motif damier	Schachbrettmuster
 Motion · nouvel outil · calque ou composition	Motion · neues Werkzeug · Ebene oder Komposition
 Mots-clés	Stichwörter
@@ -3065,6 +3072,8 @@ Remplir selon le contenu	Inhaltsbasierte Füllung
 Remplir, remplir en couleur principale	Füllen, mit Hauptfarbe füllen
 Remplir…	Füllen…
 Remplissage	Füllung
+Remplissage génératif	Generatives Füllen
+Remplissage génératif (IA)…	Generatives Füllen (KI)…
 Remplit la sélection selon le contenu autour	Füllt die Auswahl anhand des umgebenden Inhalts
 Rend le tracé irrégulier, façon dessin à la main	Macht den Pfad unregelmäßig, wie von Hand gezeichnet
 Rendre le PDF consultable (calque de texte invisible)	PDF durchsuchbar machen (unsichtbare Textebene)
@@ -3870,6 +3879,7 @@ Type d'objet	Objekttyp
 Type de fichier	Dateityp
 Type de zones sûres	Art des sicheren Bereichs
 Téléchargement {} %	Download {} %
+Télécharger le modèle	Modell herunterladen
 Téléphone	Telefon
 Télévision	Fernseher
 Télévision (EBU R128)	Fernsehen (EBU R128)
@@ -3883,6 +3893,7 @@ Un clic, appliqué {}	Ein Klick, angewendet {}
 Un espace vide précède le clip : la transition est ignorée.	Vor dem Clip ist eine Lücke: der Übergang wird ignoriert.
 Un fichier par marqueur	Eine Datei pro Marke
 Un fichier vectoriel par image	Eine Vektordatei pro Frame
+Un modèle d'IA de retouche tourne sur ce PC : rien n'est envoyé en ligne et aucun filtre ne bloque ta demande. Il faut d'abord le télécharger une fois.	Ein KI-Retuschemodell läuft auf diesem PC: nichts wird online gesendet und kein Filter blockiert deine Anfrage. Es muss zuerst einmal heruntergeladen werden.
 Un mot dans tout le document	Ein Wort im ganzen Dokument
 Un nul est invisible au rendu : choisis-le comme parent pour piloter plusieurs calques à la fois.	Ein Null-Objekt ist im Rendering unsichtbar: Mach es zum übergeordneten Objekt, um mehrere Ebenen zugleich zu steuern.
 Un par page	Eine pro Seite
@@ -4022,6 +4033,8 @@ Yeux rouges	Rote Augen
 Yeux rouges (E)	Rote Augen (E)
 Yeux rouges corrigés	Rote Augen korrigiert
 Zigzag	Zickzack
+Zone : la sélection (et un peu autour pour le contexte)	Bereich: die Auswahl (und etwas drumherum für den Kontext)
+Zone : toute l'image	Bereich: das ganze Bild
 Zone de texte	Textfeld
 Zone de travail	Arbeitsbereich
 Zones de sécurité	Sichere Ränder
@@ -4099,6 +4112,7 @@ sur	von
 {} ({} s) au curseur	{} ({} s) am Cursor
 {} - protégé.pdf	{} - geschützt.pdf
 {} - étape {}.png	{} - Schritt {}.png
+{} / {} Go	{} / {} GB
 {} : aucun résultat (les formes se chevauchent-elles ?)	{}: kein Ergebnis (überlappen sich die Formen?)
 {} : document réorganisé	{}: Dokument neu geordnet
 {} : {} bloc(s) corrigé(s)	{}: {} Rahmen korrigiert
@@ -4189,6 +4203,7 @@ sur	von
 À l'envers	Umkehren
 À la une	Im Fokus
 À propos	Über
+À télécharger : {} Go (déjà là : {} Go). Place libre conseillée : 25 Go.	Herunterzuladen: {} GB (bereits vorhanden: {} GB). Empfohlener freier Speicher: 25 GB.
 Écart	Versatz
 Écart 	Abstand 
 Échanger G/D	L/R tauschen

@@ -1,0 +1,404 @@
+//! Generative fill: a local image-editing model (Qwen Image Edit 2511, run by stable-diffusion.cpp)
+//! repaints the picture from a written instruction ("add a bottle of rum on the table").
+//! Everything runs on this PC: nothing is sent online and there is no content filter.
+
+use crate::Pixel;
+use crate::doc::Area;
+use eframe::egui::{self, RichText};
+use image::{GrayImage, Luma, Rgba, RgbaImage, imageops};
+use std::path::{Path, PathBuf};
+use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
+use std::sync::mpsc::{Receiver, channel};
+use std::sync::Arc;
+use std::time::Instant;
+use studio_core::fetch;
+use studio_ui::i18n::{tf, tl};
+use studio_ui::pro::{self, FAINT, MUTED};
+
+pub struct Part {
+    pub file: &'static str,
+    pub url: &'static str,
+    pub sha256: &'static str,
+    pub size: u64,
+}
+
+pub const PARTS: [Part; 5] = [
+    Part {
+        file: "engine.zip",
+        url: "https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1203-da1c031/sd-master-da1c031-bin-win-vulkan-x64.zip",
+        sha256: "01146642e16092308ac55cb1a34bd214ac177c4ec44d40023c605eea8bb4b36f",
+        size: 32_527_297,
+    },
+    Part {
+        file: "qwen-image-edit-2511-Q4_K_M.gguf",
+        url: "https://huggingface.co/unsloth/Qwen-Image-Edit-2511-GGUF/resolve/main/qwen-image-edit-2511-Q4_K_M.gguf",
+        sha256: "07951f61941a81e236cbd4a9b6f250d49626b3ba518f260135bf2e01a87cf1c8",
+        size: 12_842_830_432,
+    },
+    Part {
+        file: "qwen_image_vae.safetensors",
+        url: "https://huggingface.co/Comfy-Org/Qwen-Image_ComfyUI/resolve/main/split_files/vae/qwen_image_vae.safetensors",
+        sha256: "a70580f0213e67967ee9c95f05bb400e8fb08307e017a924bf3441223e023d1f",
+        size: 253_806_246,
+    },
+    Part {
+        file: "Qwen2.5-VL-7B-Instruct.Q8_0.gguf",
+        url: "https://huggingface.co/mradermacher/Qwen2.5-VL-7B-Instruct-GGUF/resolve/main/Qwen2.5-VL-7B-Instruct.Q8_0.gguf",
+        sha256: "577bfb3e41f93f00414e594c56a38bbe91207b3b636ab7faf343e34a20aa73ca",
+        size: 8_098_524_160,
+    },
+    Part {
+        file: "Qwen2.5-VL-7B-Instruct.mmproj-Q8_0.gguf",
+        url: "https://huggingface.co/mradermacher/Qwen2.5-VL-7B-Instruct-GGUF/resolve/main/Qwen2.5-VL-7B-Instruct.mmproj-Q8_0.gguf",
+        sha256: "2185ca0adf339f96845318c7b666f5d242f86bbace5657a89cb834785d0cea57",
+        size: 853_119_712,
+    },
+];
+
+pub fn dir() -> PathBuf {
+    studio_core::data_dir().join("ia")
+}
+
+fn file(p: &Part) -> PathBuf {
+    dir().join(p.file)
+}
+
+pub fn total() -> u64 {
+    PARTS.iter().map(|p| p.size).sum()
+}
+
+/// Bytes still to download.
+pub fn missing() -> u64 {
+    PARTS.iter().map(|p| p.size.saturating_sub(fetch::have(&file(p)))).sum()
+}
+
+fn engine() -> Option<PathBuf> {
+    fn find(d: &Path) -> Option<PathBuf> {
+        for e in std::fs::read_dir(d).ok()?.flatten() {
+            let p = e.path();
+            if p.is_dir() {
+                if let Some(f) = find(&p) {
+                    return Some(f);
+                }
+            } else if matches!(p.file_name().and_then(|n| n.to_str()), Some("sd-cli.exe" | "sd.exe")) {
+                return Some(p);
+            }
+        }
+        None
+    }
+    find(&dir().join("engine"))
+}
+
+pub fn ready() -> bool {
+    PARTS.iter().all(|p| fetch::fetched(&file(p))) && engine().is_some()
+}
+
+/// Downloads every missing part, then unpacks the engine.
+fn install(cancel: &AtomicBool, done: &AtomicU64) -> Result<(), String> {
+    let mut before = 0u64;
+    for p in &PARTS {
+        fetch::fetch(p.url, &file(p), p.sha256, p.size, cancel, |d, _| done.store(before + d, Ordering::Relaxed))?;
+        before += p.size;
+    }
+    if engine().is_none() {
+        let out = dir().join("engine");
+        std::fs::create_dir_all(&out).map_err(|e| e.to_string())?;
+        let st = std::process::Command::new("tar")
+            .arg("-xf")
+            .arg(file(&PARTS[0]))
+            .arg("-C")
+            .arg(&out)
+            .creation_flags_no_window()
+            .status()
+            .map_err(|e| e.to_string())?;
+        if !st.success() || engine().is_none() {
+            return Err("Impossible de décompresser le moteur".into());
+        }
+    }
+    Ok(())
+}
+
+trait NoWindow {
+    fn creation_flags_no_window(&mut self) -> &mut Self;
+}
+
+impl NoWindow for std::process::Command {
+    fn creation_flags_no_window(&mut self) -> &mut Self {
+        #[cfg(windows)]
+        {
+            use std::os::windows::process::CommandExt;
+            self.creation_flags(0x0800_0000);
+        }
+        self
+    }
+}
+
+/// Width and height for the model: the long side at most `max`, both multiples of 16.
+pub fn model_size(w: u32, h: u32, max: u32) -> (u32, u32) {
+    let k = (max as f32 / w.max(h) as f32).min(1.0);
+    let r = |v: u32| (((v as f32 * k) / 16.0).round() as u32 * 16).max(256);
+    (r(w), r(h))
+}
+
+/// Runs the model on `src` with the instruction `prompt` and returns an image of the same size.
+fn generate(src: &RgbaImage, prompt: &str, seed: u64) -> Result<RgbaImage, String> {
+    let exe = engine().ok_or("Moteur IA absent")?;
+    let tmp = dir().join("tmp");
+    std::fs::create_dir_all(&tmp).map_err(|e| e.to_string())?;
+    let (w, h) = src.dimensions();
+    let (sw, sh) = model_size(w, h, 1024);
+    let input = tmp.join("in.png");
+    let output = tmp.join("out.png");
+    let _ = std::fs::remove_file(&output);
+    imageops::resize(src, sw, sh, imageops::FilterType::Lanczos3).save(&input).map_err(|e| e.to_string())?;
+    let out = std::process::Command::new(&exe)
+        .current_dir(exe.parent().unwrap_or(&tmp))
+        .arg("--diffusion-model").arg(file(&PARTS[1]))
+        .arg("--vae").arg(file(&PARTS[2]))
+        .arg("--llm").arg(file(&PARTS[3]))
+        .arg("--llm_vision").arg(file(&PARTS[4]))
+        .args(["--model-args", "qwen_image_zero_cond_t=true"])
+        .arg("-r").arg(&input)
+        .arg("-p").arg(prompt)
+        .args(["--cfg-scale", "2.5", "--sampling-method", "euler", "--flow-shift", "3", "--offload-to-cpu"])
+        .args(["-W", &sw.to_string(), "-H", &sh.to_string(), "--seed", &seed.to_string()])
+        .arg("-o").arg(&output)
+        .creation_flags_no_window()
+        .output()
+        .map_err(|e| e.to_string())?;
+    if !out.status.success() || !output.exists() {
+        let err = String::from_utf8_lossy(&out.stderr);
+        let last: Vec<&str> = err.lines().rev().filter(|l| !l.trim().is_empty()).take(3).collect();
+        return Err(format!("Le moteur IA a échoué : {}", last.into_iter().rev().collect::<Vec<_>>().join(" · ")));
+    }
+    let img = image::open(&output).map_err(|e| e.to_string())?.to_rgba8();
+    Ok(imageops::resize(&img, w, h, imageops::FilterType::Lanczos3))
+}
+
+/// The part of the picture sent to the model: the selection with room around it, or everything.
+pub fn region(sel: Option<Area>, w: u32, h: u32) -> (u32, u32, u32, u32) {
+    let Some(a) = sel else { return (0, 0, w, h) };
+    let (sw, sh) = (a.x1 - a.x0, a.y1 - a.y0);
+    let side = (sw.max(sh) as f32 * 1.8).max(512.0) as u32;
+    let cx = (a.x0 + a.x1) / 2;
+    let cy = (a.y0 + a.y1) / 2;
+    let rw = side.min(w).max(sw);
+    let rh = side.min(h).max(sh);
+    let x0 = cx.saturating_sub(rw / 2).min(w - rw.min(w));
+    let y0 = cy.saturating_sub(rh / 2).min(h - rh.min(h));
+    (x0, y0, rw.min(w - x0), rh.min(h - y0))
+}
+
+pub struct Out {
+    img: RgbaImage,
+    x: u32,
+    y: u32,
+    prompt: String,
+}
+
+pub struct State {
+    pub open: bool,
+    pub prompt: String,
+    seed: u64,
+    job: Option<Receiver<Result<Option<Out>, String>>>,
+    installing: bool,
+    started: Option<Instant>,
+    done: Arc<AtomicU64>,
+    cancel: Arc<AtomicBool>,
+    error: String,
+}
+
+impl Default for State {
+    fn default() -> Self {
+        Self { open: false, prompt: String::new(), seed: 1, job: None, installing: false, started: None, done: Arc::new(AtomicU64::new(0)), cancel: Arc::new(AtomicBool::new(false)), error: String::new() }
+    }
+}
+
+fn gb(b: u64) -> String {
+    format!("{:.1}", b as f64 / 1e9)
+}
+
+impl Pixel {
+    pub fn gen_open(&mut self) {
+        self.genai.open = true;
+    }
+
+    fn gen_install(&mut self, ctx: &egui::Context) {
+        let (tx, rx) = channel();
+        self.genai.cancel.store(false, Ordering::Relaxed);
+        let (cancel, done) = (self.genai.cancel.clone(), self.genai.done.clone());
+        done.store(total() - missing(), Ordering::Relaxed);
+        self.genai.installing = true;
+        self.genai.error.clear();
+        self.genai.job = Some(rx);
+        let ctx = ctx.clone();
+        std::thread::spawn(move || {
+            let r = install(&cancel, &done).map(|_| None);
+            let _ = tx.send(r);
+            ctx.request_repaint();
+        });
+    }
+
+    fn gen_run(&mut self, ctx: &egui::Context) {
+        let (w, h) = (self.doc.width(), self.doc.height());
+        let (x, y, rw, rh) = region(self.doc.selection, w, h);
+        let src = imageops::crop_imm(&self.composite, x, y, rw, rh).to_image();
+        let prompt = self.genai.prompt.trim().to_string();
+        let seed = self.genai.seed;
+        let (tx, rx) = channel();
+        self.genai.error.clear();
+        self.genai.started = Some(Instant::now());
+        self.genai.job = Some(rx);
+        let ctx = ctx.clone();
+        std::thread::spawn(move || {
+            let r = generate(&src, &prompt, seed).map(|img| Some(Out { img, x, y, prompt }));
+            let _ = tx.send(r);
+            ctx.request_repaint();
+        });
+    }
+
+    /// Puts the generated picture on a new layer, limited to the selection when there is one.
+    fn gen_place(&mut self, out: Out) {
+        let (w, h) = (self.doc.width(), self.doc.height());
+        let mut layer = RgbaImage::new(w, h);
+        let sel = self.doc.selection;
+        let mask = sel.map(|a| {
+            let m = GrayImage::from_fn(w, h, |px, py| {
+                let inside = px >= a.x0 && px < a.x1 && py >= a.y0 && py < a.y1;
+                let v = match &self.doc.mask {
+                    Some(m) => m.get((py * w + px) as usize).copied().unwrap_or(0),
+                    None => if inside { 255 } else { 0 },
+                };
+                Luma([v])
+            });
+            imageops::blur(&m, 3.0)
+        });
+        for (dx, dy, p) in out.img.enumerate_pixels() {
+            let (px, py) = (out.x + dx, out.y + dy);
+            if px >= w || py >= h {
+                continue;
+            }
+            let a = mask.as_ref().map_or(255, |m| m.get_pixel(px, py).0[0]);
+            if a > 0 {
+                layer.put_pixel(px, py, Rgba([p.0[0], p.0[1], p.0[2], a]));
+            }
+        }
+        let name: String = tf("IA : {}", &[&out.prompt]).chars().take(40).collect();
+        self.doc.next_label = Some(tl("Remplissage génératif").to_string());
+        self.doc.add_layer(Some(name), Some(layer));
+        self.genai.seed = self.genai.seed.wrapping_add(1);
+    }
+
+    pub fn gen_poll(&mut self, ctx: &egui::Context) {
+        let Some(rx) = &self.genai.job else { return };
+        ctx.request_repaint_after(std::time::Duration::from_millis(250));
+        let Ok(r) = rx.try_recv() else { return };
+        self.genai.job = None;
+        self.genai.installing = false;
+        self.genai.started = None;
+        match r {
+            Ok(Some(out)) => self.gen_place(out),
+            Ok(None) => {}
+            Err(e) => self.genai.error = e,
+        }
+    }
+
+    pub fn gen_window(&mut self, ctx: &egui::Context) {
+        if !self.genai.open {
+            return;
+        }
+        let mut close = false;
+        let mut action = 0u8;
+        let busy = self.genai.job.is_some();
+        let ready = !busy && ready();
+        let keep = pro::sheet(ctx, "genfill", 440.0, |ui| {
+            ui.label(RichText::new(tl("Remplissage génératif")).strong().size(15.0));
+            ui.add_space(4.0);
+            if self.genai.installing || (!busy && !ready) {
+                ui.label(RichText::new(tl("Un modèle d'IA de retouche tourne sur ce PC : rien n'est envoyé en ligne et aucun filtre ne bloque ta demande. Il faut d'abord le télécharger une fois.")).size(12.0).color(MUTED));
+                ui.add_space(6.0);
+                let left = missing();
+                ui.label(RichText::new(tf("À télécharger : {} Go (déjà là : {} Go). Place libre conseillée : 25 Go.", &[&gb(left), &gb(total() - left)])).size(12.0));
+                if self.genai.installing {
+                    let d = self.genai.done.load(Ordering::Relaxed);
+                    ui.add(egui::ProgressBar::new(d as f32 / total() as f32).text(tf("{} / {} Go", &[&gb(d), &gb(total())])));
+                    if ui.button(tl("Interrompre (reprend plus tard)")).clicked() {
+                        self.genai.cancel.store(true, Ordering::Relaxed);
+                    }
+                } else if pro::primary(ui, tl("Télécharger le modèle")).clicked() {
+                    action = 1;
+                }
+            } else {
+                ui.label(RichText::new(tl("Décris la retouche, par exemple « ajoute une bouteille de rhum sur la table » ou « mets des billets de dollar dans sa main ». Avec une sélection, seule la zone choisie change.")).size(12.0).color(MUTED));
+                ui.add_space(6.0);
+                let r = ui.add(egui::TextEdit::multiline(&mut self.genai.prompt).hint_text(tl("Ce que l'IA doit faire…")).desired_rows(3).desired_width(f32::INFINITY));
+                if self.genai.prompt.is_empty() {
+                    r.request_focus();
+                }
+                ui.label(RichText::new(if self.doc.selection.is_some() { tl("Zone : la sélection (et un peu autour pour le contexte)") } else { tl("Zone : toute l'image") }).size(11.5).color(FAINT));
+                ui.add_space(6.0);
+                if let Some(t) = self.genai.started {
+                    ui.horizontal(|ui| {
+                        ui.add(egui::Spinner::new());
+                        ui.label(RichText::new(tf("Génération en cours · {} s (environ une minute, la carte graphique tourne à fond)", &[&t.elapsed().as_secs()])).size(12.0).color(MUTED));
+                    });
+                } else {
+                    ui.horizontal(|ui| {
+                        if ui.add_enabled(!self.genai.prompt.trim().is_empty(), egui::Button::new(tl("Générer"))).clicked() {
+                            action = 2;
+                        }
+                        ui.label(RichText::new(tl("Chaque essai crée un nouveau calque ; relance pour une autre variante.")).size(11.0).color(FAINT));
+                    });
+                }
+            }
+            if !self.genai.error.is_empty() {
+                ui.add_space(4.0);
+                ui.label(RichText::new(&self.genai.error).size(12.0).color(egui::Color32::from_rgb(255, 110, 90)));
+            }
+            ui.add_space(8.0);
+            if ui.button(tl("Fermer")).clicked() {
+                close = true;
+            }
+        });
+        match action {
+            1 => self.gen_install(ctx),
+            2 => self.gen_run(ctx),
+            _ => {}
+        }
+        if close || !keep {
+            self.genai.open = false;
+        }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn model_sizes_are_multiples_of_16_within_the_limit() {
+        assert_eq!(model_size(2000, 1333, 1024), (1024, 688));
+        assert_eq!(model_size(800, 600, 1024), (800, 608));
+        let (w, h) = model_size(4000, 100, 1024);
+        assert!(w <= 1024 && w % 16 == 0 && h % 16 == 0 && h >= 256);
+    }
+
+    #[test]
+    fn region_keeps_context_around_the_selection_and_stays_inside() {
+        let a = Area { x0: 900, y0: 600, x1: 1000, y1: 700 };
+        let (x, y, w, h) = region(Some(a), 2000, 1333);
+        assert!(x <= 900 && y <= 600 && x + w >= 1000 && y + h >= 700);
+        assert!(w >= 512 && x + w <= 2000 && y + h <= 1333);
+        assert_eq!(region(None, 2000, 1333), (0, 0, 2000, 1333));
+        let edge = Area { x0: 1950, y0: 1300, x1: 2000, y1: 1333 };
+        let (x, y, w, h) = region(Some(edge), 2000, 1333);
+        assert!(x + w <= 2000 && y + h <= 1333 && x <= 1950 && y <= 1300);
+    }
+
+    #[test]
+    fn the_download_list_is_complete() {
+        assert_eq!(PARTS.len(), 5);
+        assert!(PARTS.iter().all(|p| p.sha256.len() == 64 && p.url.starts_with("https://")));
+        assert!(total() > 20_000_000_000);
+    }
+}

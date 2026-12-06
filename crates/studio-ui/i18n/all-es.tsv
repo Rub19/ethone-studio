@@ -574,6 +574,7 @@ Ce PDF n'a pas de champs : utilise Texte, Date et Signature pour le remplir.	Est
 Ce PDF ne peut pas être affiché	Este PDF no se puede mostrar
 Ce certificat est décerné à	Este certificado se otorga a
 Ce que je vais faire	Lo que haré
+Ce que l'IA doit faire…	Lo que debe hacer la IA…
 Ce qui est écrit	Lo que dice
 Centièmes	Centésimas
 Centre	Centro
@@ -615,6 +616,7 @@ Chapeau	Sombrero
 Chapitre	Capítulo
 Chaque canal atteint la même crête, utile si un côté est plus faible.	Cada canal alcanza el mismo pico; útil si un lado es más débil.
 Chaque clic ajoute un point, la courbe se lisse toute seule · clic sur le premier point : fermer	Cada clic añade un punto y la curva se suaviza sola · clic en el primer punto: cerrar
+Chaque essai crée un nouveau calque ; relance pour une autre variante.	Cada intento crea una capa nueva; vuelve a lanzarlo para otra variante.
 Chaque image devient une page. Lance ensuite l'OCR pour rendre le texte des scans consultable.	Cada imagen se convierte en una página. Luego ejecuta el OCR para que el texto escaneado sea buscable.
 Chaque objet autour de son propre centre	Cada objeto alrededor de su propio centro
 Chaque réglage	Cada ajuste
@@ -1191,6 +1193,7 @@ Décoder le M/S	Decodificar M/S
 Décomposer	Expandir
 Découpe	Recorte
 Découper aux silences en fichiers WAV…	Dividir en los silencios en archivos WAV…
+Décris la retouche, par exemple « ajoute une bouteille de rhum sur la table » ou « mets des billets de dollar dans sa main ». Avec une sélection, seule la zone choisie change.	Describe el retoque, por ejemplo «añade una botella de ron sobre la mesa» o «pon billetes de dólar en su mano». Con una selección, solo cambia la zona elegida.
 Décroissance	Decaimiento
 Décélération	Salida suave
 Défilement	Rodar
@@ -1759,6 +1762,7 @@ Guillemets français autour	Comillas latinas alrededor
 Guitare	Guitarra
 Général	General
 Généraliser	Crecer
+Génération en cours · {} s (environ une minute, la carte graphique tourne à fond)	Generando · {} s (alrededor de un minuto, la tarjeta gráfica va a tope)
 Générer	Generar
 Générique défilant	Créditos en desplazamiento
 Habillage	Ceñir texto
@@ -1801,6 +1805,7 @@ Horizontale	Horizontal
 Hors de la page : {}	Fuera de la página: {}
 Hue	Tono
 Humidité	Humedad
+IA : {}	IA: {}
 Icône	Icono
 Idéal pour les scans lourds. Le texte n'est plus sélectionnable : relance l'OCR ensuite.	Ideal para escaneos pesados. El texto deja de ser seleccionable: vuelve a ejecutar el OCR después.
 Idéal sur la piste V2, au-dessus de la vidéo principale.	Mejor en la pista V2, sobre el vídeo principal.
@@ -1918,6 +1923,7 @@ Interface, outils, performances · Ctrl+,	Interfaz, herramientas, rendimiento ·
 Interlignage	Interlineado
 Interligne	Interlineado
 Interligne · Alt+↑ / ↓	Interlineado · Alt+↑ / ↓
+Interrompre (reprend plus tard)	Interrumpir (se reanuda después)
 Intersecter	Intersecar
 Intersection	Intersecar
 Intervertir	Inversa
@@ -2311,6 +2317,7 @@ Mot de passe incorrect	Contraseña incorrecta
 Mot entier	Palabra completa
 Mot ou phrase	Palabra o frase
 Mot-clé	Palabra clave
+Moteur IA absent	Falta el motor de IA
 Motif damier	Patrón de damero
 Motion · nouvel outil · calque ou composition	Motion · nueva herramienta · capa o composición
 Mots-clés	Palabras clave
@@ -3065,6 +3072,8 @@ Remplir selon le contenu	Relleno según el contenido
 Remplir, remplir en couleur principale	Rellenar, rellenar con el color principal
 Remplir…	Rellenar…
 Remplissage	Relleno
+Remplissage génératif	Relleno generativo
+Remplissage génératif (IA)…	Relleno generativo (IA)…
 Remplit la sélection selon le contenu autour	Rellena la selección según el contenido de alrededor
 Rend le tracé irrégulier, façon dessin à la main	Hace el trazado irregular, estilo dibujo a mano
 Rendre le PDF consultable (calque de texte invisible)	Hacer el PDF buscable (capa de texto invisible)
@@ -3870,6 +3879,7 @@ Type d'objet	Tipo de objeto
 Type de fichier	Tipo de archivo
 Type de zones sûres	Tipo de zona segura
 Téléchargement {} %	Descargando {} %
+Télécharger le modèle	Descargar el modelo
 Téléphone	Teléfono
 Télévision	Televisión
 Télévision (EBU R128)	Televisión (EBU R128)
@@ -3883,6 +3893,7 @@ Un clic, appliqué {}	Un clic, aplicado {}
 Un espace vide précède le clip : la transition est ignorée.	Hay un hueco antes del clip: se ignora la transición.
 Un fichier par marqueur	Un archivo por marcador
 Un fichier vectoriel par image	Un archivo vectorial por fotograma
+Un modèle d'IA de retouche tourne sur ce PC : rien n'est envoyé en ligne et aucun filtre ne bloque ta demande. Il faut d'abord le télécharger une fois.	Un modelo de IA de retoque funciona en este PC: no se envía nada a internet y ningún filtro bloquea tu petición. Hay que descargarlo una vez primero.
 Un mot dans tout le document	Una palabra en todo el documento
 Un nul est invisible au rendu : choisis-le comme parent pour piloter plusieurs calques à la fois.	Un nulo es invisible en el render: hazlo padre para mover varias capas a la vez.
 Un par page	Una por página
@@ -4022,6 +4033,8 @@ Yeux rouges	Ojos rojos
 Yeux rouges (E)	Ojos rojos (E)
 Yeux rouges corrigés	Ojos rojos corregidos
 Zigzag	Zigzag
+Zone : la sélection (et un peu autour pour le contexte)	Zona: la selección (y un poco alrededor para el contexto)
+Zone : toute l'image	Zona: toda la imagen
 Zone de texte	Cuadro de texto
 Zone de travail	Área de trabajo
 Zones de sécurité	Márgenes seguros
@@ -4099,6 +4112,7 @@ sur	de
 {} ({} s) au curseur	{} ({} s) en el cursor
 {} - protégé.pdf	{} - protegido.pdf
 {} - étape {}.png	{} - paso {}.png
+{} / {} Go	{} / {} GB
 {} : aucun résultat (les formes se chevauchent-elles ?)	{}: ningún resultado (¿se solapan las formas?)
 {} : document réorganisé	{}: documento reorganizado
 {} : {} bloc(s) corrigé(s)	{}: {} marco(s) corregido(s)
@@ -4189,6 +4203,7 @@ sur	de
 À l'envers	Invertir
 À la une	Destacado
 À propos	Acerca de
+À télécharger : {} Go (déjà là : {} Go). Place libre conseillée : 25 Go.	Por descargar: {} GB (ya aquí: {} GB). Espacio libre recomendado: 25 GB.
 Écart	Desplazamiento
 Écart 	Separación 
 Échanger G/D	Intercambiar I/D

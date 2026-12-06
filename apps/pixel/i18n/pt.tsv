@@ -728,3 +728,18 @@ TIFF CMJN exporté ({})	TIFF CMYK exportado ({})
 {} valeurs pour une taille {}	{} valores para um tamanho {}
 {} états max	{} estados máx.
 Étapes : {}	Passos: {}
+Ce que l'IA doit faire…	O que a IA deve fazer…
+Chaque essai crée un nouveau calque ; relance pour une autre variante.	Cada tentativa cria uma nova camada; volte a lançar para outra variante.
+Décris la retouche, par exemple « ajoute une bouteille de rhum sur la table » ou « mets des billets de dollar dans sa main ». Avec une sélection, seule la zone choisie change.	Descreva o retoque, por exemplo «adiciona uma garrafa de rum em cima da mesa» ou «põe notas de dólar na mão dele». Com uma seleção, só a zona escolhida muda.
+Génération en cours · {} s (environ une minute, la carte graphique tourne à fond)	A gerar · {} s (cerca de um minuto, a placa gráfica trabalha ao máximo)
+IA : {}	IA: {}
+Interrompre (reprend plus tard)	Interromper (retoma mais tarde)
+Moteur IA absent	Motor de IA em falta
+Remplissage génératif	Preenchimento generativo
+Remplissage génératif (IA)…	Preenchimento generativo (IA)…
+Télécharger le modèle	Transferir o modelo
+Un modèle d'IA de retouche tourne sur ce PC : rien n'est envoyé en ligne et aucun filtre ne bloque ta demande. Il faut d'abord le télécharger une fois.	Um modelo de IA de retoque funciona neste PC: nada é enviado para a internet e nenhum filtro bloqueia o seu pedido. É preciso transferi-lo uma vez primeiro.
+Zone : la sélection (et un peu autour pour le contexte)	Zona: a seleção (e um pouco à volta para o contexto)
+Zone : toute l'image	Zona: a imagem inteira
+{} / {} Go	{} / {} GB
+À télécharger : {} Go (déjà là : {} Go). Place libre conseillée : 25 Go.	A transferir: {} GB (já presente: {} GB). Espaço livre recomendado: 25 GB.

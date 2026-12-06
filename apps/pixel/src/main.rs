@@ -10,6 +10,7 @@ use studio_fx::{filters, fx};
 use studio_ui::i18n::tf;
 use studio_ui::i18n::tl;
 mod extras;
+mod genfill;
 mod inpaint;
 mod lookalike;
 mod newtools;
@@ -255,6 +256,7 @@ pub struct Pixel {
     task_bar: bool,
     red_eye_dark: f32,
     pt: phototext::State,
+    genai: genfill::State,
     pt_auto: bool,
     expand_box: Option<(RgbaImage, u32, u32)>,
     wm_job: Option<(u64, std::sync::mpsc::Receiver<Result<(Vec<[f32; 4]>, &'static str), String>>)>,
@@ -436,6 +438,7 @@ impl Pixel {
             task_bar: true,
             red_eye_dark: 0.6,
             pt: phototext::State::default(),
+            genai: genfill::State::default(),
             pt_auto: false,
             expand_box: None,
             wm_job: None,
@@ -1515,6 +1518,7 @@ impl eframe::App for Pixel {
             }
             self.finish_fill();
             self.pt_poll(ctx);
+            self.gen_poll(ctx);
             self.poll_watermark(ctx);
             self.sync_texture(ctx);
             if self.pt_auto && !self.home && self.composite.dimensions() == (self.doc.width(), self.doc.height()) {
@@ -1682,6 +1686,9 @@ impl Pixel {
             ui.separator();
             if self.mi(ui, tl("Remplir…"), "Maj+F5") {
                 self.sheet = Some(Sheet::Fill { content: 0, opacity: 100.0, blend: 0 });
+            }
+            if self.mi(ui, tl("Remplissage génératif (IA)…"), "") {
+                self.gen_open();
             }
             if self.mie(ui, has_sel, tl("Contour…"), "") {
                 self.open_sheet_effect(3);

@@ -904,3 +904,19 @@ Clique pour poser une note · {} note(s)	Click to place a note · {} note(s)
 Clique pour poser des points, double-clic ou clic sur le 1er point pour fermer la courbe en sélection · {} point(s)	Click to place points, double-click or click the 1st point to close the curve as a selection · {} point(s)
 Clique les 4 coins dans l'ordre : haut gauche, haut droit, bas droit, bas gauche · {}/4	Click the 4 corners in order: top left, top right, bottom right, bottom left · {}/4
 Clique pour compter · total : {}	Click to count · total: {}
+IA : {}	AI: {}
+Remplissage génératif	Generative fill
+Un modèle d'IA de retouche tourne sur ce PC : rien n'est envoyé en ligne et aucun filtre ne bloque ta demande. Il faut d'abord le télécharger une fois.	An AI retouching model runs on this PC: nothing is sent online and no filter blocks your request. It has to be downloaded once first.
+À télécharger : {} Go (déjà là : {} Go). Place libre conseillée : 25 Go.	To download: {} GB (already here: {} GB). Recommended free space: 25 GB.
+{} / {} Go	{} / {} GB
+Interrompre (reprend plus tard)	Pause (resumes later)
+Télécharger le modèle	Download the model
+Décris la retouche, par exemple « ajoute une bouteille de rhum sur la table » ou « mets des billets de dollar dans sa main ». Avec une sélection, seule la zone choisie change.	Describe the edit, for example "add a bottle of rum on the table" or "put dollar bills in his hand". With a selection, only the chosen area changes.
+Ce que l'IA doit faire…	What the AI should do…
+Zone : la sélection (et un peu autour pour le contexte)	Area: the selection (plus a little around it for context)
+Zone : toute l'image	Area: the whole image
+Génération en cours · {} s (environ une minute, la carte graphique tourne à fond)	Generating · {} s (about a minute, the graphics card runs flat out)
+Générer	Generate
+Chaque essai crée un nouveau calque ; relance pour une autre variante.	Each try creates a new layer; run it again for another variant.
+Remplissage génératif (IA)…	Generative fill (AI)…
+Moteur IA absent	AI engine missing

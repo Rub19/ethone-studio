@@ -574,6 +574,7 @@ Ce PDF n'a pas de champs : utilise Texte, Date et Signature pour le remplir.	Est
 Ce PDF ne peut pas être affiché	Este PDF não pode ser apresentado
 Ce certificat est décerné à	Este certificado é atribuído a
 Ce que je vais faire	O que vou fazer
+Ce que l'IA doit faire…	O que a IA deve fazer…
 Ce qui est écrit	O que diz
 Centièmes	Centésimos
 Centre	Centro
@@ -615,6 +616,7 @@ Chapeau	Chapéu
 Chapitre	Capítulo
 Chaque canal atteint la même crête, utile si un côté est plus faible.	Cada canal atinge o mesmo pico, útil se um lado for mais fraco.
 Chaque clic ajoute un point, la courbe se lisse toute seule · clic sur le premier point : fermer	Cada clique adiciona um ponto e a curva suaviza-se sozinha · clique no primeiro ponto: fechar
+Chaque essai crée un nouveau calque ; relance pour une autre variante.	Cada tentativa cria uma nova camada; volte a lançar para outra variante.
 Chaque image devient une page. Lance ensuite l'OCR pour rendre le texte des scans consultable.	Cada imagem torna-se uma página. Depois execute o OCR para tornar pesquisável o texto digitalizado.
 Chaque objet autour de son propre centre	Cada objeto em torno do seu próprio centro
 Chaque réglage	Cada definição
@@ -1191,6 +1193,7 @@ Décoder le M/S	Descodificar M/S
 Décomposer	Expandir
 Découpe	Recorte
 Découper aux silences en fichiers WAV…	Dividir nos silêncios em ficheiros WAV…
+Décris la retouche, par exemple « ajoute une bouteille de rhum sur la table » ou « mets des billets de dollar dans sa main ». Avec une sélection, seule la zone choisie change.	Descreva o retoque, por exemplo «adiciona uma garrafa de rum em cima da mesa» ou «põe notas de dólar na mão dele». Com uma seleção, só a zona escolhida muda.
 Décroissance	Decaimento
 Décélération	Saída suave
 Défilement	Rolar
@@ -1759,6 +1762,7 @@ Guillemets français autour	Aspas angulares à volta
 Guitare	Guitarra
 Général	Geral
 Généraliser	Crescer
+Génération en cours · {} s (environ une minute, la carte graphique tourne à fond)	A gerar · {} s (cerca de um minuto, a placa gráfica trabalha ao máximo)
 Générer	Gerar
 Générique défilant	Créditos finais
 Habillage	Moldagem do texto
@@ -1801,6 +1805,7 @@ Horizontale	Horizontal
 Hors de la page : {}	Fora da página: {}
 Hue	Matiz
 Humidité	Humidade
+IA : {}	IA: {}
 Icône	Ícone
 Idéal pour les scans lourds. Le texte n'est plus sélectionnable : relance l'OCR ensuite.	Ideal para digitalizações pesadas. O texto deixa de ser selecionável: volte a executar o OCR depois.
 Idéal sur la piste V2, au-dessus de la vidéo principale.	Melhor na faixa V2, por cima do vídeo principal.
@@ -1918,6 +1923,7 @@ Interface, outils, performances · Ctrl+,	Interface, ferramentas, desempenho · 
 Interlignage	Entrelinha
 Interligne	Espaçamento entre linhas
 Interligne · Alt+↑ / ↓	Entrelinha · Alt+↑ / ↓
+Interrompre (reprend plus tard)	Interromper (retoma mais tarde)
 Intersecter	Intersetar
 Intersection	Intersetar
 Intervertir	Inverter
@@ -2311,6 +2317,7 @@ Mot de passe incorrect	Palavra-passe incorreta
 Mot entier	Palavra inteira
 Mot ou phrase	Palavra ou frase
 Mot-clé	Palavra-chave
+Moteur IA absent	Motor de IA em falta
 Motif damier	Padrão de xadrez
 Motion · nouvel outil · calque ou composition	Motion · nova ferramenta · camada ou composição
 Mots-clés	Palavras-chave
@@ -3065,6 +3072,8 @@ Remplir selon le contenu	Preenchimento sensível ao conteúdo
 Remplir, remplir en couleur principale	Preencher, preencher com a cor principal
 Remplir…	Preencher…
 Remplissage	Preenchimento
+Remplissage génératif	Preenchimento generativo
+Remplissage génératif (IA)…	Preenchimento generativo (IA)…
 Remplit la sélection selon le contenu autour	Preenche a seleção com base no conteúdo à volta
 Rend le tracé irrégulier, façon dessin à la main	Torna o traçado irregular, estilo desenho à mão
 Rendre le PDF consultable (calque de texte invisible)	Tornar o PDF pesquisável (camada de texto invisível)
@@ -3870,6 +3879,7 @@ Type d'objet	Tipo de objeto
 Type de fichier	Tipo de ficheiro
 Type de zones sûres	Tipo de zona segura
 Téléchargement {} %	A transferir {} %
+Télécharger le modèle	Transferir o modelo
 Téléphone	Telefone
 Télévision	Televisão
 Télévision (EBU R128)	Televisão (EBU R128)
@@ -3883,6 +3893,7 @@ Un clic, appliqué {}	Um clique, aplicado {}
 Un espace vide précède le clip : la transition est ignorée.	Há um intervalo antes do clipe: a transição é ignorada.
 Un fichier par marqueur	Um ficheiro por marcador
 Un fichier vectoriel par image	Um ficheiro vetorial por fotograma
+Un modèle d'IA de retouche tourne sur ce PC : rien n'est envoyé en ligne et aucun filtre ne bloque ta demande. Il faut d'abord le télécharger une fois.	Um modelo de IA de retoque funciona neste PC: nada é enviado para a internet e nenhum filtro bloqueia o seu pedido. É preciso transferi-lo uma vez primeiro.
 Un mot dans tout le document	Uma palavra em todo o documento
 Un nul est invisible au rendu : choisis-le comme parent pour piloter plusieurs calques à la fois.	Um nulo é invisível no render: torne-o pai para controlar várias camadas de uma vez.
 Un par page	Uma por página
@@ -4022,6 +4033,8 @@ Yeux rouges	Olhos vermelhos
 Yeux rouges (E)	Olhos vermelhos (E)
 Yeux rouges corrigés	Olhos vermelhos corrigidos
 Zigzag	Ziguezague
+Zone : la sélection (et un peu autour pour le contexte)	Zona: a seleção (e um pouco à volta para o contexto)
+Zone : toute l'image	Zona: a imagem inteira
 Zone de texte	Caixa de texto
 Zone de travail	Área de trabalho
 Zones de sécurité	Margens de segurança
@@ -4099,6 +4112,7 @@ sur	de
 {} ({} s) au curseur	{} ({} s) no cursor
 {} - protégé.pdf	{} - protegido.pdf
 {} - étape {}.png	{} - passo {}.png
+{} / {} Go	{} / {} GB
 {} : aucun résultat (les formes se chevauchent-elles ?)	{}: nenhum resultado (as formas sobrepõem-se?)
 {} : document réorganisé	{}: documento reorganizado
 {} : {} bloc(s) corrigé(s)	{}: {} moldura(s) corrigida(s)
@@ -4189,6 +4203,7 @@ sur	de
 À l'envers	Inverter
 À la une	Em destaque
 À propos	Acerca de
+À télécharger : {} Go (déjà là : {} Go). Place libre conseillée : 25 Go.	A transferir: {} GB (já presente: {} GB). Espaço livre recomendado: 25 GB.
 Écart	Deslocamento
 Écart 	Intervalo
 Échanger G/D	Trocar E/D

@@ -72,6 +72,7 @@ fn buttons(ui: &mut Ui, ok: &str, apply: &mut bool, cancel: &mut bool) {
 impl Pixel {
     pub fn sheets(&mut self, ctx: &egui::Context) {
         self.extra_sheet(ctx);
+        self.gen_window(ctx);
         self.new_doc_sheet_ui(ctx);
         self.adjust_sheet(ctx);
         self.text_sheet(ctx);
