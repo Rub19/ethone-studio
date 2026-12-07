@@ -1,4 +1,4 @@
-//! Generative fill: a local image-editing model (Qwen Image Edit 2511, run by stable-diffusion.cpp)
+//! Generative fill: a local image-editing model (FLUX.2 klein 4B, Apache 2.0, run by stable-diffusion.cpp, MIT)
 //! repaints the picture from a written instruction ("add a bottle of rum on the table").
 //! Everything runs on this PC: nothing is sent online and there is no content filter.
 
@@ -22,7 +22,7 @@ pub struct Part {
     pub size: u64,
 }
 
-pub const PARTS: [Part; 5] = [
+pub const PARTS: [Part; 4] = [
     Part {
         file: "engine.zip",
         url: "https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1203-da1c031/sd-master-da1c031-bin-win-vulkan-x64.zip",
@@ -30,28 +30,22 @@ pub const PARTS: [Part; 5] = [
         size: 32_527_297,
     },
     Part {
-        file: "qwen-image-edit-2511-Q4_K_M.gguf",
-        url: "https://huggingface.co/unsloth/Qwen-Image-Edit-2511-GGUF/resolve/main/qwen-image-edit-2511-Q4_K_M.gguf",
-        sha256: "07951f61941a81e236cbd4a9b6f250d49626b3ba518f260135bf2e01a87cf1c8",
-        size: 12_842_830_432,
+        file: "flux-2-klein-4b-Q8_0.gguf",
+        url: "https://huggingface.co/leejet/FLUX.2-klein-4B-GGUF/resolve/main/flux-2-klein-4b-Q8_0.gguf",
+        sha256: "0bba6951258ec8f92d51114a8fa13e66828297bfff58a738f52729b3ef66fa28",
+        size: 4_300_629_440,
     },
     Part {
-        file: "qwen_image_vae.safetensors",
-        url: "https://huggingface.co/Comfy-Org/Qwen-Image_ComfyUI/resolve/main/split_files/vae/qwen_image_vae.safetensors",
-        sha256: "a70580f0213e67967ee9c95f05bb400e8fb08307e017a924bf3441223e023d1f",
-        size: 253_806_246,
+        file: "flux2-vae.safetensors",
+        url: "https://huggingface.co/Comfy-Org/flux2-klein-4B/resolve/main/split_files/vae/flux2-vae.safetensors",
+        sha256: "868fe7b343cc8f3a19dbcfcafbc3d5f888802be3f89bd81b65b3621a066ce8f3",
+        size: 336_211_292,
     },
     Part {
-        file: "Qwen2.5-VL-7B-Instruct.Q8_0.gguf",
-        url: "https://huggingface.co/mradermacher/Qwen2.5-VL-7B-Instruct-GGUF/resolve/main/Qwen2.5-VL-7B-Instruct.Q8_0.gguf",
-        sha256: "577bfb3e41f93f00414e594c56a38bbe91207b3b636ab7faf343e34a20aa73ca",
-        size: 8_098_524_160,
-    },
-    Part {
-        file: "Qwen2.5-VL-7B-Instruct.mmproj-Q8_0.gguf",
-        url: "https://huggingface.co/mradermacher/Qwen2.5-VL-7B-Instruct-GGUF/resolve/main/Qwen2.5-VL-7B-Instruct.mmproj-Q8_0.gguf",
-        sha256: "2185ca0adf339f96845318c7b666f5d242f86bbace5657a89cb834785d0cea57",
-        size: 853_119_712,
+        file: "Qwen3-4B-Q4_K_M.gguf",
+        url: "https://huggingface.co/unsloth/Qwen3-4B-GGUF/resolve/main/Qwen3-4B-Q4_K_M.gguf",
+        sha256: "f6f851777709861056efcdad3af01da38b31223a3ba26e61a4f8bf3a2195813a",
+        size: 2_497_281_312,
     },
 ];
 
@@ -184,9 +178,9 @@ pub struct Plan {
 pub fn plan(vram: u64) -> Plan {
     const GB: u64 = 1 << 30;
     match vram {
-        v if v >= 22 * GB => Plan { side: 1024, offload: false, slow: false },
-        v if v >= 11 * GB => Plan { side: 1024, offload: true, slow: false },
-        v if v >= 7 * GB => Plan { side: 768, offload: true, slow: false },
+        v if v >= 10 * GB => Plan { side: 1024, offload: false, slow: false },
+        v if v >= 6 * GB => Plan { side: 1024, offload: true, slow: false },
+        v if v >= 4 * GB => Plan { side: 768, offload: true, slow: false },
         _ => Plan { side: 512, offload: true, slow: true },
     }
 }
@@ -208,7 +202,8 @@ pub fn model_size(w: u32, h: u32, max: u32) -> (u32, u32) {
 }
 
 /// Runs the model on `src` with the instruction `prompt` and returns an image of the same size.
-fn generate(src: &RgbaImage, prompt: &str, seed: u64) -> Result<RgbaImage, String> {
+/// With a `mask` (white = may change), everything else keeps its framing.
+fn generate(src: &RgbaImage, mask: Option<&GrayImage>, prompt: &str, seed: u64) -> Result<RgbaImage, String> {
     let exe = engine().ok_or("Moteur IA absent")?;
     let tmp = dir().join("tmp");
     std::fs::create_dir_all(&tmp).map_err(|e| e.to_string())?;
@@ -223,16 +218,19 @@ fn generate(src: &RgbaImage, prompt: &str, seed: u64) -> Result<RgbaImage, Strin
     if plan.offload {
         cmd.arg("--offload-to-cpu");
     }
+    if let Some(m) = mask {
+        let mp = tmp.join("mask.png");
+        imageops::resize(m, sw, sh, imageops::FilterType::Triangle).save(&mp).map_err(|e| e.to_string())?;
+        cmd.arg("-i").arg(&input).arg("--mask").arg(&mp).args(["--strength", "1.0"]);
+    }
     let out = cmd
         .current_dir(exe.parent().unwrap_or(&tmp))
         .arg("--diffusion-model").arg(file(&PARTS[1]))
         .arg("--vae").arg(file(&PARTS[2]))
         .arg("--llm").arg(file(&PARTS[3]))
-        .arg("--llm_vision").arg(file(&PARTS[4]))
-        .args(["--model-args", "qwen_image_zero_cond_t=true"])
         .arg("-r").arg(&input)
         .arg("-p").arg(prompt)
-        .args(["--cfg-scale", "2.5", "--sampling-method", "euler", "--flow-shift", "3"])
+        .args(["--cfg-scale", "1.0", "--steps", "4", "--sampling-method", "euler", "--scheduler", "flux2"])
         .args(["-W", &sw.to_string(), "-H", &sh.to_string(), "--seed", &seed.to_string()])
         .arg("-o").arg(&output)
         .creation_flags_no_window()
@@ -315,6 +313,7 @@ impl Pixel {
         let (w, h) = (self.doc.width(), self.doc.height());
         let (x, y, rw, rh) = region(self.doc.selection, w, h);
         let src = imageops::crop_imm(&self.composite, x, y, rw, rh).to_image();
+        let mask = self.sel_mask().map(|m| imageops::crop_imm(&m, x, y, rw, rh).to_image());
         let prompt = self.genai.prompt.trim().to_string();
         let seed = self.genai.seed;
         let (tx, rx) = channel();
@@ -323,28 +322,31 @@ impl Pixel {
         self.genai.job = Some(rx);
         let ctx = ctx.clone();
         std::thread::spawn(move || {
-            let r = generate(&src, &prompt, seed).map(|img| Some(Out { img, x, y, prompt }));
+            let r = generate(&src, mask.as_ref(), &prompt, seed).map(|img| Some(Out { img, x, y, prompt }));
             let _ = tx.send(r);
             ctx.request_repaint();
         });
+    }
+
+    /// The selection as a soft-edged grey mask over the whole picture (white = selected).
+    fn sel_mask(&self) -> Option<GrayImage> {
+        let a = self.doc.selection?;
+        let (w, h) = (self.doc.width(), self.doc.height());
+        let m = GrayImage::from_fn(w, h, |px, py| {
+            let inside = px >= a.x0 && px < a.x1 && py >= a.y0 && py < a.y1;
+            Luma([match &self.doc.mask {
+                Some(m) => m.get((py * w + px) as usize).copied().unwrap_or(0),
+                None => if inside { 255 } else { 0 },
+            }])
+        });
+        Some(imageops::blur(&m, 3.0))
     }
 
     /// Puts the generated picture on a new layer, limited to the selection when there is one.
     fn gen_place(&mut self, out: Out) {
         let (w, h) = (self.doc.width(), self.doc.height());
         let mut layer = RgbaImage::new(w, h);
-        let sel = self.doc.selection;
-        let mask = sel.map(|a| {
-            let m = GrayImage::from_fn(w, h, |px, py| {
-                let inside = px >= a.x0 && px < a.x1 && py >= a.y0 && py < a.y1;
-                let v = match &self.doc.mask {
-                    Some(m) => m.get((py * w + px) as usize).copied().unwrap_or(0),
-                    None => if inside { 255 } else { 0 },
-                };
-                Luma([v])
-            });
-            imageops::blur(&m, 3.0)
-        });
+        let mask = self.sel_mask();
         for (dx, dy, p) in out.img.enumerate_pixels() {
             let (px, py) = (out.x + dx, out.y + dy);
             if px >= w || py >= h {
@@ -399,7 +401,7 @@ impl Pixel {
                 ui.label(RichText::new(tl("Un modèle d'IA de retouche tourne sur ce PC : rien n'est envoyé en ligne et aucun filtre ne bloque ta demande. Il faut d'abord le télécharger une fois.")).size(12.0).color(MUTED));
                 ui.add_space(6.0);
                 let left = missing();
-                ui.label(RichText::new(tf("À télécharger : {} Go (déjà là : {} Go). Place libre conseillée : 25 Go.", &[&gb(left), &gb(total() - left)])).size(12.0));
+                ui.label(RichText::new(tf("À télécharger : {} Go (déjà là : {} Go). Place libre conseillée : 10 Go.", &[&gb(left), &gb(total() - left)])).size(12.0));
                 if self.genai.installing {
                     let d = self.genai.done.load(Ordering::Relaxed);
                     ui.add(egui::ProgressBar::new(d as f32 / total() as f32).text(tf("{} / {} Go", &[&gb(d), &gb(total())])));
@@ -421,7 +423,7 @@ impl Pixel {
                 if let Some(t) = self.genai.started {
                     ui.horizontal(|ui| {
                         ui.add(egui::Spinner::new());
-                        ui.label(RichText::new(tf("Génération en cours · {} s (environ une minute, la carte graphique tourne à fond)", &[&t.elapsed().as_secs()])).size(12.0).color(MUTED));
+                        ui.label(RichText::new(tf("Génération en cours · {} s (10 à 30 s en général, la carte graphique tourne à fond)", &[&t.elapsed().as_secs()])).size(12.0).color(MUTED));
                     });
                 } else {
                     ui.horizontal(|ui| {
@@ -488,7 +490,8 @@ mod tests {
         if let (Ok(photo), Ok(prompt), Ok(out)) = (std::env::var("GEN_PHOTO"), std::env::var("GEN_PROMPT"), std::env::var("GEN_OUT")) {
             let img = image::open(photo).unwrap().to_rgba8();
             let t = Instant::now();
-            let res = generate(&img, &prompt, 7).unwrap();
+            let mask = std::env::var("GEN_MASK").ok().map(|m| image::open(m).unwrap().to_luma8());
+            let res = generate(&img, mask.as_ref(), &prompt, 7).unwrap();
             eprintln!("GENERATED in {:.0} s", t.elapsed().as_secs_f32());
             assert_eq!(res.dimensions(), img.dimensions());
             res.save(out).unwrap();
@@ -497,9 +500,9 @@ mod tests {
 
     #[test]
     fn the_download_list_is_complete() {
-        assert_eq!(PARTS.len(), 5);
+        assert_eq!(PARTS.len(), 4);
         assert!(PARTS.iter().all(|p| p.sha256.len() == 64 && p.url.starts_with("https://")));
-        assert!(total() > 20_000_000_000);
+        assert!(total() > 7_000_000_000 && total() < 8_000_000_000);
     }
 }
 
@@ -510,10 +513,10 @@ mod hw_tests {
     #[test]
     fn plans_follow_video_memory() {
         const GB: u64 = 1 << 30;
-        assert_eq!(plan(24 * GB), Plan { side: 1024, offload: false, slow: false });
-        assert_eq!(plan(16 * GB), Plan { side: 1024, offload: true, slow: false });
-        assert_eq!(plan(8 * GB), Plan { side: 768, offload: true, slow: false });
-        assert!(plan(4 * GB).slow && plan(0).slow);
+        assert_eq!(plan(16 * GB), Plan { side: 1024, offload: false, slow: false });
+        assert_eq!(plan(8 * GB), Plan { side: 1024, offload: true, slow: false });
+        assert_eq!(plan(4 * GB), Plan { side: 768, offload: true, slow: false });
+        assert!(plan(2 * GB).slow && plan(0).slow);
     }
 
     #[test]

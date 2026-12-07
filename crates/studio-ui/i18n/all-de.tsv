@@ -1762,7 +1762,7 @@ Guillemets français autour	Französische Anführungszeichen drumherum
 Guitare	Gitarre
 Général	Allgemein
 Généraliser	Wachsen
-Génération en cours · {} s (environ une minute, la carte graphique tourne à fond)	Wird erzeugt · {} s (etwa eine Minute, die Grafikkarte läuft auf Hochtouren)
+Génération en cours · {} s (10 à 30 s en général, la carte graphique tourne à fond)	Wird erzeugt · {} s (meist 10 bis 30 s, die Grafikkarte läuft auf Hochtouren)
 Générer	Erzeugen
 Générique défilant	Abspann
 Habillage	Textumfluss
@@ -4203,7 +4203,7 @@ sur	von
 À l'envers	Umkehren
 À la une	Im Fokus
 À propos	Über
-À télécharger : {} Go (déjà là : {} Go). Place libre conseillée : 25 Go.	Herunterzuladen: {} GB (bereits vorhanden: {} GB). Empfohlener freier Speicher: 25 GB.
+À télécharger : {} Go (déjà là : {} Go). Place libre conseillée : 10 Go.	Herunterzuladen: {} GB (bereits vorhanden: {} GB). Empfohlener freier Speicher: 10 GB.
 Écart	Versatz
 Écart 	Abstand 
 Échanger G/D	L/R tauschen

@@ -1762,7 +1762,7 @@ Guillemets français autour	Virgolette caporali attorno
 Guitare	Chitarra
 Général	Generale
 Généraliser	Crescita
-Génération en cours · {} s (environ une minute, la carte graphique tourne à fond)	Generazione in corso · {} s (circa un minuto, la scheda grafica lavora al massimo)
+Génération en cours · {} s (10 à 30 s en général, la carte graphique tourne à fond)	Generazione in corso · {} s (di solito da 10 a 30 s, la scheda grafica lavora al massimo)
 Générer	Genera
 Générique défilant	Titoli di coda
 Habillage	Contorna con testo
@@ -4203,7 +4203,7 @@ sur	di
 À l'envers	Inverti
 À la une	In evidenza
 À propos	Informazioni
-À télécharger : {} Go (déjà là : {} Go). Place libre conseillée : 25 Go.	Da scaricare: {} GB (già presenti: {} GB). Spazio libero consigliato: 25 GB.
+À télécharger : {} Go (déjà là : {} Go). Place libre conseillée : 10 Go.	Da scaricare: {} GB (già presenti: {} GB). Spazio libero consigliato: 10 GB.
 Écart	Sfalsamento
 Écart 	Distanza 
 Échanger G/D	Scambia S/D

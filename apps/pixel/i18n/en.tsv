@@ -907,7 +907,7 @@ Clique pour compter · total : {}	Click to count · total: {}
 IA : {}	AI: {}
 Remplissage génératif	Generative fill
 Un modèle d'IA de retouche tourne sur ce PC : rien n'est envoyé en ligne et aucun filtre ne bloque ta demande. Il faut d'abord le télécharger une fois.	An AI retouching model runs on this PC: nothing is sent online and no filter blocks your request. It has to be downloaded once first.
-À télécharger : {} Go (déjà là : {} Go). Place libre conseillée : 25 Go.	To download: {} GB (already here: {} GB). Recommended free space: 25 GB.
+À télécharger : {} Go (déjà là : {} Go). Place libre conseillée : 10 Go.	To download: {} GB (already here: {} GB). Recommended free space: 10 GB.
 {} / {} Go	{} / {} GB
 Interrompre (reprend plus tard)	Pause (resumes later)
 Télécharger le modèle	Download the model
@@ -915,7 +915,7 @@ Décris la retouche, par exemple « ajoute une bouteille de rhum sur la table »
 Ce que l'IA doit faire…	What the AI should do…
 Zone : la sélection (et un peu autour pour le contexte)	Area: the selection (plus a little around it for context)
 Zone : toute l'image	Area: the whole image
-Génération en cours · {} s (environ une minute, la carte graphique tourne à fond)	Generating · {} s (about a minute, the graphics card runs flat out)
+Génération en cours · {} s (10 à 30 s en général, la carte graphique tourne à fond)	Generating · {} s (usually 10 to 30 s, the graphics card runs flat out)
 Générer	Generate
 Chaque essai crée un nouveau calque ; relance pour une autre variante.	Each try creates a new layer; run it again for another variant.
 Remplissage génératif (IA)…	Generative fill (AI)…

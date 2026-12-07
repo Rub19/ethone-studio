@@ -731,7 +731,7 @@ TIFF CMJN exporté ({})	TIFF CMYK exportado ({})
 Ce que l'IA doit faire…	Lo que debe hacer la IA…
 Chaque essai crée un nouveau calque ; relance pour une autre variante.	Cada intento crea una capa nueva; vuelve a lanzarlo para otra variante.
 Décris la retouche, par exemple « ajoute une bouteille de rhum sur la table » ou « mets des billets de dollar dans sa main ». Avec une sélection, seule la zone choisie change.	Describe el retoque, por ejemplo «añade una botella de ron sobre la mesa» o «pon billetes de dólar en su mano». Con una selección, solo cambia la zona elegida.
-Génération en cours · {} s (environ une minute, la carte graphique tourne à fond)	Generando · {} s (alrededor de un minuto, la tarjeta gráfica va a tope)
+Génération en cours · {} s (10 à 30 s en général, la carte graphique tourne à fond)	Generando · {} s (normalmente de 10 a 30 s, la tarjeta gráfica va a tope)
 IA : {}	IA: {}
 Interrompre (reprend plus tard)	Interrumpir (se reanuda después)
 Moteur IA absent	Falta el motor de IA
@@ -742,7 +742,7 @@ Un modèle d'IA de retouche tourne sur ce PC : rien n'est envoyé en ligne et au
 Zone : la sélection (et un peu autour pour le contexte)	Zona: la selección (y un poco alrededor para el contexto)
 Zone : toute l'image	Zona: toda la imagen
 {} / {} Go	{} / {} GB
-À télécharger : {} Go (déjà là : {} Go). Place libre conseillée : 25 Go.	Por descargar: {} GB (ya aquí: {} GB). Espacio libre recomendado: 25 GB.
+À télécharger : {} Go (déjà là : {} Go). Place libre conseillée : 10 Go.	Por descargar: {} GB (ya aquí: {} GB). Espacio libre recomendado: 10 GB.
 Carte graphique : {} · {} Go de mémoire vidéo · images traitées jusqu'à {} px	Tarjeta gráfica: {} · {} GB de memoria de vídeo · imágenes procesadas hasta {} px
 Aucune carte graphique détectée : le modèle tournera sur le processeur.	No se detectó ninguna tarjeta gráfica: el modelo se ejecutará en el procesador.
 Carte un peu juste : la génération sera lente (plusieurs minutes) et en plus petite taille.	Tarjeta algo justa: la generación será lenta (varios minutos) y a menor tamaño.

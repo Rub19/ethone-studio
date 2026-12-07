@@ -1833,7 +1833,7 @@ Guillemets français autour	French quotes around
 Guitare	Guitar
 Général	General
 Généraliser	Grow
-Génération en cours · {} s (environ une minute, la carte graphique tourne à fond)	Generating · {} s (about a minute, the graphics card runs flat out)
+Génération en cours · {} s (10 à 30 s en général, la carte graphique tourne à fond)	Generating · {} s (usually 10 to 30 s, the graphics card runs flat out)
 Générer	Generate
 Générique défilant	Rolling credits
 HISTORIQUE	HISTORY
@@ -4373,7 +4373,7 @@ tfont	tfont
 À l'envers	Reverse
 À la une	Featured
 À propos	About
-À télécharger : {} Go (déjà là : {} Go). Place libre conseillée : 25 Go.	To download: {} GB (already here: {} GB). Recommended free space: 25 GB.
+À télécharger : {} Go (déjà là : {} Go). Place libre conseillée : 10 Go.	To download: {} GB (already here: {} GB). Recommended free space: 10 GB.
 ÉTIQUETTES	LABELS
 Écart	Offset
 Écart 	Gap 
