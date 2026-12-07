@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Confidentialité · Ethone Clip</title>
+  <meta name="description" content="Ce que le site et les apps Ethone Clip enregistrent et partagent : pas de cookie, pas de mesure d'audience, pas de compte.">
+  <meta name="theme-color" content="#0e0e0e">
+  <link rel="canonical" href="https://clip.ethone.dev/confidentialite">
+  <link rel="icon" href="/icons/clip.svg" type="image/svg+xml">
+  <script>try { const t = localStorage.getItem("ethone-theme"); if (t === "dark" || t === "light") document.documentElement.dataset.theme = t; } catch {}</script>
+  <link rel="preload" href="/fonts/bricolage-grotesque-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/fonts/fonts.css">
+  <link rel="stylesheet" href="/base.css">
+  <style>
+    .legal { max-width: 760px; margin: 0 auto; padding: 140px var(--gutter) 100px; }
+    .legal h1 { font-size: clamp(2.6rem, 6vw, 4.4rem); }
+    .legal h1 i { color: var(--signal); }
+    .legal .updated { margin: 16px 0 48px; color: var(--muted); }
+    .legal h2 { font-size: 1.6rem; margin: 44px 0 12px; }
+    .legal p, .legal li { color: var(--muted); line-height: 1.65; }
+    .legal strong { color: var(--fg); font-weight: 650; }
+    .legal ul { padding-left: 1.2em; }
+    .legal a { color: var(--fg); }
+    .summary { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 0 0 8px; padding: 0; list-style: none; }
+    .summary li { padding: 18px; border-radius: 14px; border: 1px solid var(--line); }
+    .summary b { display: block; font-family: var(--display); font-size: 1.6rem; color: var(--signal); letter-spacing: -0.03em; }
+    @media (max-width: 720px) { .summary { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header class="nav scrolled">
+    <a class="brand" href="/" aria-label="Ethone Clip, accueil">
+      <img src="/icons/clip.svg" alt="" width="30" height="30">
+      <span>Ethone <i>Clip</i></span>
+    </a>
+    <a class="pill" href="/#telecharger" style="margin-left: auto">Télécharger</a>
+  </header>
+  <main class="legal">
+    <h1>Confidentialité, <i>simplement.</i></h1>
+    <p class="updated">Mise à jour le 7 décembre 2026</p>
+    <ul class="summary">
+      <li><b>0</b>cookie déposé par le site</li>
+      <li><b>0</b>outil de statistiques ou de publicité</li>
+      <li><b>0</b>compte obligatoire pour clipper</li>
+    </ul>
+    <h2>L'app Clip</h2>
+    <ul>
+      <li><strong>Sans compte, tout reste sur ton PC</strong> : la capture, le tampon de replay et tes clips. Pas de télémétrie.</li>
+      <li>Clip ne lit pas la mémoire des jeux et ne s'y injecte pas. Les événements viennent des API officielles des éditeurs, servies sur ton PC (127.0.0.1), ou d'une analyse de l'image faite localement.</li>
+      <li>Les vérifications de mise à jour lisent un fichier public sur GitHub, sans information personnelle.</li>
+    </ul>
+    <h2>Le cloud, si tu l'actives</h2>
+    <ul>
+      <li><strong>Compte</strong> : ton adresse e-mail ou ton identifiant Discord, gérés par <strong>Supabase</strong>.</li>
+      <li><strong>Clips envoyés</strong> : la vidéo, sa miniature et ses informations (titre, jeu, événement, durée, date, nombre de vues), stockées chez <strong>Cloudflare R2</strong> et Supabase.</li>
+      <li>Un clip est <strong>privé par défaut</strong>. Un clip public est visible par toute personne qui a son lien.</li>
+      <li>Supprimer un clip efface la vidéo et ses informations. Supprimer ton compte efface tous tes clips.</li>
+    </ul>
+    <h2>Le site</h2>
+    <p>clip.ethone.dev ne dépose <strong>aucun cookie</strong> et n'utilise aucun outil de mesure d'audience ni de publicité. Le stockage local de ton navigateur garde ton choix de thème, le fait que tu as lu le message sur les cookies et, si tu te connectes, ta session. Le site est hébergé par <strong>Cloudflare</strong> (<a href="https://www.cloudflare.com/fr-fr/privacypolicy/">politique de confidentialité</a>). Les installateurs sont hébergés sur <strong>GitHub</strong>.</p>
+    <h2>Tes droits</h2>
+    <p>Tu peux consulter, télécharger et supprimer tes clips depuis <a href="/app">Mes clips</a>. Pour toute autre demande, ouvre une demande sur <a href="https://github.com/Rub19/ethone-studio/issues">la page du projet sur GitHub</a>.</p>
+  </main>
+  <footer class="footer">
+    <div>
+      <img src="/icons/clip.svg" alt="" width="22" height="22">
+      <span>Ethone Clip · une création Ethone</span>
+    </div>
+    <nav aria-label="Liens">
+      <a href="/">Accueil</a>
+      <a href="https://github.com/Rub19/ethone-studio">Code source</a>
+      <a href="/fonts/LICENSE.txt">Licence des polices</a>
+    </nav>
+  </footer>
+</body>
+</html>

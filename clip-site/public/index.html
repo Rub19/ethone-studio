@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Ethone Clip · Tes meilleures actions, déjà clippées</title>
+  <meta name="description" content="Ethone Clip enregistre tes meilleures actions sur Valorant, League of Legends, Fortnite, CS2 et plus, automatiquement ou d'un raccourci. Encodage par le GPU, rien sur le disque avant le clip. Gratuit, pour Windows.">
+  <meta name="theme-color" content="#0e0e0e">
+  <meta property="og:title" content="Ethone Clip">
+  <meta property="og:description" content="Tes meilleures actions, déjà clippées. Auto-clip et raccourci, sans perte de FPS.">
+  <meta property="og:url" content="https://clip.ethone.dev/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <link rel="canonical" href="https://clip.ethone.dev/">
+  <link rel="icon" href="/icons/clip.svg" type="image/svg+xml">
+  <script>try { const t = localStorage.getItem("ethone-theme"); if (t === "dark" || t === "light") document.documentElement.dataset.theme = t; } catch {}</script>
+  <link rel="preload" href="/fonts/bricolage-grotesque-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/fonts/fonts.css">
+  <link rel="stylesheet" href="/base.css">
+  <link rel="stylesheet" href="/clip.css">
+  <script type="module" src="/main.js"></script>
+</head>
+<body>
+  <header class="nav" id="nav">
+    <a class="brand" href="#top" aria-label="Ethone Clip, haut de page">
+      <img src="/icons/clip.svg" alt="" width="30" height="30">
+      <span>Ethone <i>Clip</i></span>
+    </a>
+    <nav aria-label="Sections">
+      <a href="#jeux">Jeux</a>
+      <a href="#declencheurs">Auto-clip</a>
+      <a href="#perf">Performances</a>
+      <a href="#cloud">Cloud</a>
+      <a href="/app">Mes clips</a>
+    </nav>
+    <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Thème : automatique" title="Thème : automatique"></button>
+    <a class="pill" href="#telecharger">Télécharger</a>
+  </header>
+
+  <main id="top">
+    <section class="hero clip-hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="chip"><img src="/icons/clip.svg" alt="" width="24" height="24"><span>Ethone Clip</span><em>Bêta · Windows 10 et 11</em></p>
+        <h1 id="hero-title">Ton action, <i>déjà clippée.</i></h1>
+        <p class="lede">Clip garde les dernières minutes de ta partie en mémoire. Un kill, un ace, un top 1 : le clip est enregistré tout seul, ou d'un raccourci. Tes FPS ne bougent pas.</p>
+        <div class="cta">
+          <a class="button primary" href="https://github.com/Rub19/ethone-studio/releases/latest/download/Clip-Setup.exe">Télécharger Clip</a>
+          <a class="button ghost" href="#jeux">Voir les jeux</a>
+        </div>
+      </div>
+
+      <div class="replay reveal" aria-hidden="true">
+        <div class="replay-top">
+          <span class="rec"><b></b>REC</span>
+          <span class="replay-game" id="rp-game">Valorant</span>
+          <span class="replay-meta">120 s en mémoire · NVENC HEVC · 1440p 144</span>
+        </div>
+        <div class="replay-screen" id="rp-screen">
+          <div class="feed" id="rp-feed"></div>
+          <div class="crosshair"></div>
+        </div>
+        <div class="timeline" id="rp-timeline">
+          <div class="tl-buffer"></div>
+          <div class="tl-head" id="rp-head"></div>
+        </div>
+        <div class="toast" id="rp-toast"><img src="/icons/clip.svg" alt="" width="28" height="28"><div><strong id="rp-toast-title">Clip enregistré</strong><span id="rp-toast-sub">Ace · 30 s</span></div></div>
+      </div>
+    </section>
+
+    <section class="stats" aria-label="En chiffres">
+      <div><strong data-count="0" data-suffix=" octet">0</strong><span>écrit sur ton disque avant un clip</span></div>
+      <div><strong>≈ 1 %</strong><span>de GPU, encodage matériel</span></div>
+      <div><strong data-count="15" data-suffix=" Mo">0</strong><span>de RAM pour l'agent en jeu</span></div>
+      <div><strong data-count="300" data-suffix=" s">0</strong><span>rembobinables, au maximum</span></div>
+    </section>
+
+    <section id="jeux" aria-labelledby="games-title">
+      <div class="section-head reveal">
+        <p class="eyebrow">Les jeux</p>
+        <h2 id="games-title">Il sait ce qui se passe <i>dans ta partie.</i></h2>
+        <p class="sub">Clip lit les événements officiels quand le jeu en fournit et regarde l'écran sinon. Il ne touche jamais à la mémoire du jeu : compatible Vanguard et Easy Anti-Cheat.</p>
+      </div>
+      <ul class="games" id="games"></ul>
+    </section>
+
+    <section class="triggers" id="declencheurs" aria-labelledby="trig-title">
+      <div class="section-head reveal">
+        <p class="eyebrow">Auto-clip ou raccourci</p>
+        <h2 id="trig-title">Clippe tout seul, <i>ou quand tu veux.</i></h2>
+        <p class="sub">Choisis les moments qui comptent pour chaque jeu, et la durée avant et après. Le raccourci marche partout, même hors jeu.</p>
+      </div>
+      <div class="trig-grid">
+        <article class="feature reveal">
+          <span class="num">Auto</span>
+          <h3>Les moments forts, <i>détectés.</i></h3>
+          <p>Kill, multikill, ace, clutch, baron, but, top 1. Plusieurs événements proches deviennent un seul clip.</p>
+          <div class="events" aria-hidden="true">
+            <ul id="events"></ul>
+          </div>
+        </article>
+        <article class="feature reveal">
+          <span class="num">Raccourci</span>
+          <h3>Une touche, <i>c'est gardé.</i></h3>
+          <p>Un raccourci pour les 30 dernières secondes, un autre pour 2 minutes, un troisième pour marquer un moment et décider plus tard.</p>
+          <div class="keys" aria-hidden="true">
+            <div><span class="kbd">Alt</span><span class="plus">+</span><span class="kbd">F10</span><small>30 dernières secondes</small></div>
+            <div><span class="kbd">Alt</span><span class="plus">+</span><span class="kbd">F11</span><small>2 dernières minutes</small></div>
+            <div><span class="kbd">Alt</span><span class="plus">+</span><span class="kbd">F9</span><small>Marquer le moment</small></div>
+            <div><span class="kbd">Souris 5</span><small>Ou n'importe quel bouton</small></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="features perf" id="perf" aria-labelledby="perf-title">
+      <div class="section-head reveal span-3">
+        <p class="eyebrow">Performances</p>
+        <h2 id="perf-title">Ton CPU <i>n'y touche pas.</i></h2>
+        <p class="sub">Chaque image va de la carte graphique à l'encodeur matériel sans passer par le processeur. C'est pour ça que tes FPS ne bougent pas.</p>
+      </div>
+      <article class="feature reveal">
+        <span class="num">1/3</span>
+        <h3>Capturé <i>par le GPU.</i></h3>
+        <p>Windows Graphics Capture livre chaque image directement en mémoire vidéo. Aucune injection dans le jeu, aucune copie vers la RAM.</p>
+        <div class="flow"><span>Jeu</span><i></i><span class="on">Texture D3D11</span></div>
+      </article>
+      <article class="feature reveal">
+        <span class="num">2/3</span>
+        <h3>Encodé <i>par le GPU.</i></h3>
+        <p>NVENC sur NVIDIA, AMF sur AMD, Quick Sync sur Intel. En H.264, HEVC ou AV1, choisi automatiquement selon ta carte.</p>
+        <div class="flow"><span>Texture</span><i></i><span class="on">NVENC · AMF · QSV</span></div>
+      </article>
+      <article class="feature reveal">
+        <span class="num">3/3</span>
+        <h3>Gardé <i>en mémoire.</i></h3>
+        <p>Les images encodées tournent dans un tampon circulaire en RAM. Le disque n'est utilisé qu'au moment d'enregistrer un clip.</p>
+        <div class="flow"><span>Paquets</span><i></i><span class="on">Tampon 120 s</span></div>
+      </article>
+    </section>
+
+    <section class="custom" aria-labelledby="custom-title">
+      <div class="section-head reveal">
+        <p class="eyebrow">Réglages</p>
+        <h2 id="custom-title">Réglé comme <i>tu joues.</i></h2>
+        <p class="sub">Les mêmes préférences que toute la suite Ethone, avec Ctrl+K et Ctrl+, : couleur d'accent, taille de l'interface, coins. Plus tout ce qui compte pour un clip.</p>
+      </div>
+      <ul class="chips reveal" id="options"></ul>
+    </section>
+
+    <section class="privacy" id="cloud" aria-labelledby="cloud-title">
+      <div class="privacy-inner reveal">
+        <h2 id="cloud-title">Local d'abord. <i>Le cloud si tu veux.</i></h2>
+        <p>Tes clips restent sur ton PC. Si tu actives le cloud, Clip les envoie sur clip.ethone.dev après ta partie, jamais pendant. Tu reçois un lien court à partager sur Discord, et tu choisis pour chaque clip s'il est public ou privé.</p>
+        <div class="cta"><a class="button dark" href="/app">Ouvrir mes clips</a></div>
+      </div>
+    </section>
+
+    <section class="download" id="telecharger" aria-labelledby="dl-title">
+      <div class="section-head reveal">
+        <p class="eyebrow">Gratuit</p>
+        <h2 id="dl-title">Prêt pour <i>ta prochaine partie.</i></h2>
+        <p class="sub">Installe Clip seul ou avec le lanceur Ethone Studio. Pas de droits administrateur, pas de compte obligatoire.</p>
+      </div>
+      <div class="dl-main reveal">
+        <img src="/icons/clip.svg" alt="" width="72" height="72">
+        <div>
+          <h3>Ethone Clip</h3>
+          <p>Windows 10 et 11 · carte NVIDIA, AMD ou Intel</p>
+        </div>
+        <a class="button primary" href="https://github.com/Rub19/ethone-studio/releases/latest/download/Clip-Setup.exe">Télécharger</a>
+      </div>
+      <div class="dl-list reveal">
+        <div class="dl-item"><img src="/icons/clip.svg" alt="" width="42" height="42"><div><strong>Version web</strong><span>Télécharge la dernière version et vérifie son empreinte</span></div><div class="links"><a href="https://github.com/Rub19/ethone-studio/releases/latest/download/Clip-Web-Setup.exe">.exe</a></div></div>
+        <div class="dl-item"><img src="/icons/studio.svg" alt="" width="42" height="42"><div><strong>Ethone Studio</strong><span>Le lanceur et toute la suite, Clip compris</span></div><div class="links"><a href="https://studio.ethone.dev/#telecharger">Voir</a></div></div>
+      </div>
+      <p class="note reveal">Clip n'est pas encore signé : si Windows affiche « Windows a protégé votre ordinateur », choisis « Informations complémentaires » puis « Exécuter quand même ». Valorant, League of Legends, Fortnite et les autres jeux cités sont des marques de leurs éditeurs. Clip n'est ni affilié ni approuvé par eux.</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div>
+      <img src="/icons/clip.svg" alt="" width="22" height="22">
+      <span>Ethone Clip · une création Ethone</span>
+    </div>
+    <nav aria-label="Liens">
+      <a href="https://studio.ethone.dev">Ethone Studio</a>
+      <a href="https://github.com/Rub19/ethone-studio">Code source</a>
+      <a href="https://github.com/Rub19/ethone-studio/releases">Toutes les versions</a>
+      <a href="/confidentialite">Confidentialité</a>
+      <button type="button" class="linkish" id="cookie-open">Cookies</button>
+    </nav>
+  </footer>
+
+  <section class="consent" id="consent" aria-label="Cookies" hidden>
+    <p><strong>Aucun cookie sur ce site.</strong> Pas de mesure d'audience ni de publicité. Si tu te connectes à Mes clips, ta session est gardée dans le stockage de ton navigateur.</p>
+    <div class="consent-actions">
+      <button type="button" class="button primary" id="consent-ok">Compris</button>
+      <button type="button" class="button ghost" id="consent-more">Détails</button>
+    </div>
+  </section>
+
+  <dialog class="prefs" id="cookie-prefs" aria-labelledby="prefs-title">
+    <form method="dialog">
+      <header>
+        <h2 id="prefs-title">Cookies et <i>confidentialité</i></h2>
+        <button class="close" value="close" aria-label="Fermer">×</button>
+      </header>
+      <p class="lead">Voici tout ce que ce site enregistre ou partage.</p>
+      <ul>
+        <li><div><strong>Strictement nécessaires</strong><span>Dans le stockage de ton navigateur (pas un cookie) : ton choix de thème, le fait que tu as lu ce message et, si tu te connectes, ta session.</span></div><em class="on">Toujours actif</em></li>
+        <li><div><strong>Mesure d'audience</strong><span>Aucun outil de statistiques, aucun pixel de suivi.</span></div><em>Non utilisé</em></li>
+        <li><div><strong>Publicité et réseaux sociaux</strong><span>Aucune publicité, aucun bouton de partage qui te suit.</span></div><em>Non utilisé</em></li>
+        <li><div><strong>Services tiers</strong><span>Connexion via Supabase quand tu ouvres Mes clips. Les installateurs sont hébergés sur GitHub.</span></div><em>À la demande</em></li>
+      </ul>
+      <footer>
+        <a href="/confidentialite">Politique de confidentialité</a>
+        <button class="button primary" value="ok">Compris</button>
+      </footer>
+    </form>
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Mes clips · Ethone Clip</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0e0e0e">
+  <link rel="icon" href="/icons/clip.svg" type="image/svg+xml">
+  <script>try { const t = localStorage.getItem("ethone-theme"); if (t === "dark" || t === "light") document.documentElement.dataset.theme = t; } catch {}</script>
+  <link rel="preload" href="/fonts/bricolage-grotesque-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/fonts/fonts.css">
+  <link rel="stylesheet" href="/base.css">
+  <link rel="stylesheet" href="/clip.css">
+  <link rel="stylesheet" href="/app.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body class="app">
+  <header class="nav scrolled" id="nav">
+    <a class="brand" href="/" aria-label="Ethone Clip, accueil">
+      <img src="/icons/clip.svg" alt="" width="30" height="30">
+      <span>Ethone <i>Clip</i></span>
+    </a>
+    <nav aria-label="Sections"><a href="/">Accueil</a><a href="/#telecharger">Télécharger l'app</a></nav>
+    <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Thème : automatique" title="Thème : automatique"></button>
+    <button type="button" class="pill" id="logout" hidden>Déconnexion</button>
+  </header>
+
+  <main class="app-main">
+    <!-- Logged out -->
+    <section class="login" id="login" hidden aria-labelledby="login-title">
+      <img src="/icons/clip.svg" alt="" width="64" height="64">
+      <h1 id="login-title">Tes clips, <i>partout.</i></h1>
+      <p class="muted">Connecte-toi pour retrouver les clips envoyés par l'app et les partager d'un lien.</p>
+      <a class="button discord" id="discord" href="#">Continuer avec Discord</a>
+      <div class="or"><span>ou</span></div>
+      <form id="magic" class="magic">
+        <input type="email" name="email" required placeholder="ton@email.fr" autocomplete="email" aria-label="Adresse e-mail">
+        <button class="button primary" type="submit">Recevoir un lien</button>
+      </form>
+      <p class="muted small" id="login-msg" aria-live="polite"></p>
+    </section>
+
+    <!-- Logged in -->
+    <section class="library" id="library" hidden aria-labelledby="lib-title">
+      <div class="lib-head">
+        <div>
+          <p class="eyebrow">Cloud</p>
+          <h1 id="lib-title">Mes <i>clips.</i></h1>
+        </div>
+        <div class="usage" id="usage"><div class="usage-bar"><b id="usage-fill"></b></div><span id="usage-text"></span></div>
+      </div>
+      <div class="filters" id="filters" role="tablist" aria-label="Filtrer par jeu"></div>
+      <ul class="clips" id="clips"></ul>
+      <div class="empty" id="empty" hidden>
+        <h2>Pas encore de clip <i>ici.</i></h2>
+        <p class="muted">Dans l'app, ouvre Ctrl+, puis Cloud, et colle ta clé. Tes prochains clips arriveront ici après tes parties.</p>
+      </div>
+
+      <div class="link-app" aria-labelledby="keys-title">
+        <div>
+          <h2 id="keys-title">Connecter <i>l'app.</i></h2>
+          <p class="muted">Une clé par PC. Elle ne sert qu'à envoyer des clips et tu peux la révoquer à tout moment.</p>
+        </div>
+        <div class="keys-box">
+          <button class="button primary" id="new-key" type="button">Créer une clé</button>
+          <div class="new-key" id="new-key-box" hidden>
+            <code id="new-key-value"></code>
+            <div class="cta">
+              <a class="button primary" id="open-in-app" href="#">Ouvrir dans Clip</a>
+              <button class="button ghost" id="copy-key" type="button">Copier</button>
+            </div>
+            <p class="muted small">Copie-la maintenant : elle ne sera plus affichée.</p>
+          </div>
+          <ul class="key-list" id="key-list"></ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="viewer" id="viewer" aria-label="Lecture du clip">
+    <video id="viewer-video" controls playsinline></video>
+    <form method="dialog"><button class="close" aria-label="Fermer">×</button></form>
+  </dialog>
+</body>
+</html>
