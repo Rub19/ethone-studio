@@ -95,6 +95,7 @@ pub fn app_window_icon(id: &str) -> egui::IconData {
         "sound" => include_bytes!("../assets/icons/sound.png"),
         "folio" => include_bytes!("../assets/icons/folio.png"),
         "studio" => include_bytes!("../assets/icons/studio.png"),
+        "clip" => include_bytes!("../assets/icons/clip.png"),
         _ => ETHONE_LOGO_PNG,
     };
     let (rgba, width, height) = decode(bytes);
@@ -206,6 +207,13 @@ pub fn paint_app_icon(painter: &Painter, r: Rect, id: &str, accent: Color32) {
             for (y, x1) in [(35.0, 41.0), (41.0, 41.0), (47.0, 34.0)] {
                 painter.line_segment([p(23.0, y), p(x1, y)], Stroke::new(2.0 * w, accent.gamma_multiply(0.7)));
             }
+        }
+        "clip" => {
+            for (a, b, c) in [((14.0, 23.0), (14.0, 14.0), (23.0, 14.0)), ((41.0, 14.0), (50.0, 14.0), (50.0, 23.0)), ((50.0, 41.0), (50.0, 50.0), (41.0, 50.0)), ((23.0, 50.0), (14.0, 50.0), (14.0, 41.0))] {
+                painter.line_segment([p(a.0, a.1), p(b.0, b.1)], line);
+                painter.line_segment([p(b.0, b.1), p(c.0, c.1)], line);
+            }
+            painter.circle_filled(p(32.0, 32.0), 8.0 * w, accent);
         }
         "sound" => {
             for (i, h) in [6.0, 16.0, 30.0, 20.0, 34.0, 14.0, 22.0, 8.0].iter().enumerate() {

@@ -2,6 +2,11 @@
 
 Version **0.10.3**. Les installateurs (Pixel-Setup.exe…) sont téléchargeables sur [studio.ethone.dev](https://studio.ethone.dev) et sur la page des versions GitHub du projet.
 
+## Prochaine version
+
+- **Nouvelle app : Clip.** Replay et auto-clip pour Valorant, League of Legends, Fortnite, CS2, Dota 2, Rocket League, Apex et Overwatch. Les dernières minutes restent en mémoire, encodées par la carte graphique (NVENC, AMF, Quick Sync) ; rien n'est écrit sur le disque avant un clip. Clips automatiques sur les kills, aces et victoires, ou au raccourci (Alt+F10 / Alt+F11).
+- **clip.ethone.dev** : le site de Clip, avec un cloud facultatif pour partager un clip d'un lien.
+
 ## 0.10.3
 
 - **Remplissage génératif** : seule la partie que l'IA change vraiment est gardée. Demander « ajoute un joint » ne touche que la bouche : le reste de l'image reste identique au pixel près, même sans sélection. Un changement global (nouveau style, nouveau fond) est gardé en entier.

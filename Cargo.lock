@@ -542,6 +542,23 @@ dependencies = [
 ]
 
 [[package]]
+name = "clip"
+version = "0.10.3"
+dependencies = [
+ "cpal",
+ "eframe",
+ "image",
+ "rfd",
+ "serde",
+ "serde_json",
+ "studio-core",
+ "studio-ui",
+ "ureq",
+ "windows",
+ "winresource",
+]
+
+[[package]]
 name = "clipboard-win"
 version = "5.4.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"

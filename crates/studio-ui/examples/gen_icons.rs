@@ -1,6 +1,6 @@
 use resvg::{tiny_skia, usvg};
 
-pub const APPS: [(&str, &str, &str); 9] = [
+pub const APPS: [(&str, &str, &str); 10] = [
     ("pixel", "#FF4D6D", "#E0184B"),
     ("cut", "#B86BFF", "#8A2BE2"),
     ("vector", "#FFB000", "#F07800"),
@@ -10,6 +10,7 @@ pub const APPS: [(&str, &str, &str); 9] = [
     ("sound", "#8C8CFF", "#4B3BDB"),
     ("folio", "#F2F2F2", "#C8102E"),
     ("studio", "#8B7CFF", "#2E8BFF"),
+    ("clip", "#C8FF3D", "#8CD600"),
 ];
 
 fn glyph(id: &str) -> (String, String) {
@@ -59,6 +60,12 @@ fn glyph(id: &str) -> (String, String) {
 <rect x="24" y="25" width="17" height="9" rx="2" fill="black"/>
 <path d="M24 40 H41 M24 46 H35" stroke="black" stroke-width="3" stroke-linecap="round"/>"#
                 .into(),
+        ),
+        "clip" => (
+            r#"<path d="M14 23v-6a3 3 0 0 1 3-3h6M41 14h6a3 3 0 0 1 3 3v6M50 41v6a3 3 0 0 1-3 3h-6M23 50h-6a3 3 0 0 1-3-3v-6" fill="none" stroke="white" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="32" cy="32" r="8" fill="white"/>"#
+                .into(),
+            String::new(),
         ),
         "sound" => (
             r#"<path d="M17 28 V36 M24.5 22 V42 M32 15 V49 M39.5 22 V42 M47 28 V36" stroke="white" stroke-width="5" stroke-linecap="round"/>"#.into(),

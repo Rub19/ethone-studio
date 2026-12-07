@@ -7,6 +7,7 @@
     { "id": "lumen", "name": "Lumen", "tagline": "Développement RAW et catalogue photo", "category": "Photo", "accent": [47, 214, 154] },
     { "id": "page", "name": "Page", "tagline": "Mise en page, magazines et PDF", "category": "Publication", "accent": [255, 122, 61] },
     { "id": "sound", "name": "Sound", "tagline": "Édition et nettoyage audio", "category": "Audio", "accent": [140, 140, 255] },
+    { "id": "clip", "name": "Clip", "tagline": "Replay et auto-clip pour tes jeux", "category": "Vidéo", "accent": [200, 255, 61] },
     { "id": "folio", "name": "Folio", "tagline": "PDF : lecture, annotation, OCR, signature et organisation", "category": "Document", "accent": [235, 50, 60] }
   ]
 }

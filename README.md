@@ -14,6 +14,7 @@ Neuf apps de création pour Windows : photo, dessin vectoriel, montage, animatio
 | **Page** | Mise en page, magazines et export PDF | IDML |
 | **Folio** | PDF : lecture, annotation, OCR, signature, organisation | AI (compatible PDF) |
 | **Sound** | Édition et nettoyage audio | |
+| **Clip** | Replay et auto-clip pour tes jeux (Valorant, LoL, Fortnite, CS2…) | |
 | **Ethone Studio** | Le lanceur : installe, met à jour et ouvre les apps | |
 
 ## Installer
@@ -31,7 +32,7 @@ L'installation se fait pour ton compte Windows, sans droits administrateur. `/S`
 - **Ctrl+K** : une palette pour toutes les commandes, outils, looks et réglages, en français.
 - **Ctrl+,** : les préférences (taille de l'interface, couleur d'accent, coins, historique, sections propres à chaque app).
 - **Envoyer vers** : les apps se passent les fichiers entre elles en un clic.
-- **Hors ligne** : pas de compte ni de cloud. La seule IA, facultative et locale, sert à retirer un filigrane si tu le demandes.
+- **Hors ligne** : pas de compte ni de cloud (sauf le cloud facultatif de Clip, désactivé par défaut). La seule IA, facultative et locale, sert à retirer un filigrane si tu le demandes.
 
 ## Compiler
 
