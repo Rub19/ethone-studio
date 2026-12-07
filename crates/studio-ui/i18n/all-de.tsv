@@ -38,6 +38,7 @@
 24 bits	24 Bit
 3 fois	3-mal
 3 mm = 8,5 pt pour un imprimeur	3 mm = 8,5 pt für die Druckerei
+3 variantes à chaque fois ; relance pour en avoir d'autres.	Jedes Mal 3 Varianten; erneut starten für weitere.
 300 ppp	300 dpi
 32 flottant	32 Bit Gleitkomma
 5 fois	5-mal
@@ -346,6 +347,7 @@ Aucun projet récent	Keine zuletzt verwendeten Projekte
 Aucun signet. Outils › Signets pour en créer.	Keine Lesezeichen. Werkzeuge › Lesezeichen, um welche zu erstellen.
 Aucun symbole : sélectionne une illustration puis Bibliothèques › Symboles › Nouveau symbole	Keine Symbole: Grafik auswählen, dann Bibliotheken › Symbole › Neues Symbol
 Aucune	Keine
+Aucune carte graphique détectée : le modèle tournera sur le processeur.	Keine Grafikkarte gefunden: Das Modell läuft auf dem Prozessor.
 Aucune donnée EXIF lisible dans ce fichier.	Keine lesbaren EXIF-Daten in dieser Datei.
 Aucune image dans ces pages	Keine Bilder auf diesen Seiten
 Aucune langue OCR installée : Paramètres Windows › Heure et langue › Langue.	Keine OCR-Sprache installiert: Windows-Einstellungen › Zeit und Sprache › Sprache.
@@ -557,8 +559,10 @@ Carrés	Überstehend
 Carte de visite	Visitenkarte
 Carte de vœux	Grußkarte
 Carte flottante	Schwebende Karte
+Carte graphique : {} · {} Go de mémoire vidéo · images traitées jusqu'à {} px	Grafikkarte: {} · {} GB Grafikspeicher · Bilder bis {} px verarbeitet
 Carte postale	Postkarte
 Carte qui tourne	Drehende Karte
+Carte un peu juste : la génération sera lente (plusieurs minutes) et en plus petite taille.	Knappe Grafikkarte: Die Erzeugung ist langsam (mehrere Minuten) und kleiner.
 Carte, flyer de poche	Karte, Taschenflyer
 Casque sans fil Aria	Kabelloser Kopfhörer Aria
 Casse	Groß-/Kleinschreibung ändern
@@ -635,6 +639,7 @@ Choisir…	Auswählen…
 Choisis d'abord des photos (clic ou Ctrl+clic)	Wähle zuerst Fotos (Klick oder Strg+Klick)
 Choisis d'abord une photo	Wähle zuerst ein Foto
 Choisis jusqu'à 3 LUT, appliquées dans l'ordre	Bis zu 3 LUTs wählen, der Reihe nach angewendet
+Choisis la variante la plus réussie (regarde bien les mains) : elle est ajoutée en nouveau calque.	Wähle die gelungenste Variante (achte auf die Hände): Sie wird als neue Ebene hinzugefügt.
 Choisis un format ou saisis une taille	Format wählen oder Größe eingeben
 Choisis une page (pas le gabarit)	Wähle eine Seite (nicht die Musterseite)
 Chuchotement	Flüstern
@@ -1391,6 +1396,7 @@ Espacement vertical	Vertikaler Abstand
 Espaces doubles	Doppelte Leerzeichen
 Espaces fines avant ; : ! ?	Schmale Leerzeichen vor ; : ! ?
 Espaces multiples réduits	Mehrfache Leerzeichen reduziert
+Essai {} sur {} · {} s · l'IA vérifie chaque résultat (mains, objets tenus) et recommence si besoin	Versuch {} von {} · {} s · die KI prüft jedes Ergebnis (Hände, gehaltene Gegenstände) und versucht es bei Bedarf erneut
 Essaie l'effet sur 15 s sans rien modifier	Testet den Effekt 15 s lang, ohne etwas zu ändern
 Essaie une autre recherche ou une autre catégorie.	Versuche eine andere Suche oder Kategorie.
 Essentiel	Basis
@@ -1762,7 +1768,6 @@ Guillemets français autour	Französische Anführungszeichen drumherum
 Guitare	Gitarre
 Général	Allgemein
 Généraliser	Wachsen
-Génération en cours · {} s (10 à 30 s en général, la carte graphique tourne à fond)	Wird erzeugt · {} s (meist 10 bis 30 s, die Grafikkarte läuft auf Hochtouren)
 Générer	Erzeugen
 Générique défilant	Abspann
 Habillage	Textumfluss
@@ -3928,6 +3933,8 @@ Valider	Übernehmen
 Var. flux	Flussvariation
 Var. taille	Größenvariation
 Variables : {page} {pages} {title} {date} {section}	Variablen: {page} {pages} {title} {date} {section}
+Variante {}	Variante {}
+Variante {} sur {} · {} s	Variante {} von {} · {} s
 Variation	Variation
 Vector · nouvel outil · sélection	Vector · neues Werkzeug · Auswahl
 Vectoriel modifiable dans Vector	Vektor, in Vector bearbeitbar

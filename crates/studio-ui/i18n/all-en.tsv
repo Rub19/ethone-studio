@@ -46,6 +46,7 @@
 3 fois	3 times
 3 mm	3 mm
 3 mm = 8,5 pt pour un imprimeur	3 mm = 8.5 pt for a printer
+3 variantes à chaque fois ; relance pour en avoir d'autres.	3 variants each time; run again for more.
 300 ppp	300 dpi
 32 flottant	32-bit float
 44,1 k	44.1 k
@@ -367,6 +368,7 @@ Aucun projet récent	No recent projects
 Aucun signet. Outils › Signets pour en créer.	No bookmarks. Tools › Bookmarks to create some.
 Aucun symbole : sélectionne une illustration puis Bibliothèques › Symboles › Nouveau symbole	No symbols: select artwork, then Libraries › Symbols › New symbol
 Aucune	None
+Aucune carte graphique détectée : le modèle tournera sur le processeur.	No graphics card found: the model will run on the processor.
 Aucune donnée EXIF lisible dans ce fichier.	No readable EXIF data in this file.
 Aucune image dans ces pages	No images in these pages
 Aucune langue OCR installée : Paramètres Windows › Heure et langue › Langue.	No OCR language installed: Windows Settings › Time & language › Language.
@@ -584,8 +586,10 @@ Carrés	Projecting
 Carte de visite	Business card
 Carte de vœux	Greeting card
 Carte flottante	Floating card
+Carte graphique : {} · {} Go de mémoire vidéo · images traitées jusqu'à {} px	Graphics card: {} · {} GB of video memory · pictures processed up to {} px
 Carte postale	Postcard
 Carte qui tourne	Spinning card
+Carte un peu juste : la génération sera lente (plusieurs minutes) et en plus petite taille.	Card on the small side: generating will be slow (several minutes) and at a smaller size.
 Carte, flyer de poche	Card, pocket flyer
 Casque sans fil Aria	Aria wireless headphones
 Casse	Change case
@@ -662,6 +666,7 @@ Choisir…	Choose…
 Choisis d'abord des photos (clic ou Ctrl+clic)	Choose photos first (click or Ctrl+click)
 Choisis d'abord une photo	Choose a photo first
 Choisis jusqu'à 3 LUT, appliquées dans l'ordre	Choose up to 3 LUTs, applied in order
+Choisis la variante la plus réussie (regarde bien les mains) : elle est ajoutée en nouveau calque.	Pick the best variant (check the hands carefully): it is added as a new layer.
 Choisis un format ou saisis une taille	Choose a size or type one
 Choisis une page (pas le gabarit)	Choose a page (not the master)
 Chorus	Chorus
@@ -4054,6 +4059,8 @@ Valider	Commit
 Var. flux	Flow jitter
 Var. taille	Size jitter
 Variables : {page} {pages} {title} {date} {section}	Variables: {page} {pages} {title} {date} {section}
+Variante {}	Variant {}
+Variante {} sur {} · {} s	Variant {} of {} · {} s
 Variation	Variation
 Vector · nouvel outil · sélection	Vector · new tool · selection
 Vectoriel modifiable dans Vector	Vector, editable in Vector

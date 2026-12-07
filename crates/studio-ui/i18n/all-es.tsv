@@ -38,6 +38,7 @@
 24 bits	24 bits
 3 fois	3 veces
 3 mm = 8,5 pt pour un imprimeur	3 mm = 8,5 pt para imprenta
+3 variantes à chaque fois ; relance pour en avoir d'autres.	3 variantes cada vez; vuelve a lanzar para obtener más.
 300 ppp	300 ppp
 32 flottant	32 bits flotante
 5 fois	5 veces
@@ -346,6 +347,7 @@ Aucun projet récent	No hay proyectos recientes
 Aucun signet. Outils › Signets pour en créer.	Sin marcadores. Herramientas › Marcadores para crear algunos.
 Aucun symbole : sélectionne une illustration puis Bibliothèques › Symboles › Nouveau symbole	No hay símbolos: selecciona una ilustración y luego Bibliotecas › Símbolos › Nuevo símbolo
 Aucune	Ninguno
+Aucune carte graphique détectée : le modèle tournera sur le processeur.	No se detectó ninguna tarjeta gráfica: el modelo se ejecutará en el procesador.
 Aucune donnée EXIF lisible dans ce fichier.	No hay datos EXIF legibles en este archivo.
 Aucune image dans ces pages	No hay imágenes en estas páginas
 Aucune langue OCR installée : Paramètres Windows › Heure et langue › Langue.	No hay ningún idioma de OCR instalado: Configuración de Windows › Hora e idioma › Idioma.
@@ -557,8 +559,10 @@ Carrés	Proyectado
 Carte de visite	Tarjeta de visita
 Carte de vœux	Tarjeta de felicitación
 Carte flottante	Tarjeta flotante
+Carte graphique : {} · {} Go de mémoire vidéo · images traitées jusqu'à {} px	Tarjeta gráfica: {} · {} GB de memoria de vídeo · imágenes procesadas hasta {} px
 Carte postale	Postal
 Carte qui tourne	Tarjeta giratoria
+Carte un peu juste : la génération sera lente (plusieurs minutes) et en plus petite taille.	Tarjeta algo justa: la generación será lenta (varios minutos) y a menor tamaño.
 Carte, flyer de poche	Tarjeta, flyer de bolsillo
 Casque sans fil Aria	Auriculares inalámbricos Aria
 Casse	Cambiar mayúsculas/minúsculas
@@ -635,6 +639,7 @@ Choisir…	Elegir…
 Choisis d'abord des photos (clic ou Ctrl+clic)	Elige primero las fotos (clic o Ctrl+clic)
 Choisis d'abord une photo	Elige primero una foto
 Choisis jusqu'à 3 LUT, appliquées dans l'ordre	Elige hasta 3 LUT, aplicadas en orden
+Choisis la variante la plus réussie (regarde bien les mains) : elle est ajoutée en nouveau calque.	Elige la mejor variante (mira bien las manos): se añade como una capa nueva.
 Choisis un format ou saisis une taille	Elige un formato o escribe un tamaño
 Choisis une page (pas le gabarit)	Elige una página (no la maestra)
 Chuchotement	Susurro
@@ -1391,6 +1396,7 @@ Espacement vertical	Espaciado vertical
 Espaces doubles	Espacios dobles
 Espaces fines avant ; : ! ?	Espacios finos antes de ; : ! ?
 Espaces multiples réduits	Espacios múltiples reducidos
+Essai {} sur {} · {} s · l'IA vérifie chaque résultat (mains, objets tenus) et recommence si besoin	Intento {} de {} · {} s · la IA revisa cada resultado (manos, objetos sujetos) y vuelve a intentarlo si hace falta
 Essaie l'effet sur 15 s sans rien modifier	Prueba el efecto durante 15 s sin cambiar nada
 Essaie une autre recherche ou une autre catégorie.	Prueba otra búsqueda u otra categoría.
 Essentiel	Esencial
@@ -1762,7 +1768,6 @@ Guillemets français autour	Comillas latinas alrededor
 Guitare	Guitarra
 Général	General
 Généraliser	Crecer
-Génération en cours · {} s (10 à 30 s en général, la carte graphique tourne à fond)	Generando · {} s (normalmente de 10 a 30 s, la tarjeta gráfica va a tope)
 Générer	Generar
 Générique défilant	Créditos en desplazamiento
 Habillage	Ceñir texto
@@ -3928,6 +3933,8 @@ Valider	Confirmar
 Var. flux	Variación de flujo
 Var. taille	Variación de tamaño
 Variables : {page} {pages} {title} {date} {section}	Variables: {page} {pages} {title} {date} {section}
+Variante {}	Variante {}
+Variante {} sur {} · {} s	Variante {} de {} · {} s
 Variation	Variación
 Vector · nouvel outil · sélection	Vector · nueva herramienta · selección
 Vectoriel modifiable dans Vector	Vectorial, editable en Vector

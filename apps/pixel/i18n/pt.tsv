@@ -731,7 +731,7 @@ TIFF CMJN exporté ({})	TIFF CMYK exportado ({})
 Ce que l'IA doit faire…	O que a IA deve fazer…
 Chaque essai crée un nouveau calque ; relance pour une autre variante.	Cada tentativa cria uma nova camada; volte a lançar para outra variante.
 Décris la retouche, par exemple « ajoute une bouteille de rhum sur la table » ou « mets des billets de dollar dans sa main ». Avec une sélection, seule la zone choisie change.	Descreva o retoque, por exemplo «adiciona uma garrafa de rum em cima da mesa» ou «põe notas de dólar na mão dele». Com uma seleção, só a zona escolhida muda.
-Génération en cours · {} s (10 à 30 s en général, la carte graphique tourne à fond)	A gerar · {} s (normalmente 10 a 30 s, a placa gráfica trabalha ao máximo)
+Essai {} sur {} · {} s · l'IA vérifie chaque résultat (mains, objets tenus) et recommence si besoin	Tentativa {} de {} · {} s · a IA verifica cada resultado (mãos, objetos segurados) e tenta de novo se for preciso
 IA : {}	IA: {}
 Interrompre (reprend plus tard)	Interromper (retoma mais tarde)
 Moteur IA absent	Motor de IA em falta
@@ -746,3 +746,7 @@ Zone : toute l'image	Zona: a imagem inteira
 Carte graphique : {} · {} Go de mémoire vidéo · images traitées jusqu'à {} px	Placa gráfica: {} · {} GB de memória de vídeo · imagens processadas até {} px
 Aucune carte graphique détectée : le modèle tournera sur le processeur.	Nenhuma placa gráfica detetada: o modelo vai correr no processador.
 Carte un peu juste : la génération sera lente (plusieurs minutes) et en plus petite taille.	Placa um pouco limitada: a geração será lenta (vários minutos) e em tamanho menor.
+3 variantes à chaque fois ; relance pour en avoir d'autres.	3 variantes de cada vez; volta a gerar para ter mais.
+Choisis la variante la plus réussie (regarde bien les mains) : elle est ajoutée en nouveau calque.	Escolhe a melhor variante (repara bem nas mãos): é adicionada como nova camada.
+Variante {}	Variante {}
+Variante {} sur {} · {} s	Variante {} de {} · {} s

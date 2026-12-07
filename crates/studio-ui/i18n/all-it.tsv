@@ -38,6 +38,7 @@
 24 bits	24 bit
 3 fois	3 volte
 3 mm = 8,5 pt pour un imprimeur	3 mm = 8,5 pt per la tipografia
+3 variantes à chaque fois ; relance pour en avoir d'autres.	3 varianti ogni volta; rilancia per averne altre.
 300 ppp	300 dpi
 32 flottant	32 bit in virgola mobile
 5 fois	5 volte
@@ -346,6 +347,7 @@ Aucun projet récent	Nessun progetto recente
 Aucun signet. Outils › Signets pour en créer.	Nessun segnalibro. Strumenti › Segnalibri per crearne.
 Aucun symbole : sélectionne une illustration puis Bibliothèques › Symboles › Nouveau symbole	Nessun simbolo: seleziona un'illustrazione, poi Librerie › Simboli › Nuovo simbolo
 Aucune	Nessuno
+Aucune carte graphique détectée : le modèle tournera sur le processeur.	Nessuna scheda grafica rilevata: il modello girerà sul processore.
 Aucune donnée EXIF lisible dans ce fichier.	Nessun dato EXIF leggibile in questo file.
 Aucune image dans ces pages	Nessuna immagine in queste pagine
 Aucune langue OCR installée : Paramètres Windows › Heure et langue › Langue.	Nessuna lingua OCR installata: Impostazioni di Windows › Data/ora e lingua › Lingua.
@@ -557,8 +559,10 @@ Carrés	Sporgente
 Carte de visite	Biglietto da visita
 Carte de vœux	Biglietto d'auguri
 Carte flottante	Scheda fluttuante
+Carte graphique : {} · {} Go de mémoire vidéo · images traitées jusqu'à {} px	Scheda grafica: {} · {} GB di memoria video · immagini elaborate fino a {} px
 Carte postale	Cartolina
 Carte qui tourne	Scheda che ruota
+Carte un peu juste : la génération sera lente (plusieurs minutes) et en plus petite taille.	Scheda un po' limitata: la generazione sarà lenta (diversi minuti) e in formato più piccolo.
 Carte, flyer de poche	Biglietto, volantino tascabile
 Casque sans fil Aria	Cuffie wireless Aria
 Casse	Maiuscole/minuscole
@@ -635,6 +639,7 @@ Choisir…	Scegli…
 Choisis d'abord des photos (clic ou Ctrl+clic)	Scegli prima le foto (clic o Ctrl+clic)
 Choisis d'abord une photo	Scegli prima una foto
 Choisis jusqu'à 3 LUT, appliquées dans l'ordre	Scegli fino a 3 LUT, applicate in ordine
+Choisis la variante la plus réussie (regarde bien les mains) : elle est ajoutée en nouveau calque.	Scegli la variante migliore (guarda bene le mani): viene aggiunta come nuovo livello.
 Choisis un format ou saisis une taille	Scegli un formato o digita una dimensione
 Choisis une page (pas le gabarit)	Scegli una pagina (non il mastro)
 Chuchotement	Sussurro
@@ -1391,6 +1396,7 @@ Espacement vertical	Spaziatura verticale
 Espaces doubles	Spazi doppi
 Espaces fines avant ; : ! ?	Spazi fini prima di ; : ! ?
 Espaces multiples réduits	Spazi multipli ridotti
+Essai {} sur {} · {} s · l'IA vérifie chaque résultat (mains, objets tenus) et recommence si besoin	Tentativo {} di {} · {} s · l'IA controlla ogni risultato (mani, oggetti tenuti) e riprova se serve
 Essaie l'effet sur 15 s sans rien modifier	Prova l'effetto per 15 s senza cambiare nulla
 Essaie une autre recherche ou une autre catégorie.	Prova un'altra ricerca o un'altra categoria.
 Essentiel	Essenziale
@@ -1762,7 +1768,6 @@ Guillemets français autour	Virgolette caporali attorno
 Guitare	Chitarra
 Général	Generale
 Généraliser	Crescita
-Génération en cours · {} s (10 à 30 s en général, la carte graphique tourne à fond)	Generazione in corso · {} s (di solito da 10 a 30 s, la scheda grafica lavora al massimo)
 Générer	Genera
 Générique défilant	Titoli di coda
 Habillage	Contorna con testo
@@ -3928,6 +3933,8 @@ Valider	Conferma
 Var. flux	Variazione di flusso
 Var. taille	Variazione di dimensione
 Variables : {page} {pages} {title} {date} {section}	Variabili: {page} {pages} {title} {date} {section}
+Variante {}	Variante {}
+Variante {} sur {} · {} s	Variante {} di {} · {} s
 Variation	Variazione
 Vector · nouvel outil · sélection	Vector · nuovo strumento · selezione
 Vectoriel modifiable dans Vector	Vettoriale, modificabile in Vector

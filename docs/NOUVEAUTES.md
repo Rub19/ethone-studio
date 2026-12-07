@@ -1,6 +1,12 @@
 # Nouveautés Ethone Studio
 
-Version **0.10.1**. Les installateurs (Pixel-Setup.exe…) sont téléchargeables sur [studio.ethone.dev](https://studio.ethone.dev) et sur la page des versions GitHub du projet.
+Version **0.10.2**. Les installateurs (Pixel-Setup.exe…) sont téléchargeables sur [studio.ethone.dev](https://studio.ethone.dev) et sur la page des versions GitHub du projet.
+
+## 0.10.2
+
+- **Pixel › Édition › Remplissage génératif (IA)** : décris une retouche (« mets une bouteille de rhum dans sa main ») et l'IA la dessine, sur ton PC, sans envoi en ligne ni filtre. Avec une sélection, la zone est agrandie pour plus de détail puis recollée ; le reste de l'image ne bouge pas.
+- **3 variantes** à chaque demande, affichées en vignettes : clique sur la plus réussie pour l'ajouter en calque, relance pour en avoir d'autres.
+- Les réglages s'adaptent à la carte graphique (de 4 à 16 Go de mémoire vidéo) ; premier lancement : téléchargement unique d'environ 7 Go (modèles sous licence Apache 2.0, utilisables commercialement).
 
 ## 0.10.1
 

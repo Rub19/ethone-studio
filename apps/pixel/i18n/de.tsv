@@ -731,7 +731,7 @@ TIFF CMJN exporté ({})	CMYK-TIFF exportiert ({})
 Ce que l'IA doit faire…	Was die KI tun soll…
 Chaque essai crée un nouveau calque ; relance pour une autre variante.	Jeder Versuch erzeugt eine neue Ebene; erneut starten für eine andere Variante.
 Décris la retouche, par exemple « ajoute une bouteille de rhum sur la table » ou « mets des billets de dollar dans sa main ». Avec une sélection, seule la zone choisie change.	Beschreibe die Retusche, zum Beispiel „füge eine Flasche Rum auf dem Tisch hinzu“ oder „leg Dollarscheine in seine Hand“. Mit einer Auswahl ändert sich nur der gewählte Bereich.
-Génération en cours · {} s (10 à 30 s en général, la carte graphique tourne à fond)	Wird erzeugt · {} s (meist 10 bis 30 s, die Grafikkarte läuft auf Hochtouren)
+Essai {} sur {} · {} s · l'IA vérifie chaque résultat (mains, objets tenus) et recommence si besoin	Versuch {} von {} · {} s · die KI prüft jedes Ergebnis (Hände, gehaltene Gegenstände) und versucht es bei Bedarf erneut
 IA : {}	KI: {}
 Interrompre (reprend plus tard)	Unterbrechen (geht später weiter)
 Moteur IA absent	KI-Engine fehlt
@@ -746,3 +746,7 @@ Zone : toute l'image	Bereich: das ganze Bild
 Carte graphique : {} · {} Go de mémoire vidéo · images traitées jusqu'à {} px	Grafikkarte: {} · {} GB Grafikspeicher · Bilder bis {} px verarbeitet
 Aucune carte graphique détectée : le modèle tournera sur le processeur.	Keine Grafikkarte gefunden: Das Modell läuft auf dem Prozessor.
 Carte un peu juste : la génération sera lente (plusieurs minutes) et en plus petite taille.	Knappe Grafikkarte: Die Erzeugung ist langsam (mehrere Minuten) und kleiner.
+3 variantes à chaque fois ; relance pour en avoir d'autres.	Jedes Mal 3 Varianten; erneut starten für weitere.
+Choisis la variante la plus réussie (regarde bien les mains) : elle est ajoutée en nouveau calque.	Wähle die gelungenste Variante (achte auf die Hände): Sie wird als neue Ebene hinzugefügt.
+Variante {}	Variante {}
+Variante {} sur {} · {} s	Variante {} von {} · {} s

@@ -38,6 +38,7 @@
 24 bits	24 bits
 3 fois	3 vezes
 3 mm = 8,5 pt pour un imprimeur	3 mm = 8,5 pt para a gráfica
+3 variantes à chaque fois ; relance pour en avoir d'autres.	3 variantes de cada vez; volta a gerar para ter mais.
 300 ppp	300 dpi
 32 flottant	32 bits de vírgula flutuante
 5 fois	5 vezes
@@ -346,6 +347,7 @@ Aucun projet récent	Sem projetos recentes
 Aucun signet. Outils › Signets pour en créer.	Sem marcadores. Ferramentas › Marcadores para criar alguns.
 Aucun symbole : sélectionne une illustration puis Bibliothèques › Symboles › Nouveau symbole	Sem símbolos: selecione uma ilustração e depois Bibliotecas › Símbolos › Novo símbolo
 Aucune	Nenhum
+Aucune carte graphique détectée : le modèle tournera sur le processeur.	Nenhuma placa gráfica detetada: o modelo vai correr no processador.
 Aucune donnée EXIF lisible dans ce fichier.	Não há dados EXIF legíveis neste ficheiro.
 Aucune image dans ces pages	Sem imagens nestas páginas
 Aucune langue OCR installée : Paramètres Windows › Heure et langue › Langue.	Nenhum idioma de OCR instalado: Definições do Windows › Hora e idioma › Idioma.
@@ -557,8 +559,10 @@ Carrés	Projetado
 Carte de visite	Cartão de visita
 Carte de vœux	Cartão de felicitações
 Carte flottante	Cartão flutuante
+Carte graphique : {} · {} Go de mémoire vidéo · images traitées jusqu'à {} px	Placa gráfica: {} · {} GB de memória de vídeo · imagens processadas até {} px
 Carte postale	Postal
 Carte qui tourne	Cartão a rodar
+Carte un peu juste : la génération sera lente (plusieurs minutes) et en plus petite taille.	Placa um pouco limitada: a geração será lenta (vários minutos) e em tamanho menor.
 Carte, flyer de poche	Cartão, folheto de bolso
 Casque sans fil Aria	Auscultadores sem fios Aria
 Casse	Alterar maiúsculas/minúsculas
@@ -635,6 +639,7 @@ Choisir…	Escolher…
 Choisis d'abord des photos (clic ou Ctrl+clic)	Escolha primeiro as fotos (clique ou Ctrl+clique)
 Choisis d'abord une photo	Escolha primeiro uma foto
 Choisis jusqu'à 3 LUT, appliquées dans l'ordre	Escolha até 3 LUT, aplicadas por ordem
+Choisis la variante la plus réussie (regarde bien les mains) : elle est ajoutée en nouveau calque.	Escolhe a melhor variante (repara bem nas mãos): é adicionada como nova camada.
 Choisis un format ou saisis une taille	Escolha um formato ou escreva um tamanho
 Choisis une page (pas le gabarit)	Escolha uma página (não o modelo)
 Chuchotement	Sussurro
@@ -1391,6 +1396,7 @@ Espacement vertical	Espaçamento vertical
 Espaces doubles	Espaços duplos
 Espaces fines avant ; : ! ?	Espaços finos antes de ; : ! ?
 Espaces multiples réduits	Espaços múltiplos reduzidos
+Essai {} sur {} · {} s · l'IA vérifie chaque résultat (mains, objets tenus) et recommence si besoin	Tentativa {} de {} · {} s · a IA verifica cada resultado (mãos, objetos segurados) e tenta de novo se for preciso
 Essaie l'effet sur 15 s sans rien modifier	Experimenta o efeito durante 15 s sem alterar nada
 Essaie une autre recherche ou une autre catégorie.	Experimente outra pesquisa ou outra categoria.
 Essentiel	Essencial
@@ -1762,7 +1768,6 @@ Guillemets français autour	Aspas angulares à volta
 Guitare	Guitarra
 Général	Geral
 Généraliser	Crescer
-Génération en cours · {} s (10 à 30 s en général, la carte graphique tourne à fond)	A gerar · {} s (normalmente 10 a 30 s, a placa gráfica trabalha ao máximo)
 Générer	Gerar
 Générique défilant	Créditos finais
 Habillage	Moldagem do texto
@@ -3928,6 +3933,8 @@ Valider	Confirmar
 Var. flux	Variação de fluxo
 Var. taille	Variação de tamanho
 Variables : {page} {pages} {title} {date} {section}	Variáveis: {page} {pages} {title} {date} {section}
+Variante {}	Variante {}
+Variante {} sur {} · {} s	Variante {} de {} · {} s
 Variation	Variação
 Vector · nouvel outil · sélection	Vector · nova ferramenta · seleção
 Vectoriel modifiable dans Vector	Vetorial, editável no Vector

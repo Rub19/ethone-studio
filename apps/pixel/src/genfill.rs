@@ -66,21 +66,22 @@ pub fn missing() -> u64 {
     PARTS.iter().map(|p| p.size.saturating_sub(fetch::have(&file(p)))).sum()
 }
 
-fn engine() -> Option<PathBuf> {
-    fn find(d: &Path) -> Option<PathBuf> {
-        for e in std::fs::read_dir(d).ok()?.flatten() {
-            let p = e.path();
-            if p.is_dir() {
-                if let Some(f) = find(&p) {
-                    return Some(f);
-                }
-            } else if matches!(p.file_name().and_then(|n| n.to_str()), Some("sd-cli.exe" | "sd.exe")) {
-                return Some(p);
+fn find_exe(d: &Path, names: &[&str]) -> Option<PathBuf> {
+    for e in std::fs::read_dir(d).ok()?.flatten() {
+        let p = e.path();
+        if p.is_dir() {
+            if let Some(f) = find_exe(&p, names) {
+                return Some(f);
             }
+        } else if p.file_name().and_then(|n| n.to_str()).is_some_and(|n| names.contains(&n)) {
+            return Some(p);
         }
-        None
     }
-    find(&dir().join("engine"))
+    None
+}
+
+fn engine() -> Option<PathBuf> {
+    find_exe(&dir().join("engine"), &["sd-cli.exe", "sd.exe"])
 }
 
 pub fn ready() -> bool {
@@ -94,20 +95,23 @@ fn install(cancel: &AtomicBool, done: &AtomicU64) -> Result<(), String> {
         fetch::fetch(p.url, &file(p), p.sha256, p.size, cancel, |d, _| done.store(before + d, Ordering::Relaxed))?;
         before += p.size;
     }
-    if engine().is_none() {
-        let out = dir().join("engine");
+    for (zip, sub, found) in [(&PARTS[0], "engine", engine as fn() -> Option<PathBuf>)] {
+        if found().is_some() {
+            continue;
+        }
+        let out = dir().join(sub);
         std::fs::create_dir_all(&out).map_err(|e| e.to_string())?;
         // Windows' own tar.exe: another tar on the PATH (Git's) does not understand C:\ paths
         let tar = std::env::var_os("SystemRoot").map_or(PathBuf::from("tar"), |r| PathBuf::from(r).join("System32").join("tar.exe"));
         let st = std::process::Command::new(tar)
             .arg("-xf")
-            .arg(file(&PARTS[0]))
+            .arg(file(zip))
             .arg("-C")
             .arg(&out)
             .creation_flags_no_window()
             .status()
             .map_err(|e| e.to_string())?;
-        if !st.success() || engine().is_none() {
+        if !st.success() || found().is_none() {
             return Err("Impossible de décompresser le moteur".into());
         }
     }
@@ -194,16 +198,19 @@ pub fn hardware() -> &'static (Option<Gpu>, Plan) {
     })
 }
 
-/// Width and height for the model: the long side at most `max`, both multiples of 16.
+/// Width and height for the model: the long side brought to `max` (small crops are enlarged so the
+/// model draws them in detail), both multiples of 16.
 pub fn model_size(w: u32, h: u32, max: u32) -> (u32, u32) {
-    let k = (max as f32 / w.max(h) as f32).min(1.0);
+    let k = max as f32 / w.max(h) as f32;
     let r = |v: u32| (((v as f32 * k) / 16.0).round() as u32 * 16).max(256);
     (r(w), r(h))
 }
 
+/// Added to every request: the model tends to add a second hand next to the old one.
+const GUARD: &str = "Keep everything else exactly the same, same style and framing. Bodies stay anatomically correct: no extra or missing hands, fingers or limbs, and held objects are gripped naturally.";
+
 /// Runs the model on `src` with the instruction `prompt` and returns an image of the same size.
-/// With a `mask` (white = may change), everything else keeps its framing.
-fn generate(src: &RgbaImage, mask: Option<&GrayImage>, prompt: &str, seed: u64) -> Result<RgbaImage, String> {
+fn generate(src: &RgbaImage, prompt: &str, seed: u64) -> Result<RgbaImage, String> {
     let exe = engine().ok_or("Moteur IA absent")?;
     let tmp = dir().join("tmp");
     std::fs::create_dir_all(&tmp).map_err(|e| e.to_string())?;
@@ -218,18 +225,13 @@ fn generate(src: &RgbaImage, mask: Option<&GrayImage>, prompt: &str, seed: u64) 
     if plan.offload {
         cmd.arg("--offload-to-cpu");
     }
-    if let Some(m) = mask {
-        let mp = tmp.join("mask.png");
-        imageops::resize(m, sw, sh, imageops::FilterType::Triangle).save(&mp).map_err(|e| e.to_string())?;
-        cmd.arg("-i").arg(&input).arg("--mask").arg(&mp).args(["--strength", "1.0"]);
-    }
     let out = cmd
         .current_dir(exe.parent().unwrap_or(&tmp))
         .arg("--diffusion-model").arg(file(&PARTS[1]))
         .arg("--vae").arg(file(&PARTS[2]))
         .arg("--llm").arg(file(&PARTS[3]))
         .arg("-r").arg(&input)
-        .arg("-p").arg(prompt)
+        .arg("-p").arg(format!("{prompt}. {GUARD}"))
         .args(["--cfg-scale", "1.0", "--steps", "4", "--sampling-method", "euler", "--scheduler", "flux2"])
         .args(["-W", &sw.to_string(), "-H", &sh.to_string(), "--seed", &seed.to_string()])
         .arg("-o").arg(&output)
@@ -245,6 +247,9 @@ fn generate(src: &RgbaImage, mask: Option<&GrayImage>, prompt: &str, seed: u64) 
     Ok(imageops::resize(&img, w, h, imageops::FilterType::Lanczos3))
 }
 
+/// Variants generated per request; the user keeps the one that looks right.
+pub const VARIANTS: u64 = 3;
+
 /// The part of the picture sent to the model: the selection with room around it, or everything.
 pub fn region(sel: Option<Area>, w: u32, h: u32) -> (u32, u32, u32, u32) {
     let Some(a) = sel else { return (0, 0, w, h) };
@@ -259,6 +264,7 @@ pub fn region(sel: Option<Area>, w: u32, h: u32) -> (u32, u32, u32, u32) {
     (x0, y0, rw.min(w - x0), rh.min(h - y0))
 }
 
+#[derive(Clone)]
 pub struct Out {
     img: RgbaImage,
     x: u32,
@@ -273,6 +279,8 @@ pub struct State {
     job: Option<Receiver<Result<Option<Out>, String>>>,
     installing: bool,
     started: Option<Instant>,
+    step: Arc<AtomicU64>,
+    variants: Vec<(Out, egui::TextureHandle)>,
     done: Arc<AtomicU64>,
     cancel: Arc<AtomicBool>,
     error: String,
@@ -280,7 +288,7 @@ pub struct State {
 
 impl Default for State {
     fn default() -> Self {
-        Self { open: false, prompt: String::new(), seed: 1, job: None, installing: false, started: None, done: Arc::new(AtomicU64::new(0)), cancel: Arc::new(AtomicBool::new(false)), error: String::new() }
+        Self { open: false, prompt: String::new(), seed: 1, job: None, installing: false, started: None, step: Arc::new(AtomicU64::new(0)), variants: Vec::new(), done: Arc::new(AtomicU64::new(0)), cancel: Arc::new(AtomicBool::new(false)), error: String::new() }
     }
 }
 
@@ -313,18 +321,26 @@ impl Pixel {
         let (w, h) = (self.doc.width(), self.doc.height());
         let (x, y, rw, rh) = region(self.doc.selection, w, h);
         let src = imageops::crop_imm(&self.composite, x, y, rw, rh).to_image();
-        let mask = self.sel_mask().map(|m| imageops::crop_imm(&m, x, y, rw, rh).to_image());
         let prompt = self.genai.prompt.trim().to_string();
         let seed = self.genai.seed;
+        let step = self.genai.step.clone();
         let (tx, rx) = channel();
         self.genai.error.clear();
+        self.genai.variants.clear();
         self.genai.started = Some(Instant::now());
         self.genai.job = Some(rx);
         let ctx = ctx.clone();
         std::thread::spawn(move || {
-            let r = generate(&src, mask.as_ref(), &prompt, seed).map(|img| Some(Out { img, x, y, prompt }));
-            let _ = tx.send(r);
-            ctx.request_repaint();
+            for i in 0..VARIANTS {
+                step.store(i + 1, Ordering::Relaxed);
+                let r = generate(&src, &prompt, seed.wrapping_add(i)).map(|img| Some(Out { img, x, y, prompt: prompt.clone() }));
+                let failed = r.is_err();
+                let _ = tx.send(r);
+                ctx.request_repaint();
+                if failed {
+                    break;
+                }
+            }
         });
     }
 
@@ -360,21 +376,29 @@ impl Pixel {
         let name: String = tf("IA : {}", &[&out.prompt]).chars().take(40).collect();
         self.doc.next_label = Some(tl("Remplissage génératif").to_string());
         self.doc.add_layer(Some(name), Some(layer));
-        self.genai.seed = self.genai.seed.wrapping_add(1);
+        self.genai.seed = self.genai.seed.wrapping_add(VARIANTS);
     }
 
     pub fn gen_poll(&mut self, ctx: &egui::Context) {
         let Some(rx) = &self.genai.job else { return };
         ctx.request_repaint_after(std::time::Duration::from_millis(250));
-        let Ok(r) = rx.try_recv() else { return };
+        loop {
+            match rx.try_recv() {
+                Ok(Ok(Some(out))) => {
+                    let (w, h) = out.img.dimensions();
+                    let img = egui::ColorImage::from_rgba_unmultiplied([w as usize, h as usize], out.img.as_raw());
+                    let tex = ctx.load_texture("genfill-variant", img, egui::TextureOptions::LINEAR);
+                    self.genai.variants.push((out, tex));
+                }
+                Ok(Ok(None)) => {}
+                Ok(Err(e)) => self.genai.error = e,
+                Err(std::sync::mpsc::TryRecvError::Empty) => return,
+                Err(std::sync::mpsc::TryRecvError::Disconnected) => break,
+            }
+        }
         self.genai.job = None;
         self.genai.installing = false;
         self.genai.started = None;
-        match r {
-            Ok(Some(out)) => self.gen_place(out),
-            Ok(None) => {}
-            Err(e) => self.genai.error = e,
-        }
     }
 
     pub fn gen_window(&mut self, ctx: &egui::Context) {
@@ -383,6 +407,7 @@ impl Pixel {
         }
         let mut close = false;
         let mut action = 0u8;
+        let mut pick = None;
         let busy = self.genai.job.is_some();
         let ready = !busy && ready();
         let keep = pro::sheet(ctx, "genfill", 440.0, |ui| {
@@ -420,17 +445,29 @@ impl Pixel {
                 }
                 ui.label(RichText::new(if self.doc.selection.is_some() { tl("Zone : la sélection (et un peu autour pour le contexte)") } else { tl("Zone : toute l'image") }).size(11.5).color(FAINT));
                 ui.add_space(6.0);
+                if !self.genai.variants.is_empty() {
+                    ui.label(RichText::new(tl("Choisis la variante la plus réussie (regarde bien les mains) : elle est ajoutée en nouveau calque.")).size(12.0));
+                    ui.horizontal_wrapped(|ui| {
+                        for (i, (_, tex)) in self.genai.variants.iter().enumerate() {
+                            let size = tex.size_vec2() * (120.0 / tex.size_vec2().y.max(1.0));
+                            if ui.add(egui::Button::image(egui::Image::new(egui::load::SizedTexture::new(tex.id(), size)))).on_hover_text(tf("Variante {}", &[&(i + 1)])).clicked() {
+                                pick = Some(i);
+                            }
+                        }
+                    });
+                    ui.add_space(4.0);
+                }
                 if let Some(t) = self.genai.started {
                     ui.horizontal(|ui| {
                         ui.add(egui::Spinner::new());
-                        ui.label(RichText::new(tf("Génération en cours · {} s (10 à 30 s en général, la carte graphique tourne à fond)", &[&t.elapsed().as_secs()])).size(12.0).color(MUTED));
+                        ui.label(RichText::new(tf("Variante {} sur {} · {} s", &[&self.genai.step.load(Ordering::Relaxed), &VARIANTS, &t.elapsed().as_secs()])).size(12.0).color(MUTED));
                     });
                 } else {
                     ui.horizontal(|ui| {
                         if ui.add_enabled(!self.genai.prompt.trim().is_empty(), egui::Button::new(tl("Générer"))).clicked() {
                             action = 2;
                         }
-                        ui.label(RichText::new(tl("Chaque essai crée un nouveau calque ; relance pour une autre variante.")).size(11.0).color(FAINT));
+                        ui.label(RichText::new(tl("3 variantes à chaque fois ; relance pour en avoir d'autres.")).size(11.0).color(FAINT));
                     });
                 }
             }
@@ -443,6 +480,11 @@ impl Pixel {
                 close = true;
             }
         });
+        if let Some(i) = pick {
+            let out = self.genai.variants[i].0.clone();
+            self.genai.variants.clear();
+            self.gen_place(out);
+        }
         match action {
             1 => self.gen_install(ctx),
             2 => self.gen_run(ctx),
@@ -461,7 +503,7 @@ mod tests {
     #[test]
     fn model_sizes_are_multiples_of_16_within_the_limit() {
         assert_eq!(model_size(2000, 1333, 1024), (1024, 688));
-        assert_eq!(model_size(800, 600, 1024), (800, 608));
+        assert_eq!(model_size(400, 300, 1024), (1024, 768));
         let (w, h) = model_size(4000, 100, 1024);
         assert!(w <= 1024 && w % 16 == 0 && h % 16 == 0 && h >= 256);
     }
@@ -490,8 +532,8 @@ mod tests {
         if let (Ok(photo), Ok(prompt), Ok(out)) = (std::env::var("GEN_PHOTO"), std::env::var("GEN_PROMPT"), std::env::var("GEN_OUT")) {
             let img = image::open(photo).unwrap().to_rgba8();
             let t = Instant::now();
-            let mask = std::env::var("GEN_MASK").ok().map(|m| image::open(m).unwrap().to_luma8());
-            let res = generate(&img, mask.as_ref(), &prompt, 7).unwrap();
+            let seed = std::env::var("GEN_SEED").ok().and_then(|s| s.parse().ok()).unwrap_or(7);
+            let res = generate(&img, &prompt, seed).unwrap();
             eprintln!("GENERATED in {:.0} s", t.elapsed().as_secs_f32());
             assert_eq!(res.dimensions(), img.dimensions());
             res.save(out).unwrap();
