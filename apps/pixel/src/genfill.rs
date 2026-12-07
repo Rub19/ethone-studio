@@ -247,6 +247,33 @@ fn generate(src: &RgbaImage, prompt: &str, seed: u64) -> Result<RgbaImage, Strin
     Ok(imageops::resize(&img, w, h, imageops::FilterType::Lanczos3))
 }
 
+/// Keeps only the parts the model really changed: everywhere else the result becomes transparent, so the
+/// original shows through untouched ("add a joint" only touches the mouth). A request that changes most of
+/// the picture (a new style, a new background) is kept whole.
+pub fn keep_changes(before: &RgbaImage, mut after: RgbaImage) -> RgbaImage {
+    let (w, h) = before.dimensions();
+    let (sw, sh) = (w.min(256).max(1), ((h as u64 * w.min(256) as u64 / w.max(1) as u64) as u32).max(1));
+    let a = imageops::resize(before, sw, sh, imageops::FilterType::Triangle);
+    let b = imageops::resize(&after, sw, sh, imageops::FilterType::Triangle);
+    let diff = GrayImage::from_fn(sw, sh, |x, y| {
+        let (p, q) = (a.get_pixel(x, y).0, b.get_pixel(x, y).0);
+        Luma([(0..3).map(|c| p[c].abs_diff(q[c])).max().unwrap_or(0)])
+    });
+    let hit = imageops::blur(&diff, 1.5).pixels().map(|p| p.0[0] > 28).collect::<Vec<_>>();
+    if hit.iter().filter(|h| **h).count() * 2 > hit.len() {
+        return after;
+    }
+    let small = GrayImage::from_fn(sw, sh, |x, y| Luma([if hit[(y * sw + x) as usize] { 255 } else { 0 }]));
+    // grow the changed spots a little so their edges and shadows come along, then feather
+    let grown = imageops::blur(&small, 3.0).pixels().map(|p| if p.0[0] > 20 { 255u8 } else { 0 }).collect::<Vec<_>>();
+    let grown = GrayImage::from_raw(sw, sh, grown).unwrap_or(small);
+    let mask = imageops::blur(&imageops::resize(&grown, w, h, imageops::FilterType::Triangle), 2.0);
+    for (x, y, p) in after.enumerate_pixels_mut() {
+        p.0[3] = (p.0[3] as u32 * mask.get_pixel(x, y).0[0] as u32 / 255) as u8;
+    }
+    after
+}
+
 /// Variants generated per request; the user keeps the one that looks right.
 pub const VARIANTS: u64 = 3;
 
@@ -333,7 +360,7 @@ impl Pixel {
         std::thread::spawn(move || {
             for i in 0..VARIANTS {
                 step.store(i + 1, Ordering::Relaxed);
-                let r = generate(&src, &prompt, seed.wrapping_add(i)).map(|img| Some(Out { img, x, y, prompt: prompt.clone() }));
+                let r = generate(&src, &prompt, seed.wrapping_add(i)).map(|img| Some(Out { img: keep_changes(&src, img), x, y, prompt: prompt.clone() }));
                 let failed = r.is_err();
                 let _ = tx.send(r);
                 ctx.request_repaint();
@@ -368,7 +395,7 @@ impl Pixel {
             if px >= w || py >= h {
                 continue;
             }
-            let a = mask.as_ref().map_or(255, |m| m.get_pixel(px, py).0[0]);
+            let a = (mask.as_ref().map_or(255, |m| m.get_pixel(px, py).0[0]) as u32 * p.0[3] as u32 / 255) as u8;
             if a > 0 {
                 layer.put_pixel(px, py, Rgba([p.0[0], p.0[1], p.0[2], a]));
             }
@@ -536,8 +563,33 @@ mod tests {
             let res = generate(&img, &prompt, seed).unwrap();
             eprintln!("GENERATED in {:.0} s", t.elapsed().as_secs_f32());
             assert_eq!(res.dimensions(), img.dimensions());
+            let res = if std::env::var("GEN_KEEP").is_ok() {
+                let mut base = img.clone();
+                imageops::overlay(&mut base, &keep_changes(&img, res), 0, 0);
+                base
+            } else {
+                res
+            };
             res.save(out).unwrap();
         }
+    }
+
+    #[test]
+    fn only_the_changed_spot_is_kept() {
+        let before = RgbaImage::from_pixel(400, 300, Rgba([200, 120, 90, 255]));
+        let mut after = before.clone();
+        for y in 100..140 {
+            for x in 200..260 {
+                after.put_pixel(x, y, Rgba([20, 160, 40, 255]));
+            }
+        }
+        after.put_pixel(10, 10, Rgba([201, 121, 91, 255]));
+        let kept = keep_changes(&before, after);
+        assert_eq!(kept.get_pixel(230, 120).0[3], 255);
+        assert_eq!(kept.get_pixel(10, 10).0[3], 0);
+        assert_eq!(kept.get_pixel(50, 250).0[3], 0);
+        let restyled = RgbaImage::from_pixel(400, 300, Rgba([10, 10, 10, 255]));
+        assert_eq!(keep_changes(&before, restyled).get_pixel(10, 10).0[3], 255);
     }
 
     #[test]

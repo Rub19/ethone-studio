@@ -1,6 +1,10 @@
 # Nouveautés Ethone Studio
 
-Version **0.10.2**. Les installateurs (Pixel-Setup.exe…) sont téléchargeables sur [studio.ethone.dev](https://studio.ethone.dev) et sur la page des versions GitHub du projet.
+Version **0.10.3**. Les installateurs (Pixel-Setup.exe…) sont téléchargeables sur [studio.ethone.dev](https://studio.ethone.dev) et sur la page des versions GitHub du projet.
+
+## 0.10.3
+
+- **Remplissage génératif** : seule la partie que l'IA change vraiment est gardée. Demander « ajoute un joint » ne touche que la bouche : le reste de l'image reste identique au pixel près, même sans sélection. Un changement global (nouveau style, nouveau fond) est gardé en entier.
 
 ## 0.10.2
 
