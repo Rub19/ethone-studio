@@ -16,6 +16,7 @@ const APPS = [
   { id: 'page', name: 'Page', what: 'Mise en page', c: '255 122 61', t: '210 80 20', head: ['Mets tes idées', 'en page.'], text: 'Magazines, affiches et documents avec gabarits. Tes fichiers InDesign IDML s\'ouvrent, l\'export PDF est prêt pour l\'imprimeur.', tags: ['Gabarits', 'InDesign IDML', 'Export PDF'], photo: 'photo-1588775161074-a5a92eaa9a37', size: '23 Mo' },
   { id: 'folio', name: 'Folio', what: 'PDF', c: '242 242 242', t: '14 14 14', head: ['Tous tes PDF,', 'en ordre.'], text: 'Lis, annote, signe et réorganise tes PDF. La reconnaissance de texte rend les scans consultables.', tags: ['OCR', 'Signature', 'Organisation'], photo: 'photo-1695388474402-ed805a890d8d', size: '24 Mo' },
   { id: 'sound', name: 'Sound', what: 'Audio', c: '140 140 255', t: '80 70 220', head: ['Un son propre,', 'en trois clics.'], text: 'Coupe, nettoie et transforme l\'audio avec le spectrogramme et 311 bruitages libres de droits.', tags: ['311 bruitages', 'Spectrogramme', 'Effets voix'], photo: 'photo-1541592553160-82008b127ccb', size: '23 Mo' },
+  { id: 'clip', name: 'Clip', what: 'Replay de jeu', c: '170 235 60', t: '90 150 20', head: ['Ton meilleur moment,', 'déjà gardé.'], text: 'Les dernières minutes de ta partie restent en mémoire, encodées par la carte graphique. Kills, aces et victoires sont clippés tout seuls, sans filigrane, prêts pour Discord, TikTok et YouTube.', tags: ['40 jeux reconnus', 'Auto-clip', 'Sans filigrane'], photo: 'TFnr4I0mc-4', size: '25 Mo' },
 ];
 
 const FORMATS = [
