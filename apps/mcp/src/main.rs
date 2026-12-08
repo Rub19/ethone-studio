@@ -25,6 +25,7 @@ mod page_model;
 #[allow(dead_code)]
 #[path = "../../sound/src/audio.rs"]
 mod audio;
+mod clip;
 mod tools;
 
 use serde_json::{Value, json};
@@ -47,7 +48,7 @@ fn handle(method: &str, params: &Value) -> Result<Value, (i64, String)> {
             "protocolVersion": params["protocolVersion"].as_str().unwrap_or(PROTOCOL),
             "capabilities": { "tools": {} },
             "serverInfo": { "name": "ethone-studio", "title": "Ethone Studio", "version": env!("CARGO_PKG_VERSION") },
-            "instructions": "Outils de la suite Ethone Studio. Chemins de fichiers absolus. Chaque outil enregistre aussi un projet ouvrable dans l'app correspondante ; open_in_app l'ouvre pour l'utilisateur."
+            "instructions": "Outils de la suite Ethone Studio. Chemins de fichiers absolus. Chaque outil enregistre aussi un projet ouvrable dans l'app correspondante ; open_in_app l'ouvre pour l'utilisateur. L'outil clip pilote Ethone Clip (état, sauver un clip, apps suivies, image d'un clip)."
         })),
         "ping" => Ok(json!({})),
         "tools/list" => Ok(json!({ "tools": tools::list() })),
@@ -111,7 +112,7 @@ mod protocol_tests {
         assert_eq!(init["protocolVersion"], "2025-03-26");
         let list = handle("tools/list", &json!({})).unwrap();
         let names: Vec<&str> = list["tools"].as_array().unwrap().iter().map(|t| t["name"].as_str().unwrap()).collect();
-        for n in ["pixel_edit", "vector_draw", "lumen_develop", "motion_render", "page_pdf", "sound_process", "open_in_app"] {
+        for n in ["pixel_edit", "vector_draw", "lumen_develop", "motion_render", "page_pdf", "sound_process", "open_in_app", "clip"] {
             assert!(names.contains(&n), "{n}");
         }
         assert!(handle("nope", &json!({})).is_err());

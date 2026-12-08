@@ -219,10 +219,27 @@ pub fn list() -> Vec<Value> {
             "inputSchema": {
                 "type": "object",
                 "properties": {
-                    "app": { "type": "string", "enum": ["pixel", "vector", "lumen", "cut", "motion", "page", "sound"] },
+                    "app": { "type": "string", "enum": ["pixel", "vector", "lumen", "cut", "motion", "page", "sound", "clip"] },
                     "path": { "type": "string" }
                 },
                 "required": ["app"]
+            }
+        }),
+        json!({
+            "name": "clip",
+            "title": "Ethone Clip",
+            "description": "Pilote Ethone Clip, l'enregistreur de replay. action : status (état de l'enregistrement), save (garde les `seconds` dernières secondes, 5 à 600, renvoie le fichier), mark (marque le moment), list (derniers clips, `limit`), frame (image d'un clip `path` à `at` secondes, pour vérifier son contenu), add_app / remove_app (suivre ou non un programme `exe`, par exemple Claude.exe : Clip l'enregistre dès qu'il tourne).",
+            "inputSchema": {
+                "type": "object",
+                "properties": {
+                    "action": { "type": "string", "enum": ["status", "save", "mark", "list", "frame", "add_app", "remove_app"] },
+                    "seconds": { "type": "integer", "minimum": 5, "maximum": 600 },
+                    "limit": { "type": "integer" },
+                    "path": { "type": "string" },
+                    "at": { "type": "number" },
+                    "exe": { "type": "string" }
+                },
+                "required": ["action"]
             }
         }),
     ]
@@ -237,6 +254,7 @@ pub fn call(name: &str, a: &Value) -> Out {
         "page_pdf" => page_pdf(a),
         "sound_process" => sound_process(a),
         "open_in_app" => open_in_app(a),
+        "clip" => crate::clip::call(a),
         _ => Err(format!("outil inconnu : {name}")),
     }
 }
@@ -648,7 +666,7 @@ fn sound_process(a: &Value) -> Out {
 
 fn open_in_app(a: &Value) -> Out {
     let app = str_arg(a, "app")?;
-    if !["pixel", "vector", "lumen", "cut", "motion", "page", "sound"].contains(&app) {
+    if !["pixel", "vector", "lumen", "cut", "motion", "page", "sound", "clip"].contains(&app) {
         return Err(format!("app inconnue : {app}"));
     }
     let exe = studio_core::exe_path(app);

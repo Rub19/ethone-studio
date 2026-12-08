@@ -50,7 +50,7 @@ pub fn crop(px: &[u8], w: usize, h: usize, roi: [f32; 4], ow: usize, oh: usize) 
             let (xa, xb) = (x0 + ox * cw / ow, x0 + ((ox + 1) * cw / ow).max(ox * cw / ow + 1));
             let mut acc = 0u32;
             for y in ya..yb.min(h) {
-                acc += px[y * w + xa..xb.min(w)].iter().map(|&v| u32::from(v)).sum::<u32>();
+                acc += px[y * w + xa..y * w + xb.min(w)].iter().map(|&v| u32::from(v)).sum::<u32>();
             }
             out.push(acc as f32 / ((yb - ya) * (xb - xa)).max(1) as f32);
         }
@@ -270,6 +270,17 @@ mod tests {
         assert_eq!(kill, 2, "au troisième passage");
         assert!(ncc(&t, &frame(80, true)) > 0.7);
         assert!(ncc(&t, &frame(80, false)) < 0.3);
+    }
+
+    #[test]
+    fn crop_reads_the_right_rows_anywhere_on_screen() {
+        // Chaque ligne vaut son numéro : une zone en bas de l'image doit le refléter, sans paniquer.
+        let (w, h) = (320, 180);
+        let px: Vec<u8> = (0..w * h).map(|i| (i / w) as u8).collect();
+        let g = crop(&px, w, h, [0.30, 0.55, 0.40, 0.30], 8, 4);
+        assert_eq!(g.px.len(), 32);
+        assert!(g.px.iter().all(|&v| (99.0..154.0).contains(&v)), "{:?}", g.px);
+        assert!(g.px[31] > g.px[0]);
     }
 
     #[test]

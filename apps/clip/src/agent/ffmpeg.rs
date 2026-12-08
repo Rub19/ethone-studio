@@ -195,9 +195,18 @@ pub fn probe(ff: &Path) -> Probe {
         .stderr(Stdio::null())
         .status()
         .is_ok_and(|s| s.success());
+    // Un vrai essai aussi : sur certains pilotes scale_d3d11 existe mais ne crée pas sa texture,
+    // et tout l'enregistrement échouerait. Sans lui, on garde la résolution native.
+    let scale_d3d11 = filters.contains("scale_d3d11")
+        && command(ff)
+            .args(["-hide_banner", "-loglevel", "error", "-init_hw_device", "d3d11va=d", "-filter_hw_device", "d", "-f", "lavfi", "-i", "color=black:s=256x144,format=bgra", "-vf", &format!("hwupload,{}", scale_d3d11_to_height(72)), "-frames:v", "1", "-f", "null", "-"])
+            .stdout(Stdio::null())
+            .stderr(Stdio::null())
+            .status()
+            .is_ok_and(|s| s.success());
     Probe {
         encoders,
-        scale_d3d11: filters.contains("scale_d3d11"),
+        scale_d3d11,
         gfxcapture: filters.contains("gfxcapture"),
         software_x264,
     }
@@ -233,6 +242,12 @@ pub struct RecordTarget {
 
 /// Arguments de l'enregistreur : capture GPU (`gfxcapture` ou `ddagrab`) → encodeur GPU → MPEG-TS sur `pipe:1`
 /// (+ sortie brute 5 i/s optionnelle pour la détection à l'écran).
+/// Mise à l'échelle GPU à une hauteur donnée. Ce filtre ne connaît ni w/h ni -2 :
+/// la largeur paire se calcule, et le format de sortie doit être donné.
+fn scale_d3d11_to_height(h: u32) -> String {
+    format!("scale_d3d11=width=trunc(iw*{h}/ih/2)*2:height={h}:format=bgra")
+}
+
 pub fn record_args(enc: &Encoder, p: &Probe, s: &Settings, target: &RecordTarget) -> Vec<String> {
     let fps = s.fps.clamp(24, 240);
     let br = s.bitrate_mbps.clamp(2, 150);
@@ -247,7 +262,7 @@ pub fn record_args(enc: &Encoder, p: &Probe, s: &Settings, target: &RecordTarget
 
     let mut vf = Vec::new();
     if s.height > 0 && p.scale_d3d11 {
-        vf.push(format!("scale_d3d11=w=-2:h={}", s.height));
+        vf.push(scale_d3d11_to_height(s.height));
     }
     match enc.vendor {
         Vendor::Intel => {
@@ -267,7 +282,7 @@ pub fn record_args(enc: &Encoder, p: &Probe, s: &Settings, target: &RecordTarget
 
     if let Some((addr, _)) = target.detect {
         // Réduction GPU avant hwdownload pour limiter le transfert PCIe et le CPU (surtout en 1440p/4K).
-        let pre_scale = if p.scale_d3d11 { "scale_d3d11=w=960:h=-2," } else { "" };
+        let pre_scale = if p.scale_d3d11 { "scale_d3d11=width=960:height=trunc(ih*960/iw/2)*2:format=bgra," } else { "" };
         // Image entière en gris : la zone du kill est découpée côté Rust, et le texte des bannières y est lu.
         let det_branch = format!("[det_in]fps=4,{pre_scale}hwdownload,format=bgra,scale={DETECT_W}:{DETECT_H}:flags=fast_bilinear,format=gray[det]");
         let graph = if vf.is_empty() {
@@ -332,7 +347,7 @@ mod tests {
         let args = record_args(&enc, &probe, &s, &RecordTarget { hwnd: Some(12345), detect: None });
         let joined = args.join(" ");
         assert!(joined.contains("gfxcapture=hwnd=12345:max_framerate=60:capture_cursor=1,fps=60"), "{joined}");
-        assert!(joined.contains("scale_d3d11=w=-2:h=1080"));
+        assert!(joined.contains("scale_d3d11=width=trunc(iw*1080/ih/2)*2:height=1080:format=bgra"));
         assert!(joined.contains("-preset p4 -tune hq -rc vbr"));
         assert!(joined.contains("-maxrate 22M"));
         assert!(joined.contains("-threads 1"));
@@ -352,7 +367,7 @@ mod tests {
         let joined = args.join(" ");
         assert!(joined.contains("-filter_complex"));
         assert!(joined.contains("split=2[main][det_in]"));
-        assert!(joined.contains("scale_d3d11=w=960:h=-2,hwdownload"));
+        assert!(joined.contains("scale_d3d11=width=960:height=trunc(ih*960/iw/2)*2:format=bgra,hwdownload"));
         assert!(joined.contains("scale=960:540:flags=fast_bilinear,format=gray[det]"));
         assert!(joined.contains("-pix_fmt gray tcp://"));
         assert!(joined.contains("tcp://127.0.0.1:50123"));

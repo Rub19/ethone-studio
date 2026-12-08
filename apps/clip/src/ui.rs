@@ -1992,7 +1992,7 @@ impl App {
 
         card(ui, |ui| {
             section(ui, "Ajouter un exécutable manuellement");
-            ui.label(RichText::new("Tu peux aussi ajouter n'importe quel .exe : Clip enregistre dès qu'il tourne.").size(12.0).color(MUTED()));
+            ui.label(RichText::new("Ajoute n'importe quel programme, même une app qui n'est pas un jeu : Clip l'enregistre dès qu'il tourne.").size(12.0).color(MUTED()));
             ui.add_space(8.0);
             let mut remove = None;
             ui.horizontal_wrapped(|ui| {
@@ -2016,6 +2016,19 @@ impl App {
                 {
                     self.s.extra_games.push(std::mem::take(&mut self.new_game));
                 }
+                ui.menu_button("Fenêtre ouverte…", |ui| {
+                    let open = crate::agent::win::open_window_exes();
+                    if open.is_empty() {
+                        ui.label("Aucune fenêtre trouvée");
+                    }
+                    for e in open {
+                        let known = self.s.extra_games.iter().any(|x| x.eq_ignore_ascii_case(&e));
+                        if ui.add_enabled(!known, egui::Button::new(&e)).clicked() {
+                            self.s.extra_games.push(e);
+                            ui.close();
+                        }
+                    }
+                });
                 if kit::ghost(ui, "Parcourir .exe…").clicked()
                     && let Some(p) = rfd::FileDialog::new().add_filter("Programme", &["exe"]).pick_file()
                     && let Some(n) = p.file_name()

@@ -366,6 +366,13 @@ pub fn fullscreen_foreground() -> Option<(String, String)> {
         if pid == 0 || pid == std::process::id() {
             return None;
         }
+        exe_of_pid(pid)
+    }
+}
+
+/// Nom de l'exécutable et chemin complet d'un processus.
+fn exe_of_pid(pid: u32) -> Option<(String, String)> {
+    unsafe {
         let h = OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION, false, pid).ok()?;
         let mut buf = [0u16; 520];
         let mut len = buf.len() as u32;
@@ -378,6 +385,44 @@ pub fn fullscreen_foreground() -> Option<(String, String)> {
         let exe = path.rsplit('\\').next()?.to_string();
         Some((exe, path))
     }
+}
+
+/// Programmes qui ont une vraie fenêtre ouverte (titre, taille raisonnable), pour en clipper un.
+pub fn open_window_exes() -> Vec<String> {
+    unsafe extern "system" fn cb(hwnd: HWND, lp: LPARAM) -> BOOL {
+        let pids = unsafe { &mut *(lp.0 as *mut Vec<u32>) };
+        unsafe {
+            if !IsWindowVisible(hwnd).as_bool() || GetWindowTextLengthW(hwnd) == 0 || GetWindowLongW(hwnd, GWL_EXSTYLE) & WS_EX_TOOLWINDOW.0 as i32 != 0 {
+                return true.into();
+            }
+            let mut r = windows::Win32::Foundation::RECT::default();
+            if GetWindowRect(hwnd, &mut r).is_err() || r.right - r.left < 300 || r.bottom - r.top < 200 {
+                return true.into();
+            }
+            let mut pid = 0u32;
+            GetWindowThreadProcessId(hwnd, Some(&mut pid));
+            if pid != 0 && !pids.contains(&pid) {
+                pids.push(pid);
+            }
+        }
+        true.into()
+    }
+    let mut pids: Vec<u32> = Vec::new();
+    unsafe {
+        let _ = EnumWindows(Some(cb), LPARAM(&mut pids as *mut _ as isize));
+    }
+    let me = std::env::current_exe().ok().and_then(|p| p.file_name().map(|n| n.to_string_lossy().to_ascii_lowercase()));
+    let mut out: Vec<String> = pids
+        .into_iter()
+        .filter_map(|pid| exe_of_pid(pid).map(|(e, _)| e))
+        .filter(|e| {
+            let low = e.to_ascii_lowercase();
+            Some(&low) != me.as_ref() && !matches!(low.as_str(), "explorer.exe" | "applicationframehost.exe" | "textinputhost.exe" | "systemsettings.exe" | "shellexperiencehost.exe")
+        })
+        .collect();
+    out.sort_by_key(|e| e.to_ascii_lowercase());
+    out.dedup_by(|a, b| a.eq_ignore_ascii_case(b));
+    out
 }
 
 /// Un exécutable installé par une boutique de jeux (et pas son lanceur ni son outil de plantage).
