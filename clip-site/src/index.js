@@ -1,10 +1,11 @@
 // clip.ethone.dev: static site + clips API.
 // Videos live in R2 (free egress), accounts and metadata in Supabase.
-// The Worker talks to Supabase with the service key and checks ownership itself;
-// the tables have RLS on and no policies, so nothing is reachable from the browser directly.
+// The Worker checks ownership itself. It reaches Supabase with the service key if set, otherwise
+// with the publishable key plus the x-clip-worker secret that the RLS policies require.
 
 const PART_SIZE = 50 * 1024 * 1024; // R2 parts: 5 MiB to 5 GiB, under the Workers request body limit
 const MAX_CLIP = 2 * 1024 * 1024 * 1024;
+const CACHE_MAX = 500 * 1024 * 1024; // objets du cache Cloudflare : 512 Mo max
 const ID_ALPHABET = '23456789abcdefghijkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ';
 
 export default {
@@ -17,7 +18,6 @@ export default {
       if ((m = p.match(/^\/v\/([\w]+)(?:\.mp4)?$/))) return await video(req, env, url, m[1], ctx);
       if ((m = p.match(/^\/t\/([\w]+)(?:\.jpg)?$/))) return await thumb(env, url, m[1]);
       if ((m = p.match(/^\/c\/([\w]+)$/))) return await sharePage(env, url, m[1]);
-      if (p === '/app') return env.ASSETS.fetch(new Request(new URL('/app.html', url), req));
       return env.ASSETS.fetch(req);
     } catch (e) {
       if (e instanceof HttpError) return json({ error: e.message }, e.status);
@@ -40,8 +40,9 @@ async function db(env, path, init = {}) {
   const res = await fetch(`${env.SUPABASE_URL}/rest/v1/${path}`, {
     ...init,
     headers: {
-      apikey: env.SUPABASE_SERVICE_KEY,
-      authorization: `Bearer ${env.SUPABASE_SERVICE_KEY}`,
+      apikey: env.SUPABASE_SERVICE_KEY || env.SUPABASE_ANON_KEY,
+      authorization: `Bearer ${env.SUPABASE_SERVICE_KEY || env.SUPABASE_ANON_KEY}`,
+      ...(env.CLIP_DB_SECRET ? { 'x-clip-worker': env.CLIP_DB_SECRET } : {}),
       'content-type': 'application/json',
       prefer: 'return=representation',
       ...(init.headers || {}),
@@ -54,6 +55,18 @@ async function db(env, path, init = {}) {
   return res.status === 204 ? null : res.json();
 }
 
+// Rester dans l'offre gratuite de R2 : quota par compte, nombre de comptes cloud, plafond global.
+async function stats(env, uid) {
+  const s = await db(env, 'rpc/ethone_clip_stats', { method: 'POST', body: JSON.stringify({ uid }) });
+  const full = !s.member && s.accounts >= Number(env.MAX_ACCOUNTS);
+  return { ...s, quota: Number(env.QUOTA_BYTES), full };
+}
+function checkRoom(env, s, size) {
+  if (s.full) fail(403, `Le cloud gratuit est limité à ${env.MAX_ACCOUNTS} comptes pour l'instant : réessaie plus tard`);
+  if (s.used + size > s.quota) fail(413, 'Ton espace cloud est plein : supprime des clips');
+  if (s.total + size > Number(env.TOTAL_BYTES)) fail(507, "Le cloud gratuit est plein pour l'instant : réessaie plus tard");
+}
+
 async function sha256(text) {
   const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
   return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, '0')).join('');
@@ -64,9 +77,9 @@ async function userOf(req, env) {
   const auth = req.headers.get('authorization') || '';
   if (auth.startsWith('Clip ')) {
     const hash = await sha256(auth.slice(5).trim());
-    const rows = await db(env, `upload_keys?key_hash=eq.${hash}&select=user_id`);
+    const rows = await db(env, `ethone_clip_keys?key_hash=eq.${hash}&select=user_id`);
     if (!rows.length) fail(401, 'clé invalide');
-    db(env, `upload_keys?key_hash=eq.${hash}`, { method: 'PATCH', body: JSON.stringify({ last_used: new Date().toISOString() }), headers: { prefer: 'return=minimal' } }).catch(() => {});
+    db(env, `ethone_clip_keys?key_hash=eq.${hash}`, { method: 'PATCH', body: JSON.stringify({ last_used: new Date().toISOString() }), headers: { prefer: 'return=minimal' } }).catch(() => {});
     return rows[0].user_id;
   }
   if (auth.startsWith('Bearer ')) {
@@ -126,13 +139,13 @@ async function api(req, env, url) {
   let m;
 
   if (p === '/me' && method === 'GET') {
-    const used = await db(env, 'rpc/clip_usage', { method: 'POST', body: JSON.stringify({ uid }) });
-    return json({ id: uid, used: Number(used || 0), quota: Number(env.QUOTA_BYTES) });
+    const s = await stats(env, uid);
+    return json({ id: uid, used: s.used, quota: s.quota, full: s.full });
   }
 
   // List own clips
   if (p === '/clips' && method === 'GET') {
-    const rows = await db(env, `clips?user_id=eq.${uid}&status=eq.ready&order=created_at.desc&limit=200`);
+    const rows = await db(env, `ethone_clips?user_id=eq.${uid}&status=eq.ready&order=created_at.desc&limit=200`);
     return json(await Promise.all(rows.map((c) => present(env, c))));
   }
 
@@ -141,16 +154,15 @@ async function api(req, env, url) {
     const b = await req.json();
     const size = Number(b.size);
     if (!(size > 0 && size <= MAX_CLIP)) fail(400, 'taille invalide');
-    const used = Number(await db(env, 'rpc/clip_usage', { method: 'POST', body: JSON.stringify({ uid }) }));
-    if (used + size > Number(env.QUOTA_BYTES)) fail(413, 'espace cloud plein');
+    checkRoom(env, await stats(env, uid), size);
     const clip = { id: newId(), user_id: uid, title: String(b.title || '').slice(0, 120), game: String(b.game || '').slice(0, 60), event: String(b.event || '').slice(0, 60), duration: Number(b.duration) || null, width: b.width | 0 || null, height: b.height | 0 || null, size, public: !!b.public };
     const up = await env.CLIPS.createMultipartUpload(objectKey(clip), { httpMetadata: { contentType: 'video/mp4' } });
-    await db(env, 'clips', { method: 'POST', body: JSON.stringify({ ...clip, upload_id: up.uploadId }) });
+    await db(env, 'ethone_clips', { method: 'POST', body: JSON.stringify({ ...clip, upload_id: up.uploadId }) });
     return json({ id: clip.id, partSize: PART_SIZE, parts: Math.ceil(size / PART_SIZE) }, 201);
   }
 
   if ((m = p.match(/^\/clips\/(\w+)(\/.*)?$/))) {
-    const [clip] = await db(env, `clips?id=eq.${m[1]}&user_id=eq.${uid}`);
+    const [clip] = await db(env, `ethone_clips?id=eq.${m[1]}&user_id=eq.${uid}`);
     if (!clip) fail(404, 'clip introuvable');
     const sub = m[2] || '';
     let k;
@@ -159,7 +171,7 @@ async function api(req, env, url) {
       if (clip.status !== 'uploading') fail(409, 'upload terminé');
       const n = Number(k[1]);
       const len = Number(req.headers.get('content-length'));
-      if (!(n >= 1 && n <= 10000) || !(len > 0 && len <= PART_SIZE)) fail(400, 'partie invalide');
+      if (!(n >= 1 && n <= Math.ceil(clip.size / PART_SIZE)) || !(len > 0 && len <= PART_SIZE)) fail(400, 'partie invalide');
       const part = await env.CLIPS.resumeMultipartUpload(objectKey(clip), clip.upload_id).uploadPart(n, req.body);
       return json({ partNumber: part.partNumber, etag: part.etag });
     }
@@ -168,7 +180,13 @@ async function api(req, env, url) {
       if (clip.status !== 'uploading') fail(409, 'upload terminé');
       const { parts } = await req.json();
       const obj = await env.CLIPS.resumeMultipartUpload(objectKey(clip), clip.upload_id).complete(parts);
-      const [row] = await db(env, `clips?id=eq.${clip.id}`, { method: 'PATCH', body: JSON.stringify({ status: 'ready', size: obj.size, upload_id: null }) });
+      if (obj.size > clip.size) {
+        // Plus gros qu'annoncé : le quota a été vérifié sur la taille annoncée.
+        await env.CLIPS.delete(objectKey(clip));
+        await db(env, `ethone_clips?id=eq.${clip.id}`, { method: 'DELETE', headers: { prefer: 'return=minimal' } });
+        fail(413, 'clip plus gros que la taille annoncée');
+      }
+      const [row] = await db(env, `ethone_clips?id=eq.${clip.id}`, { method: 'PATCH', body: JSON.stringify({ status: 'ready', size: obj.size, upload_id: null }) });
       return json(await present(env, row));
     }
 
@@ -176,7 +194,7 @@ async function api(req, env, url) {
       const len = Number(req.headers.get('content-length'));
       if (!(len > 0 && len <= 1024 * 1024)) fail(400, 'miniature trop lourde');
       await env.CLIPS.put(objectKey(clip).replace(/\.mp4$/, '.jpg'), req.body, { httpMetadata: { contentType: 'image/jpeg' } });
-      await db(env, `clips?id=eq.${clip.id}`, { method: 'PATCH', body: JSON.stringify({ has_thumb: true }), headers: { prefer: 'return=minimal' } });
+      await db(env, `ethone_clips?id=eq.${clip.id}`, { method: 'PATCH', body: JSON.stringify({ has_thumb: true }), headers: { prefer: 'return=minimal' } });
       return json({ ok: true });
     }
 
@@ -185,30 +203,31 @@ async function api(req, env, url) {
       const patch = {};
       if ('title' in b) patch.title = String(b.title).slice(0, 120);
       if ('public' in b) patch.public = !!b.public;
-      const [row] = await db(env, `clips?id=eq.${clip.id}`, { method: 'PATCH', body: JSON.stringify(patch) });
+      const [row] = await db(env, `ethone_clips?id=eq.${clip.id}`, { method: 'PATCH', body: JSON.stringify(patch) });
       return json(await present(env, row));
     }
 
     if (sub === '' && method === 'DELETE') {
       if (clip.status === 'uploading' && clip.upload_id) await env.CLIPS.resumeMultipartUpload(objectKey(clip), clip.upload_id).abort().catch(() => {});
       await env.CLIPS.delete([objectKey(clip), objectKey(clip).replace(/\.mp4$/, '.jpg')]);
-      await db(env, `clips?id=eq.${clip.id}`, { method: 'DELETE', headers: { prefer: 'return=minimal' } });
+      await db(env, `ethone_clips?id=eq.${clip.id}`, { method: 'DELETE', headers: { prefer: 'return=minimal' } });
       return json({ ok: true });
     }
   }
 
   // Upload keys for the desktop app (shown once, stored hashed)
   if (p === '/keys' && method === 'GET') {
-    return json(await db(env, `upload_keys?user_id=eq.${uid}&select=key_hash,label,created_at,last_used&order=created_at.desc`));
+    return json(await db(env, `ethone_clip_keys?user_id=eq.${uid}&select=key_hash,label,created_at,last_used&order=created_at.desc`));
   }
   if (p === '/keys' && method === 'POST') {
     const b = await req.json().catch(() => ({}));
+    if ((await stats(env, uid)).full) fail(403, `Le cloud gratuit est limité à ${env.MAX_ACCOUNTS} comptes pour l'instant : réessaie plus tard`);
     const key = `ec_${newId(32)}`;
-    await db(env, 'upload_keys', { method: 'POST', body: JSON.stringify({ key_hash: await sha256(key), user_id: uid, label: String(b.label || 'Mon PC').slice(0, 40) }), headers: { prefer: 'return=minimal' } });
+    await db(env, 'ethone_clip_keys', { method: 'POST', body: JSON.stringify({ key_hash: await sha256(key), user_id: uid, label: String(b.label || 'Mon PC').slice(0, 40) }), headers: { prefer: 'return=minimal' } });
     return json({ key }, 201);
   }
   if ((m = p.match(/^\/keys\/([0-9a-f]{64})$/)) && method === 'DELETE') {
-    await db(env, `upload_keys?key_hash=eq.${m[1]}&user_id=eq.${uid}`, { method: 'DELETE', headers: { prefer: 'return=minimal' } });
+    await db(env, `ethone_clip_keys?key_hash=eq.${m[1]}&user_id=eq.${uid}`, { method: 'DELETE', headers: { prefer: 'return=minimal' } });
     return json({ ok: true });
   }
 
@@ -218,7 +237,7 @@ async function api(req, env, url) {
 /* ---------- Media ---------- */
 
 async function publicOrSigned(env, url, kind, id) {
-  const [clip] = await db(env, `clips?id=eq.${id}&status=eq.ready&select=id,user_id,public,title,game,event,width,height,duration,views,has_thumb,created_at`);
+  const [clip] = await db(env, `ethone_clips?id=eq.${id}&status=eq.ready&select=id,user_id,public,title,game,event,width,height,duration,views,has_thumb,created_at`);
   if (!clip) return null;
   if (!clip.public && !(await signatureOk(env, kind, id, url))) return null;
   return clip;
@@ -227,6 +246,16 @@ async function publicOrSigned(env, url, kind, id) {
 async function video(req, env, url, id, ctx) {
   const clip = await publicOrSigned(env, url, 'v', id);
   if (!clip) return new Response('Clip introuvable', { status: 404 });
+  // Clips publics : servis depuis le cache Cloudflare, pour ne pas relire R2 à chaque vue.
+  const cacheKey = new Request(`${url.origin}/v/${clip.id}.mp4`, { headers: req.headers.has('range') ? { range: req.headers.get('range') } : {} });
+  const cacheable = clip.public && !url.searchParams.has('dl') && req.method === 'GET';
+  // Une vue = le début de la lecture (sans Range, ou Range depuis l'octet 0).
+  const range = req.headers.get('range');
+  if (clip.public && (!range || /^bytes=0-/.test(range))) ctx.waitUntil(db(env, 'rpc/ethone_clip_view', { method: 'POST', body: JSON.stringify({ cid: clip.id }) }).catch(() => {}));
+  if (cacheable) {
+    const hit = await caches.default.match(cacheKey);
+    if (hit) return hit;
+  }
   const obj = await env.CLIPS.get(objectKey(clip), { range: req.headers, onlyIf: req.headers });
   if (!obj) return new Response('Clip introuvable', { status: 404 });
   const headers = new Headers();
@@ -242,11 +271,26 @@ async function video(req, env, url, id, ctx) {
     const length = r.length ?? obj.size - offset;
     headers.set('content-range', `bytes ${offset}-${offset + length - 1}/${obj.size}`);
     headers.set('content-length', String(length));
+    if (cacheable && obj.size <= CACHE_MAX) ctx.waitUntil(fillCache(env, clip, url, headers));
     return new Response(obj.body, { status: 206, headers });
   }
   headers.set('content-length', String(obj.size));
-  if (clip.public) ctx.waitUntil(db(env, 'rpc/clip_view', { method: 'POST', body: JSON.stringify({ cid: clip.id }) }).catch(() => {}));
+  if (cacheable && obj.size <= CACHE_MAX) {
+    const [a, b] = obj.body.tee();
+    ctx.waitUntil(caches.default.put(new Request(`${url.origin}/v/${clip.id}.mp4`), new Response(b, { headers })));
+    return new Response(a, { headers });
+  }
   return new Response(obj.body, { headers });
+}
+
+// Les lecteurs vidéo ne demandent que des morceaux : on met le fichier entier en cache une fois.
+async function fillCache(env, clip, url, partial) {
+  const full = await env.CLIPS.get(objectKey(clip));
+  if (!full) return;
+  const headers = new Headers(partial);
+  headers.delete('content-range');
+  headers.set('content-length', String(full.size));
+  await caches.default.put(new Request(`${url.origin}/v/${clip.id}.mp4`), new Response(full.body, { headers }));
 }
 
 async function thumb(env, url, id) {
@@ -259,7 +303,7 @@ async function thumb(env, url, id) {
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 
 async function sharePage(env, url, id) {
-  const [clip] = await db(env, `clips?id=eq.${id}&status=eq.ready&public=eq.true&select=id,title,game,event,width,height,duration,views,has_thumb,created_at`);
+  const [clip] = await db(env, `ethone_clips?id=eq.${id}&status=eq.ready&public=eq.true&select=id,title,game,event,width,height,duration,views,has_thumb,created_at`);
   if (!clip) {
     const res = await env.ASSETS.fetch(new Request(new URL('/404.html', url)));
     return new Response(res.body, { status: 404, headers: res.headers });
@@ -311,6 +355,14 @@ async function sharePage(env, url, id) {
         <a class="button primary" href="/v/${clip.id}.mp4?dl">Télécharger</a>
       </div>
     </div>
+    <aside class="promo">
+      <img src="/icons/clip.svg" alt="" width="44" height="44">
+      <div>
+        <strong>Tes meilleurs moments, clippés tout seuls.</strong>
+        <p class="muted">Ethone Clip garde les dernières minutes de ta partie et sauve tes kills, aces et buts sans que tu touches à rien. Gratuit, sans filigrane.</p>
+      </div>
+      <a class="button primary" href="/#telecharger">Télécharger Clip</a>
+    </aside>
   </main>
   <footer class="footer"><div><img src="/icons/clip.svg" alt="" width="22" height="22"><span>Clippé avec Ethone Clip</span></div><nav><a href="/">Découvrir Clip</a><a href="/confidentialite">Confidentialité</a></nav></footer>
 </body>

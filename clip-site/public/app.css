@@ -91,6 +91,9 @@
 .share-title { font-size: clamp(2rem, 4.6vw, 3.4rem); line-height: 1; letter-spacing: -0.04em; }
 .share-meta p.muted { margin: 10px 0 0; }
 .share-meta .cta { margin: 0; }
+.promo { display: flex; align-items: center; gap: 18px; margin-top: 36px; padding: 20px 22px; border: 1px solid var(--line); border-radius: 18px; background: var(--surface); flex-wrap: wrap; }
+.promo > div { flex: 1 1 260px; }
+.promo p.muted { margin: 6px 0 0; }
 
 @media (max-width: 860px) {
   .link-app { grid-template-columns: 1fr; padding: 24px; }

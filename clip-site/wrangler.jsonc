@@ -6,14 +6,17 @@
     "directory": "public",
     "binding": "ASSETS",
     "not_found_handling": "404-page",
-    "run_worker_first": ["/api/*", "/v/*", "/t/*", "/c/*", "/app"]
+    "run_worker_first": ["/api/*", "/v/*", "/t/*", "/c/*"]
   },
   "r2_buckets": [{ "binding": "CLIPS", "bucket_name": "ethone-clips" }],
   "vars": {
-    // Remplis avec ton projet Supabase (clé publishable, pas la service key)
-    "SUPABASE_URL": "https://VOTRE-PROJET.supabase.co",
-    "SUPABASE_ANON_KEY": "sb_publishable_...",
-    "QUOTA_BYTES": "5368709120"
+    // Projet Supabase des comptes Ethone (clé publishable, publique)
+    "SUPABASE_URL": "https://bvgifyzhpzkbrwdjrqsg.supabase.co",
+    "SUPABASE_ANON_KEY": "sb_publishable_X_UNS5fzoCrNat8OJ6jCGA_iDA0PUB_",
+    "QUOTA_BYTES": "2147483648",
+    // Offre gratuite R2 = 10 Go : 10 comptes cloud max, 9 Gio de clips au total (marge pour les miniatures)
+    "MAX_ACCOUNTS": "10",
+    "TOTAL_BYTES": "9663676416"
   },
   // Secrets : npx wrangler secret put SUPABASE_SERVICE_KEY / SIGNING_KEY
   "routes": [{ "pattern": "clip.ethone.dev", "custom_domain": true }]

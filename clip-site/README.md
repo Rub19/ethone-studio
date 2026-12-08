@@ -5,8 +5,9 @@ Les vidéos sont dans R2 (sortie de données gratuite) ; les comptes et les info
 
 ## Mise en route
 
-1. **Supabase** : crée un projet, exécute `supabase/schema.sql`, active les connexions Discord et e-mail
-   (Authentication › Providers) et ajoute `https://clip.ethone.dev/app` aux URL de redirection.
+1. **Supabase** : projet des comptes Ethone (`bvgifyzhpzkbrwdjrqsg`), tables `ethone_clips` et `ethone_clip_keys`
+   (`supabase/schema.sql`, déjà appliqué). Ajoute `https://clip.ethone.dev/app` aux URL de redirection
+   (Authentication › URL Configuration).
 2. **R2** : `npx wrangler r2 bucket create ethone-clips`.
 3. **Variables** : dans `wrangler.jsonc`, `SUPABASE_URL` et `SUPABASE_ANON_KEY` (clé publishable).
 4. **Secrets** :

@@ -2,6 +2,7 @@
 import { themeToggle } from '/shared.js';
 
 const KEY = 'ethone-clip-session';
+const CONNECT = 'ethone-clip-connect';
 const $ = (id) => document.getElementById(id);
 let cfg;
 let clips = [];
@@ -156,7 +157,8 @@ function wire() {
   $('new-key').addEventListener('click', async () => {
     const label = prompt('Nom de ce PC', 'Mon PC');
     if (label === null) return;
-    const { key } = await api('/keys', { method: 'POST', body: JSON.stringify({ label }) });
+    let key;
+    try { ({ key } = await api('/keys', { method: 'POST', body: JSON.stringify({ label }) })); } catch (e) { alert(e.message); return; }
     $('new-key-value').textContent = key;
     $('open-in-app').href = `ethone-clip://link?key=${encodeURIComponent(key)}&server=${encodeURIComponent(location.origin)}`;
     $('new-key-box').hidden = false;
@@ -178,9 +180,36 @@ function wire() {
   themeToggle();
   cfg = await fetch('/api/config').then((r) => r.json());
   wire();
+  // Venu de « Se connecter » dans l'app : on garde le nom du PC 30 min, le temps de la connexion
+  // (Discord dans cet onglet, ou lien e-mail qui s'ouvre dans un autre).
+  const pc = new URLSearchParams(location.search).get('connect');
+  if (pc) { try { localStorage.setItem(CONNECT, JSON.stringify({ pc: pc.slice(0, 40), at: Date.now() })); } catch {} history.replaceState(null, '', location.pathname); }
   const fresh = fromHash();
   if (fresh) save(fresh);
   const s = await session();
   show(!!s);
   if (s) refresh().catch((e) => console.error(e));
+  const pending = s && pendingConnect();
+  if (pending) linkApp(pending);
 })();
+
+// Crée la clé de ce PC et la renvoie à l'app par ethone-clip://, comme « Ouvrir dans Medal ».
+function pendingConnect() {
+  try {
+    const p = JSON.parse(localStorage.getItem(CONNECT));
+    localStorage.removeItem(CONNECT);
+    return p && Date.now() - p.at < 30 * 60 * 1000 ? p.pc : null;
+  } catch { return null; }
+}
+
+async function linkApp(label) {
+  let key;
+  try { ({ key } = await api('/keys', { method: 'POST', body: JSON.stringify({ label }) })); } catch (e) { alert(e.message); return; }
+  const link = `ethone-clip://link?key=${encodeURIComponent(key)}&server=${encodeURIComponent(location.origin)}`;
+  $('new-key-value').textContent = key;
+  $('open-in-app').href = link;
+  $('new-key-box').hidden = false;
+  $('new-key-box').scrollIntoView({ block: 'center' });
+  location.href = link;
+  renderKeys(await api('/keys'));
+}
