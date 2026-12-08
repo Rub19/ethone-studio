@@ -1,11 +1,17 @@
 # Nouveautés Ethone Studio
 
-Version **0.10.3**. Les installateurs (Pixel-Setup.exe…) sont téléchargeables sur [studio.ethone.dev](https://studio.ethone.dev) et sur la page des versions GitHub du projet.
+Version **0.11.0**. Les installateurs (Pixel-Setup.exe…) sont téléchargeables sur [studio.ethone.dev](https://studio.ethone.dev) et sur la page des versions GitHub du projet.
 
-## Prochaine version
+## 0.11.0
 
-- **Nouvelle app : Clip.** Replay et auto-clip pour Valorant, League of Legends, Fortnite, CS2, Dota 2, Rocket League, Apex et Overwatch. Les dernières minutes restent en mémoire, encodées par la carte graphique (NVENC, AMF, Quick Sync) ; rien n'est écrit sur le disque avant un clip. Clips automatiques sur les kills, aces et victoires, ou au raccourci (Alt+F10 / Alt+F11).
-- **clip.ethone.dev** : le site de Clip, avec un cloud facultatif pour partager un clip d'un lien.
+- **Nouvelle app : Clip.** Replay et auto-clip pour tes jeux. Les dernières minutes restent en mémoire, encodées par la carte graphique (NVENC, AMF, Quick Sync) ; rien n'est écrit sur le disque avant un clip. Clips automatiques sur les kills, aces, buts et victoires, ou au raccourci (Alt+F10).
+- **40 jeux reconnus** : League of Legends, CS2, Dota 2 et Rocket League par leur API officielle ; Valorant, Fortnite, Apex, Overwatch, Deadlock, The Finals, Battlefield, EA FC, Elden Ring, Street Fighter 6, Tekken 8, Tarkov, ARC Raiders, Helldivers 2 et bien d'autres à l'écran.
+- **N'importe quelle app** : « Fenêtre ouverte… » dans Jeux fait suivre un programme ouvert, même si ce n'est pas un jeu.
+- **Éditeur** : rognage sur la pellicule, recadrage 9:16 / 1:1, volume par piste (jeu, voix, micro).
+- **Partage sans filigrane** : « Copier pour Discord » (moins de 10 Mo, à coller), TikTok (vertical 1080×1920) et YouTube (Shorts en 9:16), avec leur page d'envoi ouverte.
+- **Micro** : suppression de bruit RNNoise, seuil de silence, et « Voix améliorée » qui garde ta voix au même volume.
+- **Cloud clip.ethone.dev** : « Se connecter » dans Clip, connexion Discord, et ton PC est relié tout seul. 2 Go gratuits par compte, liens de partage avec aperçu dans Discord.
+- **Outil MCP `clip`** : un assistant IA peut lire l'état de Clip, sauver un clip, lister les clips et en regarder une image.
 
 ## 0.10.3
 
