@@ -11,6 +11,7 @@ pub struct Gray {
 }
 
 /// BGRA (comme GDI le donne) → gris réduit d'un facteur `step`.
+#[cfg(test)]
 pub fn gray(bgra: &[u8], w: usize, h: usize, stride: usize, step: usize) -> Gray {
     let (gw, gh) = (w / step, h / step);
     let mut px = Vec::with_capacity(gw * gh);
@@ -28,6 +29,38 @@ pub fn gray(bgra: &[u8], w: usize, h: usize, stride: usize, step: usize) -> Gray
         }
     }
     Gray { w: gw, h: gh, px }
+}
+
+/// Zone `roi` (fractions) d'une image grise `w` × `h`, en pixels entiers : x, y, largeur, hauteur.
+pub fn rect(w: usize, h: usize, roi: [f32; 4]) -> (usize, usize, usize, usize) {
+    let x = ((roi[0].clamp(0.0, 0.98) * w as f32) as usize).min(w - 1);
+    let y = ((roi[1].clamp(0.0, 0.98) * h as f32) as usize).min(h - 1);
+    let cw = ((roi[2] * w as f32) as usize).clamp(1, w - x);
+    let ch = ((roi[3] * h as f32) as usize).clamp(1, h - y);
+    (x, y, cw, ch)
+}
+
+/// Découpe `roi` d'une image grise et la ramène à `ow` × `oh` (moyenne par case).
+pub fn crop(px: &[u8], w: usize, h: usize, roi: [f32; 4], ow: usize, oh: usize) -> Gray {
+    let (x0, y0, cw, ch) = rect(w, h, roi);
+    let mut out = Vec::with_capacity(ow * oh);
+    for oy in 0..oh {
+        let (ya, yb) = (y0 + oy * ch / oh, y0 + ((oy + 1) * ch / oh).max(oy * ch / oh + 1));
+        for ox in 0..ow {
+            let (xa, xb) = (x0 + ox * cw / ow, x0 + ((ox + 1) * cw / ow).max(ox * cw / ow + 1));
+            let mut acc = 0u32;
+            for y in ya..yb.min(h) {
+                acc += px[y * w + xa..xb.min(w)].iter().map(|&v| u32::from(v)).sum::<u32>();
+            }
+            out.push(acc as f32 / ((yb - ya) * (xb - xa)).max(1) as f32);
+        }
+    }
+    Gray { w: ow, h: oh, px: out }
+}
+
+/// BGRA → gris 8 bits, même taille.
+pub fn luma(bgra: &[u8]) -> Vec<u8> {
+    bgra.chunks_exact(4).map(|p| ((29 * u32::from(p[0]) + 150 * u32::from(p[1]) + 77 * u32::from(p[2])) >> 8) as u8).collect()
 }
 
 /// Norme du gradient (Sobel simplifié).
@@ -84,6 +117,59 @@ impl Trigger {
             self.last = Some(now);
         }
         fire
+    }
+}
+
+/// Calibration automatique : une bannière de kill est un motif qui surgit dans la zone puis revient
+/// à l'identique. Quand le même motif est apparu `NEED` fois, il devient le modèle.
+#[derive(Default)]
+pub struct AutoLearn {
+    base: f32,
+    prev: Option<Gray>,
+    /// Images à attendre avant de prendre l'échantillon (la bannière finit de s'animer).
+    countdown: Option<u8>,
+    quiet_until: Option<std::time::Instant>,
+    cands: Vec<(Gray, u8)>,
+}
+
+impl AutoLearn {
+    pub const NEED: u8 = 3;
+
+    pub fn feed(&mut self, f: &Gray, now: std::time::Instant) -> Option<Gray> {
+        let energy = f.px.iter().sum::<f32>() / f.px.len().max(1) as f32;
+        let changed = self.prev.as_ref().is_none_or(|p| ncc(p, f) < 0.6);
+        self.prev = Some(f.clone());
+        if let Some(n) = self.countdown {
+            if n > 0 {
+                self.countdown = Some(n - 1);
+                return None;
+            }
+            self.countdown = None;
+            return if energy > self.base * 1.3 { self.sample(f) } else { None };
+        }
+        let quiet = self.quiet_until.is_some_and(|t| now < t);
+        if self.base > 0.0 && !quiet && changed && energy > self.base * 1.5 + 2.0 {
+            self.countdown = Some(1);
+            self.quiet_until = Some(now + std::time::Duration::from_millis(2500));
+            return None;
+        }
+        self.base = if self.base == 0.0 { energy } else { self.base * 0.95 + energy * 0.05 };
+        None
+    }
+
+    fn sample(&mut self, f: &Gray) -> Option<Gray> {
+        if let Some(c) = self.cands.iter_mut().find(|(g, _)| ncc(g, f) > 0.8) {
+            c.1 += 1;
+            return (c.1 >= Self::NEED).then(|| c.0.clone());
+        }
+        if self.cands.len() >= 12 {
+            // On oublie le motif le moins vu.
+            if let Some(i) = self.cands.iter().enumerate().min_by_key(|(_, c)| c.1).map(|(i, _)| i) {
+                self.cands.remove(i);
+            }
+        }
+        self.cands.push((f.clone(), 1));
+        None
     }
 }
 
@@ -159,6 +245,31 @@ mod tests {
         assert!(!tr.update(0.9, 0.8, ms(1000)), "délai");
         assert!(!tr.update(0.2, 0.8, ms(1300)));
         assert!(tr.update(0.9, 0.8, ms(1500)));
+    }
+
+    #[test]
+    fn learns_a_banner_that_comes_back() {
+        let t0 = Instant::now();
+        let mut l = AutoLearn::default();
+        let frame = |bg: u8, with: bool| edges(&gray(&banner(bg, with), 64, 32, 64 * 4, 1));
+        let mut ms = 0u64;
+        let mut learned = None;
+        for kill in 0..3u8 {
+            for k in 0..12u8 {
+                ms += 250;
+                assert!(l.feed(&frame(30 + k % 3, false), t0 + Duration::from_millis(ms)).is_none());
+            }
+            for _ in 0..4 {
+                ms += 250;
+                if let Some(t) = l.feed(&frame(30 + kill, true), t0 + Duration::from_millis(ms)) {
+                    learned = Some((kill, t));
+                }
+            }
+        }
+        let (kill, t) = learned.expect("modèle appris");
+        assert_eq!(kill, 2, "au troisième passage");
+        assert!(ncc(&t, &frame(80, true)) > 0.7);
+        assert!(ncc(&t, &frame(80, false)) < 0.3);
     }
 
     #[test]

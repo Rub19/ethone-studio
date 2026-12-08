@@ -144,8 +144,10 @@ impl PcmRing {
         for s in samples {
             self.data.push_back((s.clamp(-1.0, 1.0) * 32767.0) as i16);
         }
-        let extra = self.data.len().saturating_sub(self.cap);
-        self.data.drain(..extra);
+        if self.data.len() > self.cap {
+            let extra = self.data.len() - self.cap;
+            self.data.drain(..extra);
+        }
         self.end = Some(now);
     }
 
@@ -170,25 +172,31 @@ impl PcmRing {
     }
 }
 
+/// Écrit un fichier WAV 16 bits directement dans un flux (sans tampon intermédiaire).
+pub fn write_wav(mut w: impl std::io::Write, samples: &[i16], rate: u32, channels: u16) -> std::io::Result<()> {
+    let data_len = (samples.len() * 2) as u32;
+    w.write_all(b"RIFF")?;
+    w.write_all(&(36 + data_len).to_le_bytes())?;
+    w.write_all(b"WAVEfmt ")?;
+    w.write_all(&16u32.to_le_bytes())?;
+    w.write_all(&1u16.to_le_bytes())?;
+    w.write_all(&channels.to_le_bytes())?;
+    w.write_all(&rate.to_le_bytes())?;
+    w.write_all(&(rate * u32::from(channels) * 2).to_le_bytes())?;
+    w.write_all(&(channels * 2).to_le_bytes())?;
+    w.write_all(&16u16.to_le_bytes())?;
+    w.write_all(b"data")?;
+    w.write_all(&data_len.to_le_bytes())?;
+    for s in samples {
+        w.write_all(&s.to_le_bytes())?;
+    }
+    Ok(())
+}
+
 /// Fichier WAV 16 bits à partir d'échantillons entrelacés.
 pub fn wav(samples: &[i16], rate: u32, channels: u16) -> Vec<u8> {
-    let data_len = (samples.len() * 2) as u32;
-    let mut v = Vec::with_capacity(44 + data_len as usize);
-    v.extend_from_slice(b"RIFF");
-    v.extend_from_slice(&(36 + data_len).to_le_bytes());
-    v.extend_from_slice(b"WAVEfmt ");
-    v.extend_from_slice(&16u32.to_le_bytes());
-    v.extend_from_slice(&1u16.to_le_bytes());
-    v.extend_from_slice(&channels.to_le_bytes());
-    v.extend_from_slice(&rate.to_le_bytes());
-    v.extend_from_slice(&(rate * u32::from(channels) * 2).to_le_bytes());
-    v.extend_from_slice(&(channels * 2).to_le_bytes());
-    v.extend_from_slice(&16u16.to_le_bytes());
-    v.extend_from_slice(b"data");
-    v.extend_from_slice(&data_len.to_le_bytes());
-    for s in samples {
-        v.extend_from_slice(&s.to_le_bytes());
-    }
+    let mut v = Vec::with_capacity(44 + samples.len() * 2);
+    let _ = write_wav(&mut v, samples, rate, channels);
     v
 }
 

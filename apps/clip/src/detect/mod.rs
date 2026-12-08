@@ -3,6 +3,7 @@
 
 pub mod gsi;
 pub mod lol;
+pub mod ocr;
 pub mod rl;
 pub mod screen;
 

@@ -14,6 +14,8 @@ pub struct Status {
     /// "veille", "prepare", "enregistre", "erreur"
     pub state: String,
     pub game: Option<String>,
+    /// Jeu reconnu automatiquement (hors de la liste).
+    pub auto_game: bool,
     pub buffered_secs: f32,
     pub buffer_mb: f32,
     pub encoder: String,
@@ -23,6 +25,10 @@ pub struct Status {
     pub last_clip: Option<String>,
     pub clips_session: u32,
     pub uploads_pending: u32,
+    pub mic_level: f32,
+    pub game_level: f32,
+    pub discord_level: f32,
+    pub active_tracks: Vec<String>,
     pub version: String,
 }
 
@@ -30,6 +36,7 @@ pub struct Status {
 pub enum Command {
     Status,
     Reload,
+    RetryPrep,
     /// Garder les N dernières secondes.
     Clip(u32),
     Mark,
@@ -43,6 +50,7 @@ impl Command {
         Some(match head {
             "STATUS" => Command::Status,
             "RELOAD" => Command::Reload,
+            "RETRY_PREP" => Command::RetryPrep,
             "CLIP" => Command::Clip(rest.trim().parse().ok().filter(|s| (5..=600).contains(s))?),
             "MARK" => Command::Mark,
             "UPLOAD" if !rest.is_empty() => Command::Upload(rest.to_string()),
@@ -55,6 +63,7 @@ impl Command {
         match self {
             Command::Status => "STATUS".into(),
             Command::Reload => "RELOAD".into(),
+            Command::RetryPrep => "RETRY_PREP".into(),
             Command::Clip(s) => format!("CLIP {s}"),
             Command::Mark => "MARK".into(),
             Command::Upload(p) => format!("UPLOAD {p}"),
@@ -107,7 +116,7 @@ mod tests {
         assert_eq!(Command::parse("CLIP 2"), None);
         assert_eq!(Command::parse("UPLOAD C:\\a b.mp4"), Some(Command::Upload("C:\\a b.mp4".into())));
         assert_eq!(Command::parse("NOPE"), None);
-        for c in [Command::Status, Command::Reload, Command::Clip(45), Command::Mark, Command::Quit] {
+        for c in [Command::Status, Command::Reload, Command::RetryPrep, Command::Clip(45), Command::Mark, Command::Quit] {
             assert_eq!(Command::parse(&c.line()), Some(c));
         }
     }

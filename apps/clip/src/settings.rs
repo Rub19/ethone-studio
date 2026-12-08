@@ -10,7 +10,10 @@ pub const FPS: [u32; 4] = [30, 60, 120, 144];
 pub const CODECS: [&str; 4] = ["Automatique", "H.264", "HEVC", "AV1"];
 pub const ENCODERS: [&str; 4] = ["Automatique", "NVIDIA NVENC", "AMD AMF", "Intel Quick Sync"];
 pub const RECORD_MODES: [&str; 2] = ["Seulement en jeu", "Toujours"];
+pub const CAPTURE_MODES: [&str; 2] = ["Fenêtre du jeu", "Écran complet"];
 pub const UPLOAD_MODES: [&str; 3] = ["Après la partie", "À la main", "Jamais"];
+pub const THEMES: [&str; 3] = ["Régie", "Néon", "Clair"];
+pub const DEFAULT_CHAT_APPS: [&str; 4] = ["Discord.exe", "DiscordPTB.exe", "DiscordCanary.exe", "TeamSpeak.exe"];
 
 #[derive(Clone, Debug, Serialize, Deserialize, PartialEq)]
 #[serde(default)]
@@ -21,11 +24,16 @@ pub struct Hotkeys {
     pub long_secs: u32,
     pub marker: String,
     pub calibrate: String,
+    pub screenshot: String,
+    /// Coupe ou rouvre le micro.
+    pub mic_mute: String,
+    /// Touche à maintenir pour parler, quand le micro est en appuyer-pour-parler.
+    pub ptt: String,
 }
 
 impl Default for Hotkeys {
     fn default() -> Self {
-        Self { short: "Alt+F10".into(), short_secs: 30, long: "Alt+F11".into(), long_secs: 120, marker: "Alt+F9".into(), calibrate: "Ctrl+Alt+F9".into() }
+        Self { short: "Alt+F10".into(), short_secs: 30, long: "Alt+F11".into(), long_secs: 120, marker: "Alt+F9".into(), calibrate: "Ctrl+Alt+F9".into(), screenshot: "Alt+F12".into(), mic_mute: "Ctrl+Alt+M".into(), ptt: "V".into() }
     }
 }
 
@@ -33,6 +41,8 @@ impl Default for Hotkeys {
 #[serde(default)]
 pub struct GameSettings {
     pub enabled: bool,
+    /// Active ou désactive les clips automatiques (l'enregistrement et les raccourcis restent actifs).
+    pub auto_clip: bool,
     /// Événements à clipper, par identifiant (voir `games::GAMES`). Absent = valeur par défaut du jeu.
     pub events: BTreeMap<String, bool>,
     /// Zone surveillée pour la détection à l'écran : x, y, largeur, hauteur en fractions de l'écran.
@@ -41,11 +51,23 @@ pub struct GameSettings {
     pub sensitivity: f32,
     /// Pseudo en jeu, pour les API qui listent tous les joueurs (Rocket League).
     pub player: String,
+    /// Durées personnalisées avant/après l'action pour ce jeu (`None` = valeur globale).
+    pub before_secs: Option<u32>,
+    pub after_secs: Option<u32>,
 }
 
 impl Default for GameSettings {
     fn default() -> Self {
-        Self { enabled: true, events: BTreeMap::new(), roi: None, sensitivity: 0.82, player: String::new() }
+        Self {
+            enabled: true,
+            auto_clip: true,
+            events: BTreeMap::new(),
+            roi: None,
+            sensitivity: 0.82,
+            player: String::new(),
+            before_secs: None,
+            after_secs: None,
+        }
     }
 }
 
@@ -84,16 +106,52 @@ pub struct Settings {
     pub codec: u8,
     pub encoder: u8,
     pub bitrate_mbps: u32,
+    /// Index dans `CAPTURE_MODES` : 0 = fenêtre du jeu (gfxcapture), 1 = écran complet (ddagrab).
+    pub capture_mode: u8,
     /// Écran capturé (0 = principal).
     pub monitor: u32,
+    pub capture_cursor: bool,
+    /// Repli CPU (`libx264`) si aucun encodeur GPU n'est disponible.
+    pub software_fallback: bool,
     pub audio_game: bool,
+    /// Tout le son du PC dans la piste « Jeu » (musique, navigateur…), le chat vocal restant à part.
+    pub audio_whole_pc: bool,
+    pub audio_discord: bool,
     pub audio_mic: bool,
-    /// Jeu et micro sur deux pistes au lieu d'un mélange.
+    /// Volume de chaque son dans le clip (1 = 100 %).
+    pub vol_game: f32,
+    pub vol_discord: f32,
+    pub vol_mic: f32,
+    /// Exécutables de chat vocal capturés séparément du jeu.
+    pub chat_apps: Vec<String>,
+    /// Suppression de bruit IA (RNNoise) sur le micro.
+    pub mic_denoise: bool,
+    /// Seuil du noise gate micro en dBFS (-80 = désactivé).
+    pub mic_gate_db: f32,
+    /// Gain micro en dB (-12 à +18).
+    pub mic_gain_db: f32,
+    /// Niveleur de voix sur le micro.
+    pub mic_enhance: bool,
+    /// Jeu, Discord et micro sur des pistes séparées au lieu d'un mélange.
     pub separate_tracks: bool,
+    /// Identifiant Windows du micro ; vide = micro par défaut.
+    pub mic_device: String,
+    /// Le micro n'enregistre que pendant l'appui sur `hotkeys.ptt`.
+    pub mic_ptt: bool,
+    /// Notification par-dessus le jeu quand un clip ou une capture est enregistré.
+    pub overlay: bool,
+    /// Garde aussi la partie entière, avec ses moments pour sauter de l'un à l'autre.
+    pub full_match: bool,
+    /// À la fin de la partie, ses clips mis bout à bout dans une seule vidéo.
+    pub montage: bool,
+    /// Index dans `THEMES`.
+    pub theme: u8,
     pub hotkeys: Hotkeys,
     pub games: BTreeMap<String, GameSettings>,
     /// Exécutables supplémentaires à traiter comme des jeux (raccourcis seulement).
     pub extra_games: Vec<String>,
+    /// Reconnaît aussi les jeux hors liste : plein écran et installés par une boutique (Steam, Epic…).
+    pub auto_detect: bool,
     pub output_dir: Option<PathBuf>,
     /// {jeu} {date} {heure} {evenement}
     pub name_pattern: String,
@@ -117,13 +175,33 @@ impl Default for Settings {
             codec: 0,
             encoder: 0,
             bitrate_mbps: 15,
+            capture_mode: 0,
             monitor: 0,
+            capture_cursor: true,
+            software_fallback: true,
             audio_game: true,
+            audio_whole_pc: false,
+            audio_discord: true,
             audio_mic: false,
+            vol_game: 1.0,
+            vol_discord: 1.0,
+            vol_mic: 1.0,
+            chat_apps: DEFAULT_CHAT_APPS.iter().map(|s| (*s).to_string()).collect(),
+            mic_denoise: true,
+            mic_gate_db: -55.0,
+            mic_gain_db: 0.0,
+            mic_enhance: true,
             separate_tracks: true,
+            mic_device: String::new(),
+            mic_ptt: false,
+            overlay: true,
+            full_match: false,
+            montage: true,
+            theme: 0,
             hotkeys: Hotkeys::default(),
             games: BTreeMap::new(),
             extra_games: Vec::new(),
+            auto_detect: true,
             output_dir: None,
             name_pattern: "{jeu} {date} {heure} {evenement}".into(),
             max_disk_gb: 50,
@@ -140,6 +218,11 @@ pub fn dir() -> PathBuf {
 
 fn path() -> PathBuf {
     dir().join("settings.json")
+}
+
+/// Date d'écriture du fichier, pour voir qu'un autre processus l'a changé.
+pub fn modified() -> Option<std::time::SystemTime> {
+    std::fs::metadata(path()).and_then(|m| m.modified()).ok()
 }
 
 impl Settings {
@@ -165,13 +248,21 @@ impl Settings {
     /// Un événement est-il à clipper pour ce jeu ?
     pub fn wants(&self, game: &str, event: &str) -> bool {
         let g = self.game(game);
-        g.enabled && g.events.get(event).copied().unwrap_or_else(|| crate::games::default_on(game, event))
+        g.enabled && g.auto_clip && g.events.get(event).copied().unwrap_or_else(|| crate::games::default_on(game, event))
     }
 
     /// Mémoire prise par le tampon vidéo, en Mo.
     pub fn buffer_mb(&self) -> u32 {
-        let audio = if self.audio_game { 192 } else { 0 } + if self.audio_mic { 96 } else { 0 }; // ko/s en PCM 16 bits
+        let audio = if self.audio_game { 192 } else { 0 } + if self.audio_discord { 192 } else { 0 } + if self.audio_mic { 96 } else { 0 }; // ko/s en PCM 16 bits
         (self.bitrate_mbps * 1000 / 8 + audio) * self.buffer_secs / 1000
+    }
+
+    pub fn effective_chat_apps(&self) -> Vec<&str> {
+        if self.chat_apps.is_empty() {
+            DEFAULT_CHAT_APPS.to_vec()
+        } else {
+            self.chat_apps.iter().map(String::as_str).collect()
+        }
     }
 
     /// Nom de fichier (sans extension) d'un clip.
@@ -246,7 +337,18 @@ mod tests {
 
     #[test]
     fn buffer_estimate() {
-        let s = Settings { bitrate_mbps: 16, buffer_secs: 100, audio_game: false, audio_mic: false, ..Default::default() };
+        let s = Settings { bitrate_mbps: 16, buffer_secs: 100, audio_game: false, audio_discord: false, audio_mic: false, ..Default::default() };
         assert_eq!(s.buffer_mb(), 200);
+        let with_audio = Settings { bitrate_mbps: 16, buffer_secs: 100, audio_game: true, audio_discord: true, audio_mic: true, ..Default::default() };
+        assert_eq!(with_audio.buffer_mb(), 248);
+    }
+
+    #[test]
+    fn per_game_auto_clip_gate() {
+        let mut s = Settings::default();
+        assert!(s.wants("lol", "kill"));
+        s.games.insert("lol".into(), GameSettings { auto_clip: false, ..Default::default() });
+        assert!(!s.wants("lol", "kill"));
+        assert!(s.wants("muck", "kill"), "un jeu hors liste est en auto-clip par défaut");
     }
 }

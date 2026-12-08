@@ -14,10 +14,15 @@ jobs:
       - uses: actions/checkout@v5
       - uses: dtolnay/rust-toolchain@stable
       - uses: Swatinem/rust-cache@v2
-      - name: FFmpeg (pour Clip)
+      - name: FFmpeg 9.1 (pour Clip)
         shell: pwsh
         run: |
-          Invoke-WebRequest https://www.gyan.dev/ffmpeg/builds/ffmpeg-release-essentials.zip -OutFile ff.zip
+          $url = "https://github.com/GyanD/codexffmpeg/releases/download/9.1/ffmpeg-9.1-essentials_build.zip"
+          Invoke-WebRequest $url -OutFile ff.zip
+          $zipHash = (Get-FileHash ff.zip -Algorithm SHA256).Hash.ToLower()
+          if ($zipHash -ne "b9bbbb3acece000cbeec994f856649354e52c773807841e78908374b24d658fd") {
+            throw "Empreinte FFmpeg 9.1 inattendue : $zipHash"
+          }
           Expand-Archive ff.zip ff
           New-Item -ItemType Directory ffdist -Force | Out-Null
           Copy-Item (Get-ChildItem ff -Recurse -Filter ffmpeg.exe | Select-Object -First 1).FullName ffdist/ffmpeg-windows-x64.exe

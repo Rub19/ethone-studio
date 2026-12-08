@@ -5,22 +5,32 @@ edition = "2024"
 
 [dependencies]
 image = { version = "0.25.10", default-features = false, features = ["png", "jpeg"] }
+nnnoiseless = { version = "0.5.2", default-features = false }
 serde = { version = "1.0.229", features = ["derive"] }
 serde_json = "1.0.154"
+sha2 = "0.11.1"
 studio-core = { version = "0.1.0", path = "../../crates/studio-core" }
 ureq = "3.5.1"
 
 [target.'cfg(windows)'.dependencies]
-cpal = "0.18.2"
 eframe = { version = "0.37", default-features = false, features = ["wgpu", "default_fonts"] }
 rfd = "0.18.0"
 studio-ui = { version = "0.1.0", path = "../../crates/studio-ui" }
+wasapi = "0.28.0"
 windows = { version = "0.62.2", features = [
+  "Foundation",
+  "Graphics_Imaging",
+  "Media_Ocr",
+  "Security_Cryptography",
+  "Storage_Streams",
   "Win32_Foundation",
+  "Win32_Graphics_Dwm",
   "Win32_Graphics_Gdi",
   "Win32_Media_Audio",
+  "Win32_Storage_FileSystem",
   "Win32_System_Diagnostics_ToolHelp",
   "Win32_System_LibraryLoader",
+  "Win32_System_Com",
   "Win32_System_Registry",
   "Win32_System_Threading",
   "Win32_System_Time",

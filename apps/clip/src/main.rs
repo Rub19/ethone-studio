@@ -4,14 +4,23 @@
 
 mod clipper;
 mod detect;
+mod editor;
 mod games;
+mod installed_games;
 mod ipc;
 mod library;
+mod mic_dsp;
 mod ring;
 mod settings;
 
 #[cfg(windows)]
 mod agent;
+#[cfg(windows)]
+mod icons;
+#[cfg(windows)]
+mod kit;
+#[cfg(windows)]
+mod player;
 #[cfg(windows)]
 mod tutos;
 #[cfg(windows)]
@@ -25,9 +34,16 @@ fn main() -> eframe::Result {
         return Ok(());
     }
     agent::win::register_protocol();
-    let mut page = ui::Page::Home;
-    if let Some(i) = args.iter().position(|a| a == "--link")
-        && let Some(url) = args.get(i + 1)
+    let link = args.iter().position(|a| a == "--link").and_then(|i| args.get(i + 1));
+    // Une seule interface : un lien ou le tray ramènent celle déjà ouverte, qui relit ses réglages.
+    if agent::win::focus_existing_ui() {
+        if let Some(url) = link {
+            ui::apply_link(url);
+        }
+        return Ok(());
+    }
+    let mut page = args.iter().position(|a| a == "--page").and_then(|i| args.get(i + 1)).and_then(|p| ui::Page::from_name(p)).unwrap_or(ui::Page::Home);
+    if let Some(url) = link
         && ui::apply_link(url)
     {
         page = ui::Page::Cloud;
