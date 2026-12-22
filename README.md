@@ -61,7 +61,7 @@ L'installation s'effectue pour ton compte Windows, sans droits administrateur (`
 - **`Ctrl+K`** : palette unifiée pour toutes les commandes, outils, looks et réglages, en français.
 - **`Ctrl+,`** : préférences (taille d'interface, couleur d'accent, arrondis, historique, options par app).
 - **Envoyer vers** : transfert direct des fichiers d'une application à l'autre en un clic.
-- **100 % hors ligne** : aucun compte ni cloud obligatoire (le cloud de Clip reste facultatif et désactivé par défaut). La seule IA intégrée, facultative et locale, sert uniquement au retrait de filigrane sur demande.
+- **100 % hors ligne** : aucun compte ni cloud obligatoire (le cloud de Clip reste facultatif et désactivé par défaut). L'IA est facultative et locale : retrait de filigrane et remplissage génératif de Pixel (modèle à télécharger à part, environ 7 Go).
 
 <br/>
 

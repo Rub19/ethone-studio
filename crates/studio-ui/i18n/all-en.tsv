@@ -1620,6 +1620,7 @@ Flèches : 1 px · Maj : 10 px	Arrows: 1 px · Shift: 10 px
 Focale	Focal length
 Folio · nouvel outil · document ou page courante	Folio · new tool · document or current page
 Fonction	Role
+Fonction en option : Pixel marche très bien sans. Le modèle se supprime ici quand tu veux.	Optional feature: Pixel works fine without it. You can delete the model here whenever you want.
 Fonction ou sujet	Role or topic
 Fond	Background
 Fond alterné	Alternating fill
@@ -1938,6 +1939,7 @@ Importer un SVG…	Place an SVG…
 Importer une image…	Place an image…
 Impossible d'ouvrir le PSD : {}	Could not open the PSD: {}
 Impossible d'ouvrir le projet : {}	Could not open the project: {}
+Impossible de supprimer le modèle : {}	Could not delete the model: {}
 Impression	Print
 Impression haute qualité	High-quality print
 Impression économique	Economy printing
@@ -3189,6 +3191,7 @@ Remplir…	Fill…
 Remplissage	Fill
 Remplissage génératif	Generative fill
 Remplissage génératif (IA)…	Generative fill (AI)…
+Remplissage génératif (IA, en option)…	Generative fill (AI, optional)…
 Remplit la sélection selon le contenu autour	Fills the selection from the surrounding content
 Rend le tracé irrégulier, façon dessin à la main	Makes the path irregular, hand-drawn style
 Rendre le PDF consultable (calque de texte invisible)	Make the PDF searchable (invisible text layer)
@@ -3648,6 +3651,7 @@ Supprimer le décalage (DC)	Remove DC offset
 Supprimer le décalage DC	Remove DC offset
 Supprimer le marqueur	Delete marker
 Supprimer le masque	Delete mask
+Supprimer le modèle ({} Go)…	Delete the model ({} GB)…
 Supprimer le plan actif	Delete active artboard
 Supprimer le préréglage	Delete preset
 Supprimer les commentaires de la page	Delete comments on this page
@@ -3660,6 +3664,7 @@ Supprimer tous les espaces vides	Remove all gaps
 Supprimer tous les marqueurs	Delete all markers
 Supprimer tous les repères	Delete all guides
 Supprimer toutes les images clés	Delete all keyframes
+Supprimer {} Go de ce PC ? Tu pourras retélécharger le modèle plus tard.	Delete {} GB from this PC? You can download the model again later.
 Sur 2 lignes	On 2 lines
 Sur 3 lignes	On 3 lines
 Sur 4 lignes	On 4 lines

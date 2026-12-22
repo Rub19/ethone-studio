@@ -1556,6 +1556,7 @@ Flèches : 1 px · Maj : 10 px	Frecce: 1 px · Maiusc: 10 px
 Focale	Focale
 Folio · nouvel outil · document ou page courante	Folio · nuovo strumento · documento o pagina corrente
 Fonction	Ruolo
+Fonction en option : Pixel marche très bien sans. Le modèle se supprime ici quand tu veux.	Funzione facoltativa: Pixel funziona benissimo anche senza. Puoi eliminare il modello da qui quando vuoi.
 Fonction ou sujet	Ruolo o argomento
 Fond	Sfondo
 Fond alterné	Riempimento alternato
@@ -1861,6 +1862,7 @@ Importer un SVG…	Posiziona un SVG…
 Importer une image…	Posiziona un'immagine…
 Impossible d'ouvrir le PSD : {}	Impossibile aprire il PSD: {}
 Impossible d'ouvrir le projet : {}	Impossibile aprire il progetto: {}
+Impossible de supprimer le modèle : {}	Impossibile eliminare il modello: {}
 Impression	Stampa
 Impression haute qualité	Stampa di alta qualità
 Impression économique	Stampa economica
@@ -3079,6 +3081,7 @@ Remplir…	Riempi…
 Remplissage	Riempimento
 Remplissage génératif	Riempimento generativo
 Remplissage génératif (IA)…	Riempimento generativo (IA)…
+Remplissage génératif (IA, en option)…	Riempimento generativo (IA, facoltativo)…
 Remplit la sélection selon le contenu autour	Riempie la selezione in base al contenuto circostante
 Rend le tracé irrégulier, façon dessin à la main	Rende il tracciato irregolare, stile disegno a mano
 Rendre le PDF consultable (calque de texte invisible)	Rendi il PDF ricercabile (livello di testo invisibile)
@@ -3529,6 +3532,7 @@ Supprimer le décalage (DC)	Rimuovi l'offset DC
 Supprimer le décalage DC	Rimuovi l'offset DC
 Supprimer le marqueur	Elimina marcatore
 Supprimer le masque	Elimina maschera
+Supprimer le modèle ({} Go)…	Elimina il modello ({} GB)…
 Supprimer le plan actif	Elimina la tavola attiva
 Supprimer le préréglage	Elimina predefinito
 Supprimer les commentaires de la page	Elimina i commenti di questa pagina
@@ -3541,6 +3545,7 @@ Supprimer tous les espaces vides	Rimuovi tutti gli spazi vuoti
 Supprimer tous les marqueurs	Elimina tutti i marcatori
 Supprimer tous les repères	Elimina tutte le guide
 Supprimer toutes les images clés	Elimina tutti i fotogrammi chiave
+Supprimer {} Go de ce PC ? Tu pourras retélécharger le modèle plus tard.	Eliminare {} GB da questo PC? Potrai riscaricare il modello più tardi.
 Sur 2 lignes	Su 2 righe
 Sur 3 lignes	Su 3 righe
 Sur 4 lignes	Su 4 righe

@@ -927,3 +927,8 @@ Choisis la variante la plus réussie (regarde bien les mains) : elle est ajouté
 Variante {}	Variant {}
 Variante {} sur {} · {} s	Variant {} of {} · {} s
 3 variantes à chaque fois ; relance pour en avoir d'autres.	3 variants each time; run again for more.
+Remplissage génératif (IA, en option)…	Generative fill (AI, optional)…
+Fonction en option : Pixel marche très bien sans. Le modèle se supprime ici quand tu veux.	Optional feature: Pixel works fine without it. You can delete the model here whenever you want.
+Supprimer {} Go de ce PC ? Tu pourras retélécharger le modèle plus tard.	Delete {} GB from this PC? You can download the model again later.
+Supprimer le modèle ({} Go)…	Delete the model ({} GB)…
+Impossible de supprimer le modèle : {}	Could not delete the model: {}

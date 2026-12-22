@@ -1556,6 +1556,7 @@ Flèches : 1 px · Maj : 10 px	Pfeiltasten: 1 px · Umschalt: 10 px
 Focale	Brennweite
 Folio · nouvel outil · document ou page courante	Folio · neues Werkzeug · Dokument oder aktuelle Seite
 Fonction	Funktion
+Fonction en option : Pixel marche très bien sans. Le modèle se supprime ici quand tu veux.	Optionale Funktion: Pixel läuft auch ohne sie einwandfrei. Du kannst das Modell hier jederzeit löschen.
 Fonction ou sujet	Funktion oder Thema
 Fond	Hintergrund
 Fond alterné	Abwechselnde Füllung
@@ -1861,6 +1862,7 @@ Importer un SVG…	SVG platzieren…
 Importer une image…	Bild platzieren…
 Impossible d'ouvrir le PSD : {}	PSD konnte nicht geöffnet werden: {}
 Impossible d'ouvrir le projet : {}	Projekt konnte nicht geöffnet werden: {}
+Impossible de supprimer le modèle : {}	Modell konnte nicht gelöscht werden: {}
 Impression	Druck
 Impression haute qualité	Hochwertiger Druck
 Impression économique	Sparsamer Druck
@@ -3079,6 +3081,7 @@ Remplir…	Füllen…
 Remplissage	Füllung
 Remplissage génératif	Generatives Füllen
 Remplissage génératif (IA)…	Generatives Füllen (KI)…
+Remplissage génératif (IA, en option)…	Generatives Füllen (KI, optional)…
 Remplit la sélection selon le contenu autour	Füllt die Auswahl anhand des umgebenden Inhalts
 Rend le tracé irrégulier, façon dessin à la main	Macht den Pfad unregelmäßig, wie von Hand gezeichnet
 Rendre le PDF consultable (calque de texte invisible)	PDF durchsuchbar machen (unsichtbare Textebene)
@@ -3529,6 +3532,7 @@ Supprimer le décalage (DC)	DC-Versatz entfernen
 Supprimer le décalage DC	DC-Versatz entfernen
 Supprimer le marqueur	Marke löschen
 Supprimer le masque	Maske löschen
+Supprimer le modèle ({} Go)…	Modell löschen ({} GB)…
 Supprimer le plan actif	Aktive Zeichenfläche löschen
 Supprimer le préréglage	Vorgabe löschen
 Supprimer les commentaires de la page	Kommentare dieser Seite löschen
@@ -3541,6 +3545,7 @@ Supprimer tous les espaces vides	Alle Lücken entfernen
 Supprimer tous les marqueurs	Alle Marken löschen
 Supprimer tous les repères	Alle Hilfslinien löschen
 Supprimer toutes les images clés	Alle Keyframes löschen
+Supprimer {} Go de ce PC ? Tu pourras retélécharger le modèle plus tard.	{} GB von diesem PC löschen? Du kannst das Modell später erneut herunterladen.
 Sur 2 lignes	Über 2 Zeilen
 Sur 3 lignes	Über 3 Zeilen
 Sur 4 lignes	Über 4 Zeilen

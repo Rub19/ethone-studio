@@ -88,6 +88,21 @@ pub fn ready() -> bool {
     PARTS.iter().all(|p| fetch::fetched(&file(p))) && engine().is_some()
 }
 
+/// Frees the disk space: deletes the models and the engine, and nothing else in `d`.
+fn uninstall(d: &Path) -> std::io::Result<()> {
+    for p in &PARTS {
+        fetch::forget(&d.join(p.file))?;
+    }
+    for sub in ["engine", "tmp"] {
+        match std::fs::remove_dir_all(d.join(sub)) {
+            Err(e) if e.kind() != std::io::ErrorKind::NotFound => return Err(e),
+            _ => {}
+        }
+    }
+    let _ = std::fs::remove_dir(d);
+    Ok(())
+}
+
 /// Downloads every missing part, then unpacks the engine.
 fn install(cancel: &AtomicBool, done: &AtomicU64) -> Result<(), String> {
     let mut before = 0u64;
@@ -305,6 +320,8 @@ pub struct State {
     seed: u64,
     job: Option<Receiver<Result<Option<Out>, String>>>,
     installing: bool,
+    /// The user clicked "delete the model" and has not confirmed yet.
+    removing: bool,
     started: Option<Instant>,
     step: Arc<AtomicU64>,
     variants: Vec<(Out, egui::TextureHandle)>,
@@ -315,7 +332,7 @@ pub struct State {
 
 impl Default for State {
     fn default() -> Self {
-        Self { open: false, prompt: String::new(), seed: 1, job: None, installing: false, started: None, step: Arc::new(AtomicU64::new(0)), variants: Vec::new(), done: Arc::new(AtomicU64::new(0)), cancel: Arc::new(AtomicBool::new(false)), error: String::new() }
+        Self { open: false, prompt: String::new(), seed: 1, job: None, installing: false, removing: false, started: None, step: Arc::new(AtomicU64::new(0)), variants: Vec::new(), done: Arc::new(AtomicU64::new(0)), cancel: Arc::new(AtomicBool::new(false)), error: String::new() }
     }
 }
 
@@ -326,6 +343,7 @@ fn gb(b: u64) -> String {
 impl Pixel {
     pub fn gen_open(&mut self) {
         self.genai.open = true;
+        self.genai.removing = false;
     }
 
     fn gen_install(&mut self, ctx: &egui::Context) {
@@ -451,6 +469,7 @@ impl Pixel {
             ui.add_space(4.0);
             if self.genai.installing || (!busy && !ready) {
                 ui.label(RichText::new(tl("Un modèle d'IA de retouche tourne sur ce PC : rien n'est envoyé en ligne et aucun filtre ne bloque ta demande. Il faut d'abord le télécharger une fois.")).size(12.0).color(MUTED));
+                ui.label(RichText::new(tl("Fonction en option : Pixel marche très bien sans. Le modèle se supprime ici quand tu veux.")).size(12.0).color(MUTED));
                 ui.add_space(6.0);
                 let left = missing();
                 ui.label(RichText::new(tf("À télécharger : {} Go (déjà là : {} Go). Place libre conseillée : 10 Go.", &[&gb(left), &gb(total() - left)])).size(12.0));
@@ -503,6 +522,23 @@ impl Pixel {
                 ui.label(RichText::new(&self.genai.error).size(12.0).color(egui::Color32::from_rgb(255, 110, 90)));
             }
             ui.add_space(8.0);
+            let here = if busy { 0 } else { total() - missing() };
+            if here > 0 {
+                if self.genai.removing {
+                    ui.label(RichText::new(tf("Supprimer {} Go de ce PC ? Tu pourras retélécharger le modèle plus tard.", &[&gb(here)])).size(12.0));
+                    ui.horizontal(|ui| {
+                        if ui.button(tl("Supprimer")).clicked() {
+                            action = 3;
+                        }
+                        if ui.button(tl("Annuler")).clicked() {
+                            self.genai.removing = false;
+                        }
+                    });
+                } else if ui.button(tf("Supprimer le modèle ({} Go)…", &[&gb(here)])).clicked() {
+                    self.genai.removing = true;
+                }
+                ui.add_space(4.0);
+            }
             if ui.button(tl("Fermer")).clicked() {
                 close = true;
             }
@@ -515,6 +551,10 @@ impl Pixel {
         match action {
             1 => self.gen_install(ctx),
             2 => self.gen_run(ctx),
+            3 => {
+                self.genai.removing = false;
+                self.genai.error = uninstall(&dir()).err().map_or(String::new(), |e| tf("Impossible de supprimer le modèle : {}", &[&e]));
+            }
             _ => {}
         }
         if close || !keep {
@@ -590,6 +630,26 @@ mod tests {
         assert_eq!(kept.get_pixel(50, 250).0[3], 0);
         let restyled = RgbaImage::from_pixel(400, 300, Rgba([10, 10, 10, 255]));
         assert_eq!(keep_changes(&before, restyled).get_pixel(10, 10).0[3], 255);
+    }
+
+    #[test]
+    fn uninstall_removes_the_model_and_nothing_else() {
+        let d = std::env::temp_dir().join(format!("pixel-genfill-{}", std::process::id()));
+        std::fs::create_dir_all(d.join("engine").join("bin")).unwrap();
+        std::fs::write(d.join("engine").join("bin").join("sd-cli.exe"), b"x").unwrap();
+        for p in &PARTS {
+            std::fs::write(d.join(p.file), b"x").unwrap();
+            std::fs::write(d.join(format!("{}.ok", p.file)), b"x").unwrap();
+        }
+        std::fs::write(d.join(format!("{}.part", PARTS[1].file)), b"x").unwrap();
+        std::fs::write(d.join("perso.txt"), b"x").unwrap();
+        uninstall(&d).unwrap();
+        let left: Vec<_> = std::fs::read_dir(&d).unwrap().flatten().map(|e| e.file_name()).collect();
+        assert_eq!(left, ["perso.txt"]);
+        std::fs::remove_file(d.join("perso.txt")).unwrap();
+        uninstall(&d).unwrap();
+        assert!(!d.exists());
+        uninstall(&d).unwrap();
     }
 
     #[test]

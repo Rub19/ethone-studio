@@ -750,3 +750,8 @@ Carte un peu juste : la génération sera lente (plusieurs minutes) et en plus p
 Choisis la variante la plus réussie (regarde bien les mains) : elle est ajoutée en nouveau calque.	Wähle die gelungenste Variante (achte auf die Hände): Sie wird als neue Ebene hinzugefügt.
 Variante {}	Variante {}
 Variante {} sur {} · {} s	Variante {} von {} · {} s
+Remplissage génératif (IA, en option)…	Generatives Füllen (KI, optional)…
+Fonction en option : Pixel marche très bien sans. Le modèle se supprime ici quand tu veux.	Optionale Funktion: Pixel läuft auch ohne sie einwandfrei. Du kannst das Modell hier jederzeit löschen.
+Supprimer {} Go de ce PC ? Tu pourras retélécharger le modèle plus tard.	{} GB von diesem PC löschen? Du kannst das Modell später erneut herunterladen.
+Supprimer le modèle ({} Go)…	Modell löschen ({} GB)…
+Impossible de supprimer le modèle : {}	Modell konnte nicht gelöscht werden: {}

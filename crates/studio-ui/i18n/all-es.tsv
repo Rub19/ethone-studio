@@ -1556,6 +1556,7 @@ Flèches : 1 px · Maj : 10 px	Flechas: 1 px · Mayús: 10 px
 Focale	Focal
 Folio · nouvel outil · document ou page courante	Folio · nueva herramienta · documento o página actual
 Fonction	Cargo
+Fonction en option : Pixel marche très bien sans. Le modèle se supprime ici quand tu veux.	Función opcional: Pixel funciona perfectamente sin ella. Puedes eliminar el modelo aquí cuando quieras.
 Fonction ou sujet	Cargo o tema
 Fond	Fondo
 Fond alterné	Relleno alterno
@@ -1861,6 +1862,7 @@ Importer un SVG…	Colocar un SVG…
 Importer une image…	Colocar una imagen…
 Impossible d'ouvrir le PSD : {}	No se pudo abrir el PSD: {}
 Impossible d'ouvrir le projet : {}	No se pudo abrir el proyecto: {}
+Impossible de supprimer le modèle : {}	No se pudo eliminar el modelo: {}
 Impression	Impresión
 Impression haute qualité	Impresión de alta calidad
 Impression économique	Impresión económica
@@ -3079,6 +3081,7 @@ Remplir…	Rellenar…
 Remplissage	Relleno
 Remplissage génératif	Relleno generativo
 Remplissage génératif (IA)…	Relleno generativo (IA)…
+Remplissage génératif (IA, en option)…	Relleno generativo (IA, opcional)…
 Remplit la sélection selon le contenu autour	Rellena la selección según el contenido de alrededor
 Rend le tracé irrégulier, façon dessin à la main	Hace el trazado irregular, estilo dibujo a mano
 Rendre le PDF consultable (calque de texte invisible)	Hacer el PDF buscable (capa de texto invisible)
@@ -3529,6 +3532,7 @@ Supprimer le décalage (DC)	Quitar la desviación DC
 Supprimer le décalage DC	Quitar la desviación DC
 Supprimer le marqueur	Eliminar marcador
 Supprimer le masque	Eliminar máscara
+Supprimer le modèle ({} Go)…	Eliminar el modelo ({} GB)…
 Supprimer le plan actif	Eliminar la mesa de trabajo activa
 Supprimer le préréglage	Eliminar ajuste preestablecido
 Supprimer les commentaires de la page	Eliminar comentarios de esta página
@@ -3541,6 +3545,7 @@ Supprimer tous les espaces vides	Eliminar todos los huecos
 Supprimer tous les marqueurs	Eliminar todos los marcadores
 Supprimer tous les repères	Eliminar todas las guías
 Supprimer toutes les images clés	Eliminar todos los fotogramas clave
+Supprimer {} Go de ce PC ? Tu pourras retélécharger le modèle plus tard.	¿Eliminar {} GB de este PC? Podrás volver a descargar el modelo más tarde.
 Sur 2 lignes	En 2 líneas
 Sur 3 lignes	En 3 líneas
 Sur 4 lignes	En 4 líneas

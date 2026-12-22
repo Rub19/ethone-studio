@@ -1687,7 +1687,8 @@ impl Pixel {
             if self.mi(ui, tl("Remplir…"), "Maj+F5") {
                 self.sheet = Some(Sheet::Fill { content: 0, opacity: 100.0, blend: 0 });
             }
-            if self.mi(ui, tl("Remplissage génératif (IA)…"), "") {
+            let genfill = if genfill::ready() { tl("Remplissage génératif (IA)…") } else { tl("Remplissage génératif (IA, en option)…") };
+            if self.mi(ui, genfill, "") {
                 self.gen_open();
             }
             if self.mie(ui, has_sel, tl("Contour…"), "") {

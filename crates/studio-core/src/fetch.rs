@@ -33,6 +33,17 @@ pub fn have(dest: &Path) -> u64 {
     fs::metadata(part(dest)).map_or(0, |m| m.len())
 }
 
+/// Deletes `dest`, its mark and any partial download. Missing files are fine.
+pub fn forget(dest: &Path) -> std::io::Result<()> {
+    for p in [mark(dest), part(dest), dest.to_path_buf()] {
+        match fs::remove_file(&p) {
+            Err(e) if e.kind() != std::io::ErrorKind::NotFound => return Err(e),
+            _ => {}
+        }
+    }
+    Ok(())
+}
+
 /// Downloads `url` to `dest`, resuming a previous partial download, and checks `sha256`.
 /// `progress(bytes on disk, total)` is called as data arrives; setting `cancel` stops cleanly
 /// and keeps what was received for next time.

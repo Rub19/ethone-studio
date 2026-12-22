@@ -1,6 +1,11 @@
 # Nouveautés Ethone Studio
 
-Version **0.11.0**. Les installateurs (Pixel-Setup.exe…) sont téléchargeables sur [studio.ethone.dev](https://studio.ethone.dev) et sur la page des versions GitHub du projet.
+Version **0.11.1**. Les installateurs (Pixel-Setup.exe…) sont téléchargeables sur [studio.ethone.dev](https://studio.ethone.dev) et sur la page des versions GitHub du projet.
+
+## 0.11.1
+
+- **Pixel › Remplissage génératif (IA)** : la fonction est clairement en option. Pixel s'installe sans elle ; le modèle (environ 7 Go) se télécharge depuis sa fenêtre, seulement si tu le veux.
+- **Supprimer le modèle** : un bouton, dans la même fenêtre, libère la place prise par l'IA. Tu peux la retélécharger plus tard.
 
 ## 0.11.0
 

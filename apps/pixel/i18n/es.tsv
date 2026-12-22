@@ -750,3 +750,8 @@ Carte un peu juste : la génération sera lente (plusieurs minutes) et en plus p
 Choisis la variante la plus réussie (regarde bien les mains) : elle est ajoutée en nouveau calque.	Elige la mejor variante (mira bien las manos): se añade como una capa nueva.
 Variante {}	Variante {}
 Variante {} sur {} · {} s	Variante {} de {} · {} s
+Remplissage génératif (IA, en option)…	Relleno generativo (IA, opcional)…
+Fonction en option : Pixel marche très bien sans. Le modèle se supprime ici quand tu veux.	Función opcional: Pixel funciona perfectamente sin ella. Puedes eliminar el modelo aquí cuando quieras.
+Supprimer {} Go de ce PC ? Tu pourras retélécharger le modèle plus tard.	¿Eliminar {} GB de este PC? Podrás volver a descargar el modelo más tarde.
+Supprimer le modèle ({} Go)…	Eliminar el modelo ({} GB)…
+Impossible de supprimer le modèle : {}	No se pudo eliminar el modelo: {}
