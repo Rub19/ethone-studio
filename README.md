@@ -27,6 +27,33 @@
 
 <br/>
 
+## Aperçu
+
+<table>
+  <tr>
+    <td width="50%" align="center"><img src="site/public/shots/studio.jpg" alt="Le lanceur" /><br/><sub><b>Le lanceur</b></sub></td>
+    <td width="50%" align="center"><img src="site/public/shots/pixel.jpg" alt="Pixel" /><br/><sub><b>Pixel</b></sub></td>
+  </tr>
+  <tr>
+    <td width="50%" align="center"><img src="site/public/shots/lumen.jpg" alt="Lumen" /><br/><sub><b>Lumen</b></sub></td>
+    <td width="50%" align="center"><img src="site/public/shots/vector.jpg" alt="Vector" /><br/><sub><b>Vector</b></sub></td>
+  </tr>
+  <tr>
+    <td width="50%" align="center"><img src="site/public/shots/cut.jpg" alt="Cut" /><br/><sub><b>Cut</b></sub></td>
+    <td width="50%" align="center"><img src="site/public/shots/motion.jpg" alt="Motion" /><br/><sub><b>Motion</b></sub></td>
+  </tr>
+  <tr>
+    <td width="50%" align="center"><img src="site/public/shots/page.jpg" alt="Page" /><br/><sub><b>Page</b></sub></td>
+    <td width="50%" align="center"><img src="site/public/shots/folio.jpg" alt="Folio" /><br/><sub><b>Folio</b></sub></td>
+  </tr>
+  <tr>
+    <td width="50%" align="center"><img src="site/public/shots/sound.jpg" alt="Sound" /><br/><sub><b>Sound</b></sub></td>
+    <td width="50%" align="center"><img src="site/public/shots/clip.jpg" alt="Clip" /><br/><sub><b>Clip</b></sub></td>
+  </tr>
+</table>
+
+<br/>
+
 ## La suite Ethone Studio
 
 | Application | Usage principal | Formats Adobe lus |
