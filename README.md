@@ -1,27 +1,27 @@
 <!-- ░░ HEADER ░░ -->
 <div align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0d1117,50:38BDF8,100:0d1117&height=110&section=header" width="100%" />
+  <img src="docs/readme/wave-haut.svg" width="100%" />
 
   <h1>Ethone Studio</h1>
   <p><strong>Neuf applications de création gratuites pour Windows — sans abonnement, sans compte, 100 % locales</strong></p>
 
-  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&size=14&pause=1400&color=38BDF8&center=true&vCenter=true&width=480&lines=Photo+%7C+RAW+%7C+Vectoriel+%7C+Video+%7C+Motion;Mise+en+page+%7C+PDF+%7C+Audio+%7C+Auto-Clip;Rust+2024+natif+pour+Windows+10+%26+11" alt="Ethone Studio" />
+  <img src="docs/readme/texte.svg" alt="Ethone Studio" />
 
   <br/><br/>
 
   <p>
     <a href="https://studio.ethone.dev">
-      <img src="https://img.shields.io/badge/Site-studio.ethone.dev-0d1117?style=for-the-badge&logo=cloudflare&logoColor=38BDF8&labelColor=161b22" alt="Site" />
+      <img src="docs/readme/badge-1.svg" alt="Site" />
     </a>
     <a href="https://github.com/Rub19/ethone-studio/releases">
-      <img src="https://img.shields.io/badge/Releases-Télécharger-0d1117?style=for-the-badge&logo=github&logoColor=38BDF8&labelColor=161b22" alt="Releases" />
+      <img src="docs/readme/badge-2.svg" alt="Releases" />
     </a>
-    <img src="https://img.shields.io/badge/Windows-10%20%2F%2011-0d1117?style=for-the-badge&logo=windows&logoColor=38BDF8&labelColor=161b22" alt="Windows" />
-    <img src="https://img.shields.io/badge/Rust-Edition%202024-0d1117?style=for-the-badge&logo=rust&logoColor=38BDF8&labelColor=161b22" alt="Rust" />
+    <img src="docs/readme/badge-3.svg" alt="Windows" />
+    <img src="docs/readme/badge-4.svg" alt="Rust" />
   </p>
 
   <p>
-    <img src="https://skillicons.dev/icons?i=rust,powershell,html,js,css,cloudflare" alt="Stack" />
+    <img src="docs/readme/stack.svg" alt="Stack" />
   </p>
 </div>
 
@@ -124,5 +124,5 @@ Une release est publiée automatiquement en poussant un tag `vX.Y.Z` via GitHub 
 <!-- ░░ FOOTER ░░ -->
 <div align="center">
   <br/>
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0d1117,50:38BDF8,100:0d1117&height=80&section=footer" width="100%" />
+  <img src="docs/readme/wave-bas.svg" width="100%" />
 </div>
