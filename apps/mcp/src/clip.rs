@@ -39,7 +39,7 @@ fn agent(line: &str) -> Result<Value, String> {
     if let Some(v) = send(line) {
         return Ok(v);
     }
-    let exe = clip_exe().ok_or("Clip n'est pas installé : installe-le depuis le launcher Ethone Studio.")?;
+    let exe = clip_exe().ok_or("Ethone Clip n'est pas installé : télécharge-le sur clip.ethone.dev.")?;
     std::process::Command::new(&exe).arg("--agent").spawn().map_err(|e| e.to_string())?;
     let t = Instant::now();
     while t.elapsed() < Duration::from_secs(10) {
